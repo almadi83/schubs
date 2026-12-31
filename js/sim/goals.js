@@ -13,7 +13,7 @@ const CHECK = {
     const ok = o && !o.gone && o.bodies[0] && t.part.contains(sim, t, sim.pos(o.bodies[0]));
     const n = ok ? (sim.hold.get(key) || 0) + 1 : 0;
     sim.hold.set(key, n);
-    return n >= HOLD;
+    return n >= (g.hold || HOLD);
   }
 };
 export function met(sim, g, key) { return CHECK[g.type](sim, g, key); }

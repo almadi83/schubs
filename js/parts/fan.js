@@ -18,10 +18,10 @@ export default {
     at(ctx, v.p[0], v.dir, () => {
       if (on) for (let k = 0; k < 4; k++) { const q = (v.t * .9 + k * .27) % 1, y = -36 + k * 24; ctx.globalAlpha = Math.sin(q * Math.PI) * .55; line(ctx, [[40 + q * 190, y], [80 + q * 210, y + Math.sin(q * 6 + k) * 5]], "#7fb8e8", 4); }
       ctx.globalAlpha = 1;
-      solid(ctx, () => rr(ctx, -26, -14, 30, 28, 8), v.own ? C.blue : "#8fa3c4", v.own);
-      solid(ctx, () => rr(ctx, 2, -38, 24, 76, 12), "#f4f7fc", v.own);
+      solid(ctx, () => rr(ctx, -27, -20, 34, 40, 12), v.own ? C.blue : "#8fa3c4", v.own);
+      solid(ctx, () => rr(ctx, 0, -38, 27, 76, 13), "#f4f7fc", v.own);
       ctx.save(); ctx.translate(14, 0); const s = Math.sin((v.s.spin || 0) * 1.7);
-      line(ctx, [[0, -30 * (.5 + .5 * Math.abs(s))], [0, 30 * (.5 + .5 * Math.abs(s))]], v.own ? C.blue : "#8fa3c4", 9); circ(ctx, 0, 0, 7); ctx.fillStyle = C.orange; ctx.fill(); ctx.restore();
+      line(ctx, [[0, -30 * (.5 + .5 * Math.abs(s))], [0, 30 * (.5 + .5 * Math.abs(s))]], v.own ? C.blue : "#8fa3c4", 13); circ(ctx, 0, 0, 9); ctx.fillStyle = C.orange; ctx.fill(); ctx.restore();
     });
   }
 };

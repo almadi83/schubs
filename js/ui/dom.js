@@ -1,5 +1,6 @@
 import { Sim } from "../sim/world.js";
 import { footprint } from "../sim/build.js";
+import { PARTS } from "../parts/index.js";
 import { drawScene } from "../render/scene.js";
 export const el = (tag, cls = "", html = "", on) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; if (on) e.addEventListener("click", on); return e; };
 const I = {
@@ -15,8 +16,8 @@ export function bounds(spec) { const p = footprint(spec).flat(); const x = p.map
 /** Ein einzelnes Teil zeichnen, etwa für die Leiste oder beim Ziehen. */
 export function solo(spec) { return new Sim({ fixed: [], goal: { type: "all", goals: [] } }, [spec]); }
 export function partIcon(spec, w, h) {
-  const c = document.createElement("canvas"); c.width = w * 2; c.height = h * 2; const s = { ...spec, x: 0, y: 0 }, b = bounds(s), k = Math.min(1, (w - 14) / (b.x1 - b.x0), (h - 10) / (b.y1 - b.y0));
-  const x = c.getContext("2d"); x.scale(2, 2); x.translate(w / 2, h / 2); x.scale(k, k); x.translate(-(b.x0 + b.x1) / 2, -(b.y0 + b.y1) / 2); drawScene(x, solo(s), 1, 1); return c;
+  const c = document.createElement("canvas"); c.width = w * 2; c.height = h * 2; const s = { ...spec, x: 0, y: 0 }, p = PARTS[spec.type].pic, b = p ? { x0: p[0], y0: p[1], x1: p[2], y1: p[3] } : bounds(s), k = Math.min(1, (w - 18) / (b.x1 - b.x0), (h - 16) / (b.y1 - b.y0));
+  const x = c.getContext("2d"); x.scale(2, 2); x.translate(w / 2 - 2, h / 2 + 3); x.scale(k, k); x.translate(-(b.x0 + b.x1) / 2, -(b.y0 + b.y1) / 2); drawScene(x, solo(s), 1, 1); return c;
 }
 export function dialog(root, title, text, buttons) {
   const v = el("div", "veil"), p = el("div", "panel", `<h2>${title}</h2>${text ? `<p>${text}</p>` : ""}`), r = el("div", "row");

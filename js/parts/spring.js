@@ -21,7 +21,7 @@ export default {
     at(ctx, v.p[0], 1, () => {
       solid(ctx, () => rr(ctx, -38, 10, 76, 10, 4), v.own ? "#3a4468" : "#7b859f", v.own);
       const z = []; for (let n = 0; n <= 8; n++) z.push([n % 2 ? 20 : -20, 9 - n * (20 + up) / 8]);
-      line(ctx, z, C.ink, 7); line(ctx, z, C.steel, 4);
+      line(ctx, z, C.ink, 9.5); line(ctx, z, C.steel, 6);
       solid(ctx, () => rr(ctx, -38, -20 - up, 76, 11, 5), v.own ? C.green : "#86bfa6", v.own);
       line(ctx, [[-8, -13 - up], [0, -17 - up], [8, -13 - up]], "#fff", 3);
       if (!v.own) { screw(ctx, -30, 15, 3); screw(ctx, 30, 15, 3); }

@@ -7,8 +7,8 @@ export default {
   hit(sim, i, h) { if (h.other?.type === "balloon") h.other.part.pop(sim, h.other); },
   draw(ctx, v) {
     at(ctx, v.p[0], 1, () => {
-      solid(ctx, () => poly(ctx, [[-6, 12], [6, 12], [0, -32]]), "#cfd8e8", v.own);
-      solid(ctx, () => rr(ctx, -16, 10, 32, 14, 6), v.own ? C.red : "#c98a8d", v.own); if (!v.own) screw(ctx, 0, 17, 3);
+      solid(ctx, () => poly(ctx, [[-8, 12], [8, 12], [0, -33]]), "#cfd8e8", v.own);
+      solid(ctx, () => rr(ctx, -17, 8, 34, 17, 7), v.own ? C.red : "#c98a8d", v.own); if (!v.own) screw(ctx, 0, 17, 3);
     });
   }
 };

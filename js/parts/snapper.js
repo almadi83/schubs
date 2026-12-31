@@ -9,7 +9,7 @@ export default {
     for (let c = i.bodies[0].getContactList(); c; c = c.next) {
       const b = c.other; if (!b.isDynamic() || !c.contact.isTouching()) continue;
       const p = sim.pos(b); if (p.y > i.y - 20 || Math.abs(p.x - i.x) > 66) continue;
-      const k = b.getUserData().inst?.part.light ? 1 : .82; sim.setVel(b, 430 * i.dir * k, -700 * k);
+      const k = b.getUserData().inst?.part.light ? 1 : .95; sim.setVel(b, 430 * i.dir * k, -700 * k);
       i.t = sim.time; i.done = true; sim.emit("clack", i.x, i.y); break;
     }
   },
