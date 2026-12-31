@@ -2,6 +2,7 @@ import { box } from "../sim/shapes.js";
 import { C, at, circ, poly, solid, since, screw } from "../render/draw.js";
 export default {
   type: "scissors", name: "Schere", material: "metal", flip: true, rotate: true, angle: 0,
+  pic: [-52, -30, 68, 30], // gezeichnete Größe, die Klingen ragen über den festen Teil hinaus
   foot: () => [box(-46, -24, 58, 48)],
   create(sim, i) { const b = sim.body(i); sim.rect(b, 40, 48, { x: -26 * i.dir }); sim.rect(b, 18, 16, { x: 3 * i.dir }); },
   hit(sim, i, h) { if (h.speed > 45) this.trigger(sim, i); },
@@ -15,12 +16,12 @@ export default {
     at(ctx, v.p[0], v.dir, () => {
       for (const s of [1, -1]) {
         ctx.save(); ctx.rotate(open * s);
-        solid(ctx, () => poly(ctx, [[-14, -5 * s], [30, -7 * s], [66, 0], [-14, 3 * s]]), "#d6deec", v.own);
+        solid(ctx, () => poly(ctx, [[-14, -8 * s], [28, -12 * s], [68, 0], [-14, 5 * s]]), "#d6deec", v.own);
         ctx.restore(); ctx.save(); ctx.rotate(open * s * .6);
-        solid(ctx, () => { ctx.beginPath(); ctx.ellipse(-30, 13 * s, 17, 11, .2 * s, 0, 7); }, v.own ? C.purple : "#a79fd0", v.own);
-        ctx.beginPath(); ctx.ellipse(-30, 13 * s, 9, 5, .2 * s, 0, 7); ctx.fillStyle = "#fff"; ctx.fill(); ctx.restore();
+        solid(ctx, () => { ctx.beginPath(); ctx.ellipse(-31, 15 * s, 20, 14, .2 * s, 0, 7); }, v.own ? C.purple : "#a79fd0", v.own);
+        ctx.beginPath(); ctx.ellipse(-31, 15 * s, 9, 6, .2 * s, 0, 7); ctx.fillStyle = "#fff"; ctx.fill(); ctx.restore();
       }
-      if (v.own) { circ(ctx, 0, 0, 4); ctx.fillStyle = C.ink; ctx.fill(); } else screw(ctx, 0, 0, 5);
+      if (v.own) { circ(ctx, 0, 0, 6); ctx.fillStyle = C.ink; ctx.fill(); } else screw(ctx, 0, 0, 5);
     });
   }
 };

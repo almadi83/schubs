@@ -39,7 +39,7 @@ export default {
       circ(ctx, p.x, p.y, 15); ctx.fillStyle = C.steel; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.ink; ctx.stroke();
       circ(ctx, p.x, p.y, 9); ctx.fillStyle = "#dfe5f1"; ctx.fill(); screw(ctx, p.x, p.y);
     }
-    const draw = pts => { line(ctx, pts, "#8a5a28", 6); line(ctx, pts, "#f1c98b", 3); };
+    const draw = pts => { line(ctx, pts, "#8a5a28", 8); line(ctx, pts, "#f1c98b", 4.5); };
     const e = q => q.id ? v.anchor(q) : q;
     if (i.cut == null) draw([e(v.spec.a), ...via, e(v.spec.b)]);
     else {

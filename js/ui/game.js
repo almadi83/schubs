@@ -19,7 +19,7 @@ export function game(app, { level }) {
   const ui = app.ui; ui.replaceChildren(); fx.clear();
   const no = level.unlock ? "Bonus" : "Level " + (LEVELS.indexOf(level) + 1);
   const top = el("div", "top"), goal = el("div", "goal", `${level.task}<small>${no} · ${level.name}</small>`);
-  const clean = btn("broom", "Aufräumen", () => { if (running || !placed.length) return; dialog(ui, "Aufräumen?", "Alle deine Teile wandern zurück in die Leiste.", [["Nein", "", null], ["Ja, aufräumen", "main", () => { placed = []; change(); }]]); });
+  const clean = btn("broom", "Aufräumen", () => { if (running || !placed.length) return; dialog(ui, "Aufräumen?", "Alle deine Teile wandern zurück in die Leiste.", [["Nein", "", null], ["Ja, aufräumen", "main", () => { placed = []; selected = null; change(); }]]); });
   const later = btn("", "Später machen", postpone, "txt small"); later.hidden = true;
   top.append(btn("back", "Zurück zur Auswahl", leave), clean, goal, later, btn("tip", "Tipp", tip), app.soundButton());
   const tray = el("div", "tray"), items = el("div", "items"), start = btn("play", "Start", toggle, "txt go start"); tray.append(items, start);
@@ -44,6 +44,7 @@ export function game(app, { level }) {
 
   // ---- Ziehen ----
   function grab(e, spec, from) {
+    if (bubble) say(null);
     const b = bounds({ ...spec, x: 0, y: 0 });
     drag = { id: e.pointerId, spec: { ...spec }, from, cx: (b.x0 + b.x1) / 2, cy: (b.y0 + b.y1) / 2, lift: e.pointerType === "mouse" ? 0 : LIFT, last: from ? { ...from } : null, ok: false, moved: !!from };
     if (from) { placed = placed.filter(p => p !== from); rebuild(); } else fillTray();

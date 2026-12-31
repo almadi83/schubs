@@ -1,8 +1,9 @@
 import { title } from "./ui/title.js"; import { select } from "./ui/select.js"; import { game } from "./ui/game.js";
 import { btn, icon } from "./ui/dom.js"; import * as save from "./save.js"; import * as audio from "./audio.js";
+import { setSimple } from "./render/draw.js";
 const W = 1280, H = 720, SCREENS = { title, select, game };
 const stage = document.getElementById("stage"), canvas = document.getElementById("field"), ui = document.getElementById("ui"), ctx = canvas.getContext("2d");
-let scale = 1, px = 1, screen = null, timers = [];
+let level = 0, scale = 1, px = 1, screen = null, timers = [];
 
 const app = {
   ui, canvas, sound: e => audio.play(e), rolling: v => audio.rolling(v), after: (s, fn) => timers.push(setTimeout(fn, s * 1000)),
@@ -13,12 +14,18 @@ const app = {
   soundButton() { const b = btn(save.sound() ? "sound" : "mute", "Ton an oder aus", () => { const v = !save.sound(); save.setSound(v); audio.setOn(v); b.innerHTML = icon(v ? "sound" : "mute"); app.sound({ type: "tap" }); }); return b; }
 };
 function resize() {
-  const w = window.innerWidth, h = window.innerHeight; if (!w || !h) return; scale = Math.min(w / W, h / H); const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = window.innerWidth, h = window.innerHeight; if (!w || !h) return; scale = Math.min(w / W, h / H); const dpr = Math.min(level > 1 ? 1 : 2, window.devicePixelRatio || 1);
   Object.assign(stage.style, { width: W * scale + "px", height: H * scale + "px", left: (w - W * scale) / 2 + "px", top: (h - H * scale) / 2 + "px" }); ui.style.transform = `scale(${scale})`; document.body.style.setProperty("--line", (h - H * scale) / 2 + 600 * scale + "px");
   canvas.width = Math.round(W * scale * dpr); canvas.height = Math.round(H * scale * dpr); px = canvas.width / W; screen?.resize();
 }
+// Ruckelt es länger, wird schrittweise einfacher gezeichnet
+let sum = 0, frames = 0;
+function watch(dt) {
+  if (dt >= .1 || level > 1) return; sum += dt; if (++frames < 90) return;
+  if (sum / frames > .027) { level++; setSimple(true); if (level > 1) resize(); } sum = frames = 0;
+}
 let before = 0;
-function loop(now) { requestAnimationFrame(loop); const dt = Math.min(.1, (now - before) / 1000 || 0); before = now; if (document.hidden || !screen) return; ctx.setTransform(px, 0, 0, px, 0, 0); screen.frame(ctx, dt); }
+function loop(now) { requestAnimationFrame(loop); const dt = Math.min(.1, (now - before) / 1000 || 0); before = now; if (document.hidden || !screen) return; watch(dt); ctx.setTransform(px, 0, 0, px, 0, 0); screen.frame(ctx, dt); }
 
 audio.setOn(save.sound());
 for (const n of ["pointerdown", "pointerup", "touchend"]) window.addEventListener(n, () => audio.unlock(), { capture: true, passive: true });

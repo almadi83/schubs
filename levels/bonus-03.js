@@ -1,0 +1,31 @@
+export default {
+  id: "bonus-03",
+  name: "Die Riesenkette",
+  room: "garten",
+  task: "Läute die große Glocke.",
+  hint: "Nur zwei Teile fehlen. Schau, wo die Kette abreißt.",
+  unlock: 80,
+  fixed: [
+    { type: "ball", id: "kugel", x: 80, y: 110 },
+    { type: "bucket", id: "eimer", x: 240, y: 340 },
+    { type: "crate", id: "kiste", x: 420, y: 460, w: 48, h: 48, density: 0.8 },
+    { type: "shelf", x: 420, y: 460, w: 100, h: 16 },
+    { type: "rope", id: "seil", a: { id: "eimer", dy: -76 }, b: { id: "kiste", dx: -23, dy: -48 }, via: [{ x: 240, y: 110 }, { x: 380, y: 110 }] },
+    { type: "horn", id: "troete", x: 450, y: 260 },
+    { type: "shelf", x: 620, y: 220, w: 100, h: 16 },
+    { type: "bird", id: "vogel", x: 620, y: 220, pulls: "schlitten" },
+    { type: "shelf", x: 760, y: 340, w: 300, h: 16, angle: 15 },
+    { type: "sled", id: "schlitten", x: 680, y: 318, angle: 15, held: true },
+    { type: "shelf", x: 1000, y: 480, w: 232, h: 120 },
+    { type: "domino", x: 940, y: 480, count: 3 },
+    { type: "rubber", id: "ball", x: 1106, y: 460 },
+    { type: "bell", id: "glocke", big: true, x: 1200, y: 220 },
+    { type: "star", id: "stern", x: 1060, y: 340 }
+  ],
+  inventory: [{ type: "ramp", count: 1 }, { type: "spring", count: 1 }, { type: "domino", count: 1 }],
+  goal: { type: "ring", target: "glocke" },
+  bonus: { type: "star", target: "stern" },
+  parPieces: 2,
+  solution: [ { type: "ramp", x: 100, y: 180, angle: 45 }, { type: "spring", x: 1160, y: 560, angle: 0 } ],
+  bonusSolution: [ { type: "ramp", x: 100, y: 200, angle: 45 }, { type: "spring", x: 1180, y: 520, angle: 0 } ]
+};

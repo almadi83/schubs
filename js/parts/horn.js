@@ -16,7 +16,7 @@ export default {
     const k = since(v.t, v.s.t, .5), q = k < 1 ? Math.sin(k * Math.PI) : 0;
     at(ctx, v.p[0], v.dir, () => {
       if (q) for (const r of [30, 50, 70]) { ctx.globalAlpha = q * .7; ctx.beginPath(); ctx.arc(30, 0, r * (.6 + k * .6), -.5, .5); ctx.strokeStyle = C.orange; ctx.lineWidth = 4; ctx.stroke(); ctx.globalAlpha = 1; }
-      solid(ctx, () => { ctx.beginPath(); ctx.moveTo(-10, -8); ctx.quadraticCurveTo(22, -8, 42, -24 - q * 4); ctx.lineTo(42, 24 + q * 4); ctx.quadraticCurveTo(22, 8, -10, 8); ctx.closePath(); }, C.yellow, v.own, "#a5761a");
+      solid(ctx, () => { ctx.beginPath(); ctx.moveTo(-10, -11); ctx.quadraticCurveTo(20, -11, 42, -24 - q * 4); ctx.lineTo(42, 24 + q * 4); ctx.quadraticCurveTo(20, 11, -10, 11); ctx.closePath(); }, C.yellow, v.own, "#a5761a");
       ctx.beginPath(); ctx.ellipse(42, 0, 5, 23 + q * 4, 0, 0, 7); ctx.fillStyle = "#b57c1e"; ctx.fill();
       solid(ctx, () => { ctx.beginPath(); ctx.ellipse(-24, 0, 20 - q * 6, 20 + q * 2, 0, 0, 7); }, v.own ? C.red : "#cf7d80", v.own); if (!v.own) screw(ctx, -4, 0, 3);
     });

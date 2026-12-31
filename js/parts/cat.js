@@ -8,7 +8,8 @@ export default {
     const b = i.bodies[0], p = sim.pos(b); let goal = null;
     for (const [o, q] of sim.dynamics()) if (o.type === "rubber") {
       const r = sim.pos(q), v = sim.vel(q), dx = r.x - p.x;
-      if (Math.abs(r.y - p.y + 20) < 90 && Math.abs(dx) < 620 && (i.done || Math.abs(v.x) > 25)) goal = dx;
+      // aufwecken nur in Blickhöhe, danach folgt sie dem Ball
+      if (Math.abs(dx) < 620 && (i.done || (Math.abs(r.y - p.y + 20) < 90 && Math.abs(v.x) > 25))) goal = dx;
     }
     if (goal !== null && !i.done) { i.done = true; i.t = sim.time; sim.emit("meow", p.x, p.y); }
     if (!i.done) return;
