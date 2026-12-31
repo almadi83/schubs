@@ -1,0 +1,136 @@
+import { LEVELS } from "../../levels/index.js";
+import { PARTS } from "../parts/index.js";
+import { Sim, DT, FLOOR, S } from "../sim/world.js";
+import { valid, snap, footprint, overlap, settle } from "../sim/build.js";
+import { disc } from "../sim/shapes.js";
+import { room } from "../render/rooms.js";
+import { drawScene, drawStatic } from "../render/scene.js";
+import * as fx from "../render/particles.js";
+import { btn, el, icon, starSvg, bounds, solo, partIcon, dialog } from "./dom.js";
+import * as save from "../save.js";
+
+const LIFT = 70; // so weit schwebt das Teil über dem Finger
+const memo = new Map(); // Aufbau je Level, solange die Seite offen ist
+
+export function game(app, { level }) {
+  document.body.dataset.room = level.room;
+  let placed = (memo.get(level.id) || []).map(p => ({ ...p })), sim, bg, running = false, acc = 0, t = 0;
+  let selected = null, drag = null, ghost = null, tips = 0, tries = 0, over = false, offered = false;
+  const ui = app.ui; ui.replaceChildren(); fx.clear();
+  const no = level.unlock ? "Bonus" : "Level " + (LEVELS.indexOf(level) + 1);
+  const top = el("div", "top"), goal = el("div", "goal", `${level.task}<small>${no} · ${level.name}</small>`);
+  const clean = btn("broom", "Aufräumen", () => { if (running || !placed.length) return; dialog(ui, "Aufräumen?", "Alle deine Teile wandern zurück in die Leiste.", [["Nein", "", null], ["Ja, aufräumen", "main", () => { placed = []; change(); }]]); });
+  const later = btn("", "Später machen", postpone, "txt small"); later.hidden = true;
+  top.append(btn("back", "Zurück zur Auswahl", leave), clean, goal, later, btn("tip", "Tipp", tip), app.soundButton());
+  const tray = el("div", "tray"), items = el("div", "items"), start = btn("play", "Start", toggle, "txt go start"); tray.append(items, start);
+  const tools = el("div", "tools"); tools.hidden = true; let bubble = null;
+  ui.append(top, tray, tools);
+
+  const used = type => placed.filter(p => p.type === type).length + (drag && !drag.from && drag.spec.type === type ? 1 : 0);
+  function fillTray() {
+    items.replaceChildren();
+    for (const inv of level.inventory) {
+      const part = PARTS[inv.type], left = inv.count - used(inv.type), spec = { type: inv.type, angle: inv.angle ?? part.angle ?? 0 };
+      const b = el("button", "item" + (left ? "" : " empty"), `<b>${left}</b>${part.name}`); b.dataset.type = inv.type; b.prepend(partIcon(spec, 120, 60));
+      b.addEventListener("pointerdown", e => { if (left > 0 && !running && !drag) { e.preventDefault(); select(null); grab(e, spec, null); } }); items.append(b);
+    }
+  }
+  function rebuild() { sim = new Sim(level, placed); }
+  function change() {
+    for (const p of [...placed].sort((a, b) => b.y - a.y)) p.y = settle(level, placed, p, p).y;
+    memo.set(level.id, placed.map(p => ({ ...p }))); if (ghost && placed.some(p => near(p, ghost.spec))) ghost = null; rebuild(); fillTray(); showTools(); }
+  const near = (p, g) => p.type === g.type && Math.hypot(p.x - g.x, p.y - g.y) < 21 && turned(p.angle, g.angle) && !p.flip === !g.flip;
+  const turned = (a = 0, b = 0) => ((a - b) % 360 + 360) % 360 === 0;
+
+  // ---- Ziehen ----
+  function grab(e, spec, from) {
+    const b = bounds({ ...spec, x: 0, y: 0 });
+    drag = { id: e.pointerId, spec: { ...spec }, from, cx: (b.x0 + b.x1) / 2, cy: (b.y0 + b.y1) / 2, lift: e.pointerType === "mouse" ? 0 : LIFT, last: from ? { ...from } : null, ok: false, moved: !!from };
+    if (from) { placed = placed.filter(p => p !== from); rebuild(); } else fillTray();
+    drag.sx = e.clientX; drag.sy = e.clientY; app.sound({ type: "pick" }); move(e);
+  }
+  function move(e) {
+    if (!drag || e.pointerId !== drag.id) return; const p = app.point(e); if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 10) drag.moved = true;
+    drag.py = p.y; const s = drag.spec; s.x = snap(p.x - drag.cx); s.y = snap(p.y - drag.lift - drag.cy);
+    drag.ok = valid(level, placed, s); if (drag.ok) drag.last = { ...s }; drag.sim = solo(s);
+  }
+  function drop(e, cancel) {
+    if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null;
+    let spec = null;
+    if (!d.moved) spec = freeSpot(d.spec);
+    else if (d.py > FLOOR + 20 && !cancel) spec = null;                       // zurück in die Leiste
+    else spec = d.ok ? d.spec : d.from ? { ...d.from } : d.last && Math.hypot(d.last.x - d.spec.x, d.last.y - d.spec.y) < 90 ? d.last : null;
+    if (spec) { spec = settle(level, placed, spec); placed.push(spec); selected = spec; app.sound({ type: "drop" }); } else selected = null;
+    change();
+  }
+  function freeSpot(s) { for (let r = 0; r < 30; r++) for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1]]) { const q = { ...s, x: 640 + dx * r * 20, y: 340 + dy * r * 20 }; if (valid(level, placed, q)) return q; } return null; }
+  function hitPiece(p) {
+    const probe = disc(p.x, p.y, 18); let best = null, bd = 1e9;
+    for (const s of placed) if (footprint(s).some(f => overlap(f, probe))) { const b = bounds(s), d = Math.hypot((b.x0 + b.x1) / 2 - p.x, (b.y0 + b.y1) / 2 - p.y); if (d < bd) { bd = d; best = s; } } return best;
+  }
+  let press = null;
+  const down = e => { if (running || over || drag || press) return; const p = app.point(e), s = hitPiece(p); press = { id: e.pointerId, s, x: e.clientX, y: e.clientY }; };
+  const moved = e => { if (press && press.id === e.pointerId && press.s && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 9) { const s = press.s; press = null; select(null); grab(e, s, s); return; } move(e); };
+  const up = e => { if (press?.id === e.pointerId) { select(press.s); press = null; } drop(e, e.type === "pointercancel"); };
+  app.canvas.addEventListener("pointerdown", down); window.addEventListener("pointermove", moved); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+
+  // ---- Werkzeuge am angetippten Teil ----
+  function select(s) { selected = s; showTools(); }
+  function edit(fn) { const s = selected, q = { ...s }; for (let k = 0; k < 24; k++) { fn(q); if (valid(level, placed, q, s)) { Object.assign(s, q); app.sound({ type: "turn" }); change(); return; } } }
+  function showTools() {
+    tools.replaceChildren(); tools.hidden = !selected || running; if (tools.hidden) return; const part = PARTS[selected.type];
+    const turn = d => () => edit(q => { q.angle = (((q.angle || 0) + d) % 360 + 540) % 360 - 180; });
+    if (part.rotate) tools.append(btn("left", "Nach links drehen", turn(-15)), btn("right", "Nach rechts drehen", turn(15)));
+    if (part.flip) tools.append(btn("flip", "Spiegeln", () => { const s = selected, q = { ...s, flip: !s.flip }; if (valid(level, placed, q, s)) { s.flip = q.flip; app.sound({ type: "turn" }); change(); } }));
+    tools.append(btn("trash", "Entfernen", () => { placed = placed.filter(p => p !== selected); selected = null; app.sound({ type: "drop" }); change(); }));
+    const b = bounds(selected), w = tools.children.length * 68 + 4; tools.style.left = Math.max(8, Math.min(1272 - w, (b.x0 + b.x1) / 2 - w / 2)) + "px"; const above = b.y0 - 92; tools.style.top = (above > 72 ? above : Math.min(528, b.y1 + 18)) + "px";
+  }
+
+  // ---- Start und Stopp ----
+  function toggle() { if (over || drag) return; running ? stop() : go(); }
+  function go() { select(null); say(null); rebuild(); running = true; acc = 0; offered = false; tries++; mode(); app.sound({ type: "tap" }); }
+  function stop() { running = false; app.rolling(0); fx.clear(); say(null); rebuild(); mode(); if (tries >= 5 && !save.passed(level.id)) later.hidden = false; }
+  function mode() { start.className = "btn txt start " + (running ? "stop" : "go"); start.innerHTML = icon(running ? "stop" : "play") + `<span>${running ? "Stopp" : "Start"}</span>`; tray.classList.toggle("running", running); clean.style.opacity = running ? .4 : 1; }
+  function say(text, ...buttons) { bubble?.remove(); bubble = null; if (text) { bubble = el("div", "bubble", `<span>${text}</span>`); bubble.append(...buttons); ui.append(bubble); } }
+  function tip() {
+    if (over) return; if (running) stop(); tips++; const close = btn("close", "Schließen", () => say(null));
+    if (tips === 1) return say(level.hint, close);
+    const next = level.solution.find(g => !placed.some(p => near(p, g)));
+    if (!next) return say("Alles liegt richtig. Drück auf Start!", close);
+    ghost = { spec: next, sim: solo(next) }; say(`So kann das Teil liegen: ${PARTS[next.type].name}`, close);
+  }
+  function postpone() { save.skip(level.id); const n = nextLevel(); n ? app.go("game", { level: n }) : leave(); }
+  function nextLevel() { const n = LEVELS[LEVELS.indexOf(level) + 1]; return n && save.unlocked(LEVELS, n) ? n : null; }
+  function leave() { app.go("select", { room: level.room }); }
+
+  function finish() {
+    over = true; app.rolling(0); const got = [1, placed.length <= level.parPieces ? 1 : 0, sim.bonus ? 1 : 0], best = save.award(level.id, got); fx.confetti();
+    const v = el("div", "veil"), p = el("div", "panel", "<h2>Geschafft!</h2>"), r = el("div", "result"), old = i => best[i] && !got[i];
+    ["Ziel erreicht", `Höchstens ${level.parPieces} ${level.parPieces === 1 ? "Teil" : "Teile"}`, "Geheimer Bonus"].forEach((name, i) => { const d = el("div", got[i] || old(i) ? "on" : "off", starSvg(got[i] || old(i)) + `<span>${name}${old(i) ? "<br>(schon geholt)" : ""}</span>`); d.firstChild.style.animationDelay = .25 + i * .35 + "s"; if (got[i]) app.after(.3 + i * .35, () => app.sound({ type: "plop", n: i })); r.append(d); });
+    const row = el("div", "row"), n = nextLevel(); row.append(btn("", "Nochmal", () => { v.remove(); over = false; stop(); }, "txt"), btn("", n ? "Weiter" : "Zur Auswahl", () => (n ? app.go("game", { level: n }) : leave()), "txt main"));
+    p.append(r, row); v.append(p); ui.append(v);
+  }
+  function step() {
+    sim.step(); for (const e of sim.events) { app.sound(e); if (e.type === "pop") fx.burst(e.x, e.y, 16, e.color); if (e.type === "star") fx.burst(e.x, e.y, 14, "#ffcf33"); } sim.events.length = 0;
+    if (over) return;
+    if (sim.done && sim.time > sim.doneAt + (sim.bonus || !level.bonus ? 1 : 2.4)) finish();
+    else if (!sim.done && !offered && (sim.idle || sim.time > 40)) { offered = true; say("Nochmal probieren?", btn("", "Ja, zurück", stop, "txt main small"), ...(tries >= 5 && !save.passed(level.id) ? [btn("", "Später machen", postpone, "txt small")] : [])); }
+  }
+  fillTray(); rebuild(); mode();
+  return {
+    get state() { return { running, over, placed, sim, tries }; },
+    resize() { const s = new Sim(level); bg = app.layer(c => { room(c, level.room); drawStatic(c, s); }); },
+    frame(ctx, dt) {
+      t += dt;
+      if (running) { acc = Math.min(acc + dt, DT * 5); while (acc >= DT) { step(); acc -= DT; if (!running) break; } }
+      if (running && !over) { let v = 0; for (const [i, b] of sim.dynamics()) if (i.part.rolls) for (let c = b.getContactList(); c; c = c.next) if (c.contact.isTouching()) { const q = b.getLinearVelocity(); v = Math.max(v, Math.hypot(q.x, q.y) * S); break; } app.rolling(v); }
+      ctx.drawImage(bg, 0, 0, 1280, 720);
+      if (!running && ghost) { ghost.layer ||= app.layer(c => drawScene(c, ghost.sim, 1, 0)); ctx.globalAlpha = .4 + Math.sin(t * 4) * .12; ctx.drawImage(ghost.layer, 0, 0, 1280, 720); ctx.globalAlpha = 1; }
+      if (selected && !running) { ctx.setLineDash([9, 7]); ctx.lineDashOffset = -t * 20; ctx.lineWidth = 3; ctx.strokeStyle = "#3d8bfd"; const b = bounds(selected); ctx.strokeRect(b.x0 - 9, b.y0 - 9, b.x1 - b.x0 + 18, b.y1 - b.y0 + 18); ctx.setLineDash([]); }
+      drawScene(ctx, sim, running ? acc / DT : 1, t);
+      if (drag) { drawScene(ctx, drag.sim, 1, t); if (!drag.ok) { ctx.fillStyle = "rgba(255,60,70,.42)"; for (const f of footprint(drag.spec)) { ctx.beginPath(); f.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fill(); } } }
+      fx.draw(ctx, dt);
+    },
+    close() { app.canvas.removeEventListener("pointerdown", down); window.removeEventListener("pointermove", moved); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); app.rolling(0); fx.clear(); }
+  };
+}
