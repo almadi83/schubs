@@ -1,0 +1,36 @@
+import ball from "./ball.js";
+import balloon from "./balloon.js";
+import basket from "./basket.js";
+import bell from "./bell.js";
+import bird from "./bird.js";
+import board from "./board.js";
+import bucket from "./bucket.js";
+import candle from "./candle.js";
+import cat from "./cat.js";
+import conveyor from "./conveyor.js";
+import crate from "./crate.js";
+import domino from "./domino.js";
+import fan from "./fan.js";
+import frog from "./frog.js";
+import funnel from "./funnel.js";
+import gate from "./gate.js";
+import hamster from "./hamster.js";
+import horn from "./horn.js";
+import magnet from "./magnet.js";
+import metalball from "./metalball.js";
+import needle from "./needle.js";
+import ramp from "./ramp.js";
+import rope from "./rope.js";
+import rubber from "./rubber.js";
+import scissors from "./scissors.js";
+import seesaw from "./seesaw.js";
+import shelf from "./shelf.js";
+import sled from "./sled.js";
+import snapper from "./snapper.js";
+import spring from "./spring.js";
+import star from "./star.js";
+import toast from "./toast.js";
+import toaster from "./toaster.js";
+
+// Verzeichnis aller Teile: neues Teil = neue Datei + Eintrag hier
+export const PARTS = { ball, balloon, basket, bell, bird, board, bucket, candle, cat, conveyor, crate, domino, fan, frog, funnel, gate, hamster, horn, magnet, metalball, needle, ramp, rope, rubber, scissors, seesaw, shelf, sled, snapper, spring, star, toast, toaster };

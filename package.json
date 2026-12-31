@@ -1,0 +1,1 @@
+{"name":"schubs","private":true,"type":"module","scripts":{"start":"node tools/server.mjs","test":"node tests/levels.mjs && node tests/physics.mjs","test:browser":"node tests/browser.cjs"}}

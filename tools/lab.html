@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Labor</title><style>body{margin:0;background:#fff;font:12px sans-serif}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+// Übersicht zum Bauen: zeigt Level mit Lösung und Bahnen der bewegten Teile. ?ids=level-01,level-02&mode=solution|start|bonus
+import { LEVELS } from "../levels/index.js"; import { Sim } from "../js/sim/world.js"; import { room } from "../js/render/rooms.js"; import { drawStatic, drawScene } from "../js/render/scene.js";
+await document.fonts.ready;
+const q = new URLSearchParams(location.search), ids = q.get("ids").split(","), mode = q.get("mode") || "solution", cols = +q.get("cols") || 2, s = +q.get("s") || .6;
+const c = document.getElementById("c"); c.width = 1280 * s * cols; c.height = 660 * s * Math.ceil(ids.length / cols); const x = c.getContext("2d");
+ids.forEach((id, n) => { const L = LEVELS.find(l => l.id === id), placed = mode === "start" ? [] : mode === "bonus" ? L.bonusSolution : L.solution;
+  x.save(); x.translate(1280 * s * (n % cols), 660 * s * Math.floor(n / cols)); x.scale(s, s); x.beginPath(); x.rect(0, 0, 1278, 658); x.clip(); room(x, L.room, false);
+  const a = new Sim(L, placed), b = new Sim(L, placed); drawStatic(x, a); drawScene(x, a, 1, 1);
+  const cs = ["#e11", "#06c", "#090", "#a0a", "#e80", "#088"]; const tr = new Map();
+  while (b.time < 30 && !(b.done && b.time > b.doneAt + 2.5) && !b.idle) { b.step(); b.events.length = 0; if (b.steps % 3 === 0) for (const [i, d] of b.dynamics()) { if (!tr.has(d)) tr.set(d, []); const p = d.getWorldCenter(); tr.get(d).push([p.x * 50, p.y * 50]); } }
+  let k = 0; for (const [, p] of tr) { x.fillStyle = cs[k++ % 6]; for (const [px, py] of p) x.fillRect(px - 2, py - 2, 4, 4); }
+  x.fillStyle = "#000"; x.font = "bold 24px sans-serif"; x.fillText(`${id} ${L.name} · ${b.done ? "OK " + b.doneAt.toFixed(1) + "s" : "NICHT"}${b.bonus ? " +Bonus" : ""} t=${b.time.toFixed(1)}`, 90, 34); x.restore(); });
+document.title = "fertig";
+</script>
