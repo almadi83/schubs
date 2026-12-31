@@ -4,7 +4,7 @@
 
 Baue „Schubs!“, ein Physik-Puzzle für den Browser: Teile platzieren, Start drücken, Kettenreaktion beobachten, Ziel erreichen. Zielgruppe: Kinder ab etwa 9. Zielgerät: 10-Zoll-Tablet Amazon Fire HD 10 im Querformat.
 
-- Arbeite die Etappen in Abschnitt 11 der Reihe nach ab. Nach jeder Etappe: Tests laufen lassen, committen, pushen.
+- Arbeite die Etappen in Abschnitt 11 der Reihe nach ab. Nach jeder Etappe: Tests laufen lassen, committen, Pull Request nach `main` öffnen und selbst mergen. Der genaue Ablauf steht in `CLAUDE.md`.
 - Führe `PROGRESS.md`: was fertig ist, was offen ist, welche Entscheidungen gefallen sind. Nach einer Unterbrechung dort weitermachen.
 - Der Auftraggeber schläft vermutlich. Bei Unklarheiten die einfachste sinnvolle Lösung wählen und in `PROGRESS.md` notieren, nicht auf Antwort warten.
 - Lieber weniger Level, die sicher funktionieren, als 30 halbfertige. Ungelöste Level nicht freischalten, sondern als offen notieren.
@@ -251,5 +251,5 @@ Ein echtes Fire-Tablet lässt sich so nicht nachstellen. In `PROGRESS.md` festha
 - [ ] Alle Screenshots angesehen und nachgebessert
 - [ ] Kein Laden von fremden Servern
 - [ ] README, CHANGELOG und PROGRESS aktuell
-- [ ] Alles auf `main` gepusht
+- [ ] Alles nach `main` gemergt, keine offenen Pull Requests
 - [ ] Ehrliche Liste offener Punkte in `PROGRESS.md`
