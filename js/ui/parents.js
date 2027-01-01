@@ -16,5 +16,6 @@ export function parents(app) {
   sum(app, "Für Eltern", "Bitte ausrechnen:", () => {
     const v = dialog(app.ui, "Elternbereich", "Nach wie vielen Minuten soll das Spiel an eine Pause erinnern?", [["Spielstände zurücksetzen", "stop", sure], ["Fertig", "main", null]]), row = el("div", "row pauses");
     const fill = () => { row.replaceChildren(); for (const m of PAUSES) row.append(btn("", m ? String(m) : "Nie", () => { save.setPause(m); app.sound({ type: "tap" }); fill(); }, "txt" + (save.pause() === m ? " main" : ""))); }; fill(); v.querySelector("p").after(row);
+    const d = save.since(); row.after(el("p", "since", d ? `Spielstand gespeichert seit ${new Date(d).toLocaleString("de-DE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} Uhr.` : "Achtung: Dieser Browser speichert keine Spielstände."));
   });
 }

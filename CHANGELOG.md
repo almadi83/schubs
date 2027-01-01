@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.2.1
+- Raumwechsel, Levelstart und Vollbild ohne lange Wartezeit: der Hintergrund kommt ohne Weichzeichner-Filter aus.
+- Schnellerer Start: alle Programmteile werden gleichzeitig geladen.
+- Spielstand liegt zusätzlich in einer Datenbank und übersteht auch ein plötzliches Beenden.
+- Elternbereich zeigt, seit wann der Spielstand besteht.
+
 ## 1.2.0
 - Elternbereich auf dem Startbild, geschützt durch eine Rechenaufgabe. Dort lassen sich die Spielstände zurücksetzen (zwei Rückfragen und noch eine Rechenaufgabe).
 - Pausen-Erinnerung nach 30, 45 oder 60 Minuten, im Elternbereich einstellbar oder abschaltbar. Voreingestellt sind 45 Minuten.

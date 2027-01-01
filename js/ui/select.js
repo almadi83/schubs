@@ -5,7 +5,7 @@ import * as save from "../save.js";
 const TABS = [["garage", "Garage"], ["werkstatt", "Werkstatt"], ["dachboden", "Dachboden"], ["kueche", "Küche"], ["rummel", "Rummel"], ["garten", "Garten"]];
 export function select(app, arg) {
   let tab = arg?.room; if (!tab) { const n = LEVELS.find(l => save.unlocked(LEVELS, l) && !save.stars(l.id)[0]); tab = (n || LEVELS[0]).room; }
-  const ui = app.ui; let bg;
+  const ui = app.ui; let bg, drawn = null;
   function overview() {
     const sum = save.total(LEVELS), next = LEVELS.find(l => l.unlock > sum), need = next && next.unlock - sum;
     const rows = TABS.map(([id, name]) => { const list = LEVELS.filter(l => l.room === id), got = list.reduce((n, l) => n + save.stars(l.id).reduce((a, b) => a + b, 0), 0); return `<div><span>${name}</span><i style="--k:${got / list.length / 3 * 100}%"></i><b>${got} / ${list.length * 3}</b></div>`; }).join("");
@@ -23,6 +23,7 @@ export function select(app, arg) {
     }
     s.append(h, tabs, g); ui.append(s);
   };
-  const me = { resize() { bg = app.layer(c => room(c, tab)); }, frame(ctx) { ctx.drawImage(bg, 0, 0, 1280, 720); } };
+  const me = { resize() { bg = app.layer(c => room(c, tab)); }, frame(ctx) { if (drawn !== bg) ctx.drawImage(drawn = bg, 0, 0, 1280, 720); } // steht still, also nur einmal malen
+  };
   build(); return me;
 }

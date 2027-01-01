@@ -1,0 +1,6 @@
+// node tools/tempo.cjs : misst auf sechsfach gebremster CPU, wie lange Raumwechsel und Levelstart dauern
+const { chromium } = require("playwright");
+(async () => { const { serve } = await import("./server.mjs"), s = await serve(8126), b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.5 }), p = await c.newPage(); let n = 0; p.on("request", () => n++);
+  const cdp = await c.newCDPSession(p); await cdp.send("Emulation.setCPUThrottlingRate", { rate: 6 }); const t0 = Date.now(); await p.goto("http://localhost:8126/"); await p.waitForSelector(".title-play"); console.log("Laden", Date.now() - t0, "ms,", n, "Dateien");
+  const go = (name, sel) => p.evaluate(sel => new Promise(ok => { const t = performance.now(); document.querySelector(sel).click(); const c = document.getElementById("field"); requestAnimationFrame(() => requestAnimationFrame(() => { c.getContext("2d").getImageData(0, 0, 1, 1); ok(performance.now() - t); })); }), sel).then(t => console.log(name, t.toFixed(0), "ms"));
+  await go("Auswahl", ".title-play"); for (const [i, r] of [[3, "Dachboden"], [4, "Küche"], [2, "Werkstatt"], [5, "Rummel"], [4, "Küche wieder"], [1, "Garage"]]) await go(r, `.tabs button:nth-child(${i})`); await go("Level 1", '.card[data-id="level-01"]'); await b.close(); s.close(); process.exit(0); })();
