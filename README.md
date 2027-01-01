@@ -1,6 +1,6 @@
 # Schubs!
 
-Ein Physik-Puzzle für den Browser: Teile hinlegen, Start drücken, Kettenreaktion anschauen. 30 Level und 3 Bonuslevel, gemacht für Kinder ab etwa 9 und ein 10-Zoll-Tablet im Querformat. Keine Werbung, kein Tracking, keine Anmeldung.
+Ein Physik-Puzzle für den Browser: Teile hinlegen, Start drücken, Kettenreaktion anschauen. 50 Level und 3 Bonuslevel, gemacht für Kinder ab etwa 9 und ein 10-Zoll-Tablet im Querformat. Keine Werbung, kein Tracking, keine Anmeldung.
 
 **Spielen:** https://almadi83.github.io/schubs/
 
@@ -14,16 +14,16 @@ node tools/server.mjs        # dann http://localhost:8080 öffnen
 ## Tests
 ```
 node tests/levels.mjs        # alle Level lösbar? (einzeln: node tests/levels.mjs level-07)
-node tests/physics.mjs       # Kugeln, Ruhe, Seile
+node tests/physics.mjs       # Physik plausibel? Fallzeit, Hang, Abprall, Seile, Wind
 node tests/browser.cjs bilder  # Browsertest mit Touch, legt Bilder in den Ordner "bilder" (braucht Playwright)
 ```
 
 ## Neues Level
-1. Datei `levels/level-31.js` nach dem Vorbild der anderen anlegen. Die `id` danach **nie** ändern, daran hängen die Sterne.
+1. Datei `levels/level-51.js` nach dem Vorbild der anderen anlegen. Die `id` danach **nie** ändern, daran hängen die Sterne.
 2. In `levels/index.js` importieren und in die Liste eintragen.
-3. `solution` grob ausfüllen, dann `node tools/tune.mjs level-31` starten. Das Werkzeug sucht eine großzügige Lösung, einen Platz für den Glitzerstern (`{ type: "star", id: "stern", x: 60, y: 90 }`) und eine Bonuslösung und schreibt sie in die Datei.
-4. Ansehen: `http://localhost:8080/tools/lab.html?ids=level-31` zeigt Aufbau und Flugbahnen (`&mode=bonus` für die Bonuslösung).
-5. `node tests/levels.mjs level-31` muss grün sein.
+3. `solution` grob ausfüllen, dann `node tools/tune.mjs level-51` starten. Das Werkzeug sucht eine großzügige Lösung, einen Platz für den Glitzerstern (`{ type: "star", id: "stern", x: 60, y: 90 }`) und eine Bonuslösung und schreibt sie in die Datei.
+4. Ansehen: `http://localhost:8080/tools/lab.html?ids=level-51` zeigt Aufbau und Flugbahnen (`&mode=bonus` für die Bonuslösung).
+5. `node tests/levels.mjs level-51` muss grün sein.
 
 Das Spielfeld ist 1280 × 720 groß, der Boden liegt bei y = 600. Eigene Teile liegen auf einem 20er-Raster.
 
@@ -39,4 +39,4 @@ Eine Datei in `js/parts/` und ein Eintrag in `js/parts/index.js`. Ein Teil beste
 Im Eltern-Dashboard (parents.amazon.de) das Kind auswählen und unter den Einstellungen bei Inhalten bzw. Webbrowser die Adresse des Spiels als erlaubte Webseite hinzufügen. Die Bezeichnungen der Menüpunkte können je nach Version abweichen.
 
 ## Lizenzen
-Physik: [Planck.js](vendor/planck-LICENSE.txt) (MIT). Schrift: [Fredoka](assets/fredoka-LICENSE.txt) (SIL OFL). Grafik, Geräusche und Level sind selbst gemacht.
+Physik-Engine: [Planck.js](https://github.com/piqnt/planck.js) 1.4.2 von Ali Shakiba, eine JavaScript-Fassung von [Box2D](https://box2d.org) von Erin Catto ([MIT-Lizenz](vendor/planck-LICENSE.txt)). Sie liegt fest in `vendor/`, es wird nichts nachgeladen. Regeln, Bauteile und Level darüber sind selbst geschrieben. Schrift: [Fredoka](assets/fredoka-LICENSE.txt) (SIL OFL). Grafik, Geräusche und Level sind selbst gemacht.

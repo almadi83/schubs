@@ -5,17 +5,17 @@ export default {
   task: "Bring den Gummiball in den Korb.",
   hint: "Die schwere Kugel muss auf die hohe Seite der Wippe.",
   fixed: [
-    { type: "ball", id: "kugel", x: 480, y: 100 },
-    { type: "seesaw", id: "wippe", x: 680, y: 600 },
-    { type: "rubber", id: "ball", x: 590, y: 558 },
-    { type: "shelf", x: 980, y: 460, w: 280, h: 16, angle: 10 },
-    { type: "basket", id: "korb", x: 1190, y: 600 },
-    { type: "star", id: "stern", x: 480, y: 200 }
+    { type: "ball", id: "kugel", x: 340, y: 100 },
+    { type: "seesaw", id: "wippe", x: 720, y: 600 },
+    { type: "rubber", id: "ball", x: 630, y: 558 },
+    { type: "shelf", x: 1010, y: 480, w: 280, h: 16, angle: 10 },
+    { type: "basket", id: "korb", x: 1205, y: 600 },
+    { type: "star", id: "stern", x: 500, y: 180 }
   ],
-  inventory: [{ type: "ramp", count: 1 }],
+  inventory: [{ type: "ramp", count: 2 }],
   goal: { type: "inside", object: "ball", target: "korb" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 1,
-  solution: [ { type: "ramp", x: 500, y: 140, angle: 15 } ],
-  bonusSolution: [ { type: "ramp", x: 500, y: 200, angle: 15 } ]
+  parPieces: 2,
+  solution: [ { type: "ramp", x: 340, y: 160, angle: 60 }, { type: "ramp", x: 480, y: 300, angle: 15 } ],
+  bonusSolution: [ { type: "ramp", x: 400, y: 180, angle: 30 }, { type: "ramp", x: 480, y: 260, angle: 15 } ]
 };

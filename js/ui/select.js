@@ -2,7 +2,7 @@ import { LEVELS } from "../../levels/index.js";
 import { room } from "../render/rooms.js";
 import { btn, el, icon, starSvg } from "./dom.js";
 import * as save from "../save.js";
-const TABS = [["garage", "Garage"], ["werkstatt", "Werkstatt"], ["dachboden", "Dachboden"], ["garten", "Garten"]];
+const TABS = [["garage", "Garage"], ["werkstatt", "Werkstatt"], ["dachboden", "Dachboden"], ["kueche", "Küche"], ["rummel", "Rummel"], ["garten", "Garten"]];
 export function select(app, arg) {
   let tab = arg?.room; if (!tab) { const n = LEVELS.find(l => save.unlocked(LEVELS, l) && !save.stars(l.id)[0]); tab = (n || LEVELS[0]).room; }
   const ui = app.ui; let bg;

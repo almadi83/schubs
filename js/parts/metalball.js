@@ -7,6 +7,7 @@ export default {
   create(sim, i) {
     const b = sim.body(i, { type: "dynamic", bullet: true, spin: .3, damping: .02 });
     sim.circle(b, R, { density: 5, friction: .5, restitution: .1 });
+    sim.sphere(b, R);
   },
   draw(ctx, v) {
     const p = v.p[0];

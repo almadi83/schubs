@@ -9,8 +9,8 @@ export default {
     if (i.t != null && sim.time - i.t < .8) return;
     i.t = sim.time; i.done = true; sim.emit("honk", i.x, i.y); sim.noise(i.x, i.y);
     const zone = p => { const dx = (p.x - i.x) * i.dir; return dx > 0 && dx < 220 && Math.abs(p.y - i.y) < 70; };
-    for (const [o, b] of sim.dynamics()) if (o.part.light && zone(sim.pos(b))) { const v = sim.vel(b); sim.setVel(b, v.x + 420 * i.dir, v.y - 120); }
-    for (const o of sim.insts) if (o.part.blow && zone(o.part.flame(sim, o))) o.part.blow(sim, o);
+    for (const [o, b] of sim.dynamics()) if (o.part.light && zone(sim.pos(b)) && !sim.blocked(i, sim.pos(b), [i, o])) { const v = sim.vel(b); sim.setVel(b, v.x + 420 * i.dir, v.y - 120); }
+    for (const o of sim.insts) if (o.part.blow && zone(o.part.flame(sim, o)) && !sim.blocked(i, o.part.flame(sim, o), [i, o])) o.part.blow(sim, o);
   },
   draw(ctx, v) {
     const k = since(v.t, v.s.t, .5), q = k < 1 ? Math.sin(k * Math.PI) : 0;

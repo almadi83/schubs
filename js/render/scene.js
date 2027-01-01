@@ -13,7 +13,7 @@ export function view(sim, i, k, t) {
 export function drawStatic(ctx, sim) { for (const i of sim.insts) if (i.part.static && !i.own) i.part.draw(ctx, view(sim, i, 1, 0)); }
 
 export function drawScene(ctx, sim, k, t, skip) {
-  const live = sim.insts.filter(i => i !== skip && !(i.part.static && !i.own));
+  const live = sim.insts.filter(i => i !== skip && !i.hidden && !(i.part.static && !i.own));
   const vs = live.map(i => [i, view(sim, i, k, t)]);
   const layer = f => { for (const [i, v] of vs) if (f(i)) i.part.draw(ctx, v); };
   const back = i => i.type === "gate" || i.part.front;

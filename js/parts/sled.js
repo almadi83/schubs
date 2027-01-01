@@ -15,7 +15,7 @@ export default {
   draw(ctx, v) {
     at(ctx, v.p[0], 1, () => {
       solid(ctx, () => rr(ctx, -50, -46, 100, 32, 8), "#e58a4e", v.own, "#7d431b"); line(ctx, [[-38, -36], [38, -36]], "rgba(255,255,255,.5)", 4); line(ctx, [[-38, -26], [38, -26]], "rgba(125,67,27,.35)", 3);
-      for (const x of [-34, 34]) { circ(ctx, x, -13, 13); ctx.fillStyle = C.ink; ctx.fill(); circ(ctx, x, -13, 6); ctx.fillStyle = "#dfe5f1"; ctx.fill(); }
+      for (const x of [-34, 34]) { circ(ctx, x, -13, 13); ctx.fillStyle = C.ink; ctx.fill(); circ(ctx, x, -13, 6); ctx.fillStyle = "#dfe5f1"; ctx.fill(); const q = v.p[0].x / 13 + x, c = Math.cos(q) * 10, s = Math.sin(q) * 10; line(ctx, [[x - c, -13 - s], [x + c, -13 + s]], "#8d97ad", 2.5); }
       if (v.s.held) { line(ctx, [[-20, -58], [-20, -10]], C.red, 6); circ(ctx, -20, -60, 7); ctx.fillStyle = C.red; ctx.fill(); }
     });
   }

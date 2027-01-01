@@ -2,7 +2,7 @@ import { room } from "../render/rooms.js";
 import { C, circ, solid, rr, TAU } from "../render/draw.js";
 import { btn, el } from "./dom.js";
 import * as save from "../save.js";
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 const LET = [["S", 316, C.red], ["h", 590, C.blue], ["u", 712, C.green], ["b", 836, C.orange], ["s", 950, C.purple]], BASE = 390, CX = 456, R = 78;
 
 /** Billardkugel, die als C lesbar ist: schwarzer Körper, weißer Kreis, Öffnung rechts */
