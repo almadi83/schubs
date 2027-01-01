@@ -1,0 +1,31 @@
+export default {
+  id: "level-240",
+  name: "Hofzeremonie",
+  room: "schloss",
+  task: "Zünde die Kerze an.",
+  hint: "Die Lupe bündelt das Licht. Am kleinen Kreis wird es heiß. Nicht jedes Teil wird gebraucht.",
+  fixed: [
+    { type: "metalball", id: "kugel", x: 740, y: 140 },
+    { type: "button", x: 600, y: 600, opens: "lampe2" },
+    { type: "sunlamp", id: "lampe2", x: 240, y: 440, angle: -120, off: true },
+    { type: "rubber", id: "kugel2", x: 500, y: 300 },
+    { type: "rope", a: { x: 500, y: 180 }, b: { id: "kugel2", dy: -20 } },
+    { type: "portal", x: 620, y: 520 },
+    { type: "portal", x: 280, y: 240 },
+    { type: "button", x: 240, y: 600, opens: "lampe3" },
+    { type: "sunlamp", id: "lampe3", x: 580, y: 320, angle: -60, off: true },
+    { type: "ball", id: "kugel3", x: 300, y: 322 },
+    { type: "rope", a: { x: 300, y: 160 }, b: { id: "kugel3", dy: -22 } },
+    { type: "button", x: 340, y: 600, opens: "lampe4" },
+    { type: "sunlamp", id: "lampe4", x: 1060, y: 540, angle: -60, off: true },
+    { type: "shelf", x: 860, y: 500, w: 100 },
+    { type: "candle", id: "kerze", x: 860, y: 500, lit: false },
+    { type: "star", id: "stern", x: 260, y: 540 }
+  ],
+  inventory: [{ type: "lens", count: 3 }, { type: "mirror", count: 3 }, { type: "bucketbelt", count: 1 }, { type: "tipper", count: 1 }, { type: "conveyor", count: 1 }, { type: "funnel", count: 1 }, { type: "board", count: 1 }],
+  goal: { type: "light", target: "kerze" },
+  bonus: { type: "star", target: "stern" },
+  parPieces: 9,
+  solution: [{ type: "lens", x: 440, y: 220 }, { type: "tipper", x: 860, y: 380 }, { type: "bucketbelt", x: 820, y: 240 }, { type: "mirror", x: 1120, y: 440, angle: 60 }, { type: "mirror", x: 640, y: 220, angle: 60 }, { type: "mirror", x: 140, y: 240, angle: -60 }, { type: "lens", x: 1000, y: 440 }, { type: "lens", x: 360, y: 240 }, { type: "conveyor", x: 480, y: 500 }],
+  bonusSolution: [{ type: "lens", x: 440, y: 220 }, { type: "tipper", x: 860, y: 380 }, { type: "bucketbelt", x: 820, y: 240 }, { type: "mirror", x: 1120, y: 440, angle: 60 }, { type: "mirror", x: 640, y: 220, angle: 60 }, { type: "mirror", x: 140, y: 240, angle: -60 }, { type: "lens", x: 1000, y: 440 }, { type: "lens", x: 360, y: 240 }, { type: "conveyor", x: 480, y: 440 }]
+};

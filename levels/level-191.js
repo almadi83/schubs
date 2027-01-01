@@ -5,18 +5,18 @@ export default {
   task: "Läute die Glocke.",
   hint: "Setz die Rutsche unter die fallende Kugel. Dreh die Kanone zum Ziel.",
   fixed: [
-    { type: "ball", id: "kugel", x: 600, y: 120 },
-    { type: "spring", x: 580, y: 480 },
-    { type: "button", x: 480, y: 600, opens: "kiste2" },
-    { type: "dispenser", id: "kiste2", x: 1100, y: 240 },
-    { type: "metalball", id: "kugel2", x: 1100, y: 220 },
-    { type: "bell", id: "glocke", x: 960, y: 380 },
-    { type: "star", id: "stern", x: 820, y: 540 }
+    { type: "ball", id: "kugel", x: 180, y: 120 },
+    { type: "bumper", x: 80, y: 140 },
+    { type: "button", x: 480, y: 220, opens: "kiste2" },
+    { type: "dispenser", id: "kiste2", x: 940, y: 300 },
+    { type: "ball", id: "kugel2", x: 940, y: 280 },
+    { type: "bell", id: "glocke", x: 1140, y: 520 },
+    { type: "star", id: "stern", x: 220, y: 520 }
   ],
-  inventory: [{ type: "slide", count: 1 }, { type: "cannon", count: 1 }, { type: "spring", count: 1 }, { type: "ramp", count: 2 }],
+  inventory: [{ type: "slide", count: 1 }, { type: "cannon", count: 1 }, { type: "spring", count: 3 }, { type: "ramp", count: 1 }, { type: "turbo", count: 1 }],
   goal: { type: "ring", target: "glocke" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 5,
-  solution: [{ type: "cannon", x: 240, y: 340, angle: -60 }, { type: "spring", x: 420, y: 280 }, { type: "ramp", x: 1100, y: 380, angle: -15 }, { type: "slide", x: 640, y: 200 }, { type: "ramp", x: 780, y: 280, angle: -30 }],
-  bonusSolution: [{ type: "cannon", x: 240, y: 340, angle: -60 }, { type: "spring", x: 420, y: 280 }, { type: "ramp", x: 1100, y: 300, angle: -15 }, { type: "slide", x: 640, y: 200 }, { type: "ramp", x: 780, y: 280, angle: -30 }]
+  parPieces: 6,
+  solution: [{ type: "cannon", x: 780, y: 260, angle: -60 }, { type: "spring", x: 1120, y: 200, angle: -45 }, { type: "ramp", x: 620, y: 280, angle: -15 }, { type: "spring", x: 420, y: 360 }, { type: "spring", x: 160, y: 240, angle: 30 }, { type: "slide", x: 980, y: 420 }],
+  bonusSolution: [{ type: "cannon", x: 780, y: 260, angle: -60 }, { type: "spring", x: 1120, y: 200, angle: -45 }, { type: "ramp", x: 580, y: 280, angle: -15 }, { type: "spring", x: 420, y: 360 }, { type: "spring", x: 160, y: 240, angle: 30 }, { type: "slide", x: 980, y: 420 }]
 };

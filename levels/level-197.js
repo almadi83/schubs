@@ -2,21 +2,21 @@ export default {
   id: "level-197",
   name: "Milchstraße",
   room: "weltraum",
-  task: "Bring die Billardkugel aus der Kiste in den Korb.",
-  hint: "Triffst du den Pilz seitlich, geht es zur Seite. Der Schwung bleibt beim Türwechsel erhalten.",
+  task: "Bring die Metallkugel aus der Kiste in den Korb.",
+  hint: "Der Schwung bleibt beim Türwechsel erhalten. Dreh die Feder passend.",
   fixed: [
-    { type: "rubber", id: "kugel", x: 640, y: 140 },
-    { type: "button", x: 520, y: 440, opens: "kiste2" },
-    { type: "dispenser", id: "kiste2", x: 540, y: 260 },
-    { type: "ball", id: "kugel2", x: 540, y: 240 },
-    { type: "bumper", x: 1100, y: 560 },
-    { type: "basket", id: "korb", x: 980, y: 600 },
-    { type: "star", id: "stern", x: 1120, y: 180 }
+    { type: "ball", id: "kugel", x: 160, y: 100 },
+    { type: "button", x: 1180, y: 600, opens: "kiste2" },
+    { type: "dispenser", id: "kiste2", x: 660, y: 260 },
+    { type: "metalball", id: "kugel2", x: 660, y: 240 },
+    { type: "ramp", x: 300, y: 360, angle: -30 },
+    { type: "basket", id: "korb", x: 200, y: 600 },
+    { type: "star", id: "stern", x: 260, y: 160 }
   ],
-  inventory: [{ type: "bumper", count: 1 }, { type: "portal", count: 2 }, { type: "turbo", count: 1 }, { type: "ramp", count: 1 }],
+  inventory: [{ type: "portal", count: 2 }, { type: "spring", count: 1 }, { type: "turbo", count: 1 }, { type: "ramp", count: 2 }, { type: "board", count: 1 }],
   goal: { type: "inside", object: "kugel2", target: "korb" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 5,
-  solution: [{ type: "turbo", x: 900, y: 460, angle: 30, flip: true }, { type: "ramp", x: 640, y: 420, angle: 30 }, { type: "bumper", x: 300, y: 460 }, { type: "portal", x: 360, y: 560 }, { type: "portal", x: 1160, y: 240 }],
-  bonusSolution: [{ type: "turbo", x: 900, y: 460, angle: 30, flip: true }, { type: "ramp", x: 640, y: 420, angle: 30 }, { type: "bumper", x: 300, y: 460 }, { type: "portal", x: 360, y: 560 }, { type: "portal", x: 1120, y: 180 }]
+  parPieces: 6,
+  solution: [{ type: "portal", x: 180, y: 400 }, { type: "turbo", x: 140, y: 220, angle: 15 }, { type: "portal", x: 400, y: 380 }, { type: "ramp", x: 320, y: 500, angle: 15 }, { type: "spring", x: 500, y: 500 }, { type: "ramp", x: 660, y: 360, angle: -30 }],
+  bonusSolution: [{ type: "portal", x: 180, y: 400 }, { type: "turbo", x: 100, y: 180 }, { type: "portal", x: 400, y: 380 }, { type: "ramp", x: 320, y: 500, angle: 15 }, { type: "spring", x: 500, y: 500 }, { type: "ramp", x: 660, y: 360, angle: -30 }]
 };

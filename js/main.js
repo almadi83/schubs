@@ -35,7 +35,7 @@ let played = 0, touched = 0, away = 0;
 for (const n of ["pointerdown", "pointermove", "pointerup"]) window.addEventListener(n, () => { touched = performance.now(); }, { capture: true, passive: true });
 function rest(now, dt) {
   if (screen.name === "title") return; played += dt; const m = save.pause(), s = screen.state;
-  if (!m || played < m * 60 || now - touched < 3000 || s?.running || s?.over || ui.querySelector(".veil")) return;
+  if (!m || played < m * 60 || now - touched < 3000 || s?.running || s?.over || ui.querySelector(".veil, .film")) return;
   played = 0; dialog(ui, "Kleine Pause?", `Du spielst schon ${m} Minuten. Streck dich mal und schau aus dem Fenster!`, [["Okay", "main", null]]);
 }
 let before = 0;

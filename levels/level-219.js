@@ -1,0 +1,31 @@
+export default {
+  id: "level-219",
+  name: "Lange Leitung",
+  room: "labor",
+  task: "Zünde die Kerze an.",
+  hint: "Der Brennpunkt der Lupe muss genau das Seil, die Kerze oder den Ballon treffen. Nicht jedes Teil wird gebraucht.",
+  fixed: [
+    { type: "metalball", id: "kugel", x: 740, y: 120 },
+    { type: "funnel", x: 640, y: 360 },
+    { type: "funnel", x: 360, y: 460 },
+    { type: "bell", x: 440, y: 560 },
+    { type: "bird", x: 860, y: 600, flip: true, pulls: "kiste2" },
+    { type: "dispenser", id: "kiste2", x: 460, y: 180 },
+    { type: "rubber", id: "kugel2", x: 460, y: 160 },
+    { type: "button", x: 460, y: 320, opens: "lampe3" },
+    { type: "sunlamp", id: "lampe3", x: 860, y: 340, angle: 30, off: true },
+    { type: "rubber", id: "kugel3", x: 880, y: 240 },
+    { type: "rope", a: { x: 880, y: 120 }, b: { id: "kugel3", dy: -20 } },
+    { type: "button", x: 1220, y: 600, opens: "lampe4" },
+    { type: "sunlamp", id: "lampe4", x: 160, y: 240, angle: 120, off: true },
+    { type: "shelf", x: 380, y: 400, w: 100 },
+    { type: "candle", id: "kerze", x: 380, y: 400, lit: false },
+    { type: "star", id: "stern", x: 780, y: 360 }
+  ],
+  inventory: [{ type: "lens", count: 2 }, { type: "mirror", count: 3 }, { type: "turbo", count: 1 }, { type: "ramp", count: 2 }, { type: "funnel", count: 1 }, { type: "bumper", count: 1 }],
+  goal: { type: "light", target: "kerze" },
+  bonus: { type: "star", target: "stern" },
+  parPieces: 8,
+  solution: [{ type: "lens", x: 1020, y: 180 }, { type: "ramp", x: 900, y: 300, angle: 30 }, { type: "turbo", x: 640, y: 520, angle: 30, flip: true }, { type: "mirror", x: 1100, y: 180, angle: 45 }, { type: "ramp", x: 720, y: 280, angle: -30 }, { type: "mirror", x: 100, y: 340, angle: 60 }, { type: "mirror", x: 1100, y: 480, angle: -30 }, { type: "lens", x: 240, y: 340 }],
+  bonusSolution: [{ type: "lens", x: 1020, y: 180 }, { type: "ramp", x: 900, y: 300, angle: 30 }, { type: "turbo", x: 640, y: 520, angle: 30, flip: true }, { type: "mirror", x: 1100, y: 180, angle: 45 }, { type: "ramp", x: 640, y: 240, angle: -30 }, { type: "mirror", x: 100, y: 340, angle: 60 }, { type: "mirror", x: 1100, y: 480, angle: -30 }, { type: "lens", x: 240, y: 340 }]
+};

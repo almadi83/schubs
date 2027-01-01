@@ -1,6 +1,6 @@
 # Schubs!
 
-Ein Physik-Puzzle für den Browser: Teile hinlegen, Start drücken, Kettenreaktion anschauen. 200 Level und 3 Bonuslevel, gemacht für Kinder ab etwa 9 und ein 10-Zoll-Tablet im Querformat. Keine Werbung, kein Tracking, keine Anmeldung.
+Ein Physik-Puzzle für den Browser: Teile hinlegen, Start drücken, Kettenreaktion anschauen. 250 Level und 3 Bonuslevel, gemacht für Kinder ab etwa 9 und ein 10-Zoll-Tablet im Querformat. Keine Werbung, kein Tracking, keine Anmeldung.
 
 **Spielen:** https://almadi83.github.io/schubs/
 
@@ -19,11 +19,11 @@ node tests/browser.cjs bilder  # Browsertest mit Touch, legt Bilder in den Ordne
 ```
 
 ## Neues Level
-1. Datei `levels/level-201.js` nach dem Vorbild der anderen anlegen. Die `id` danach **nie** ändern, daran hängen die Sterne.
+1. Datei `levels/level-251.js` nach dem Vorbild der anderen anlegen. Die `id` danach **nie** ändern, daran hängen die Sterne.
 2. In `levels/index.js` importieren und in die Liste eintragen.
-3. `solution` grob ausfüllen, dann `node tools/tune.mjs level-201` starten. Das Werkzeug sucht eine großzügige Lösung, einen Platz für den Glitzerstern (`{ type: "star", id: "stern", x: 60, y: 90 }`) und eine Bonuslösung und schreibt sie in die Datei.
-4. Ansehen: `http://localhost:8080/tools/lab.html?ids=level-201` zeigt Aufbau und Flugbahnen (`&mode=bonus` für die Bonuslösung).
-5. `node tests/levels.mjs level-201` muss grün sein.
+3. `solution` grob ausfüllen, dann `node tools/tune.mjs level-251` starten. Das Werkzeug sucht eine großzügige Lösung, einen Platz für den Glitzerstern (`{ type: "star", id: "stern", x: 60, y: 90 }`) und eine Bonuslösung und schreibt sie in die Datei.
+4. Ansehen: `http://localhost:8080/tools/lab.html?ids=level-251` zeigt Aufbau und Flugbahnen (`&mode=bonus` für die Bonuslösung).
+5. `node tests/levels.mjs level-251` muss grün sein.
 
 Das Spielfeld ist 1280 × 720 groß, der Boden liegt bei y = 600. Eigene Teile liegen auf einem 20er-Raster.
 

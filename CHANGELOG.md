@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.5.0
+- Nach je zehn geschafften Leveln gibt es eine Überraschung. Welche, wird hier nicht verraten. Wer einen Block schon geschafft hat, findet sie in der Levelauswahl.
+- 50 neue Level: 201 bis 250, mit sieben bis zehn Teilen und den neuen Räumen Labor und Schloss.
+- Neue Teile: Sonnenlampe, Spiegel und Lupe. Gebündeltes Licht zündet Kerzen an, brennt Seile durch und lässt Ballons platzen.
+- Level 51 bis 200 sind schwerer: erst drei, dann vier und fünf, ab Level 150 sechs Teile. Dafür sind 140 Level neu gebaut. Spielstände bleiben erhalten.
+- Ab Level 150 liegen auch Teile in der Leiste, die niemand braucht.
+
 ## 1.4.0
 - 150 neue Level: 51 bis 200 hängen hinten dran, Spielstände und die alten Level bleiben, wie sie sind.
 - Fünf neue Räume: Bahnhof, Baustelle, Strand, Fabrik und Weltraum, je 30 Level in drei Kapiteln.

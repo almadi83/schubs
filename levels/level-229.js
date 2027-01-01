@@ -1,0 +1,30 @@
+export default {
+  id: "level-229",
+  name: "Geheimrezept",
+  room: "labor",
+  task: "Puste die Kerze aus.",
+  hint: "Der Brennpunkt der Lupe muss genau das Seil, die Kerze oder den Ballon treffen. Der Spiegel lenkt den Lichtstrahl um.",
+  fixed: [
+    { type: "rubber", id: "kugel", x: 460, y: 120 },
+    { type: "conveyor", x: 480, y: 220, flip: true },
+    { type: "bell", x: 500, y: 560 },
+    { type: "bird", x: 720, y: 600, pulls: "kiste2" },
+    { type: "dispenser", id: "kiste2", x: 740, y: 300 },
+    { type: "ball", id: "kugel2", x: 740, y: 280 },
+    { type: "ramp", x: 760, y: 360, angle: 30 },
+    { type: "button", x: 1220, y: 600, opens: "lampe3" },
+    { type: "sunlamp", id: "lampe3", x: 880, y: 120, angle: 120, off: true },
+    { type: "ball", id: "kugel3", x: 1160, y: 262 },
+    { type: "rope", a: { x: 1160, y: 100 }, b: { id: "kugel3", dy: -22 } },
+    { type: "horn", id: "troete", x: 800, y: 440, flip: true },
+    { type: "shelf", x: 680, y: 500, w: 100 },
+    { type: "candle", id: "kerze", x: 680, y: 500, lit: true },
+    { type: "star", id: "stern", x: 640, y: 540 }
+  ],
+  inventory: [{ type: "lens", count: 1 }, { type: "mirror", count: 2 }, { type: "slide", count: 1 }, { type: "conveyor", count: 3 }, { type: "ramp", count: 1 }, { type: "spring", count: 1 }, { type: "pipe", count: 1 }],
+  goal: { type: "blowout", target: "kerze" },
+  bonus: { type: "star", target: "stern" },
+  parPieces: 8,
+  solution: [{ type: "lens", x: 1040, y: 240, angle: -30 }, { type: "conveyor", x: 300, y: 560 }, { type: "mirror", x: 820, y: 220, angle: 75 }, { type: "conveyor", x: 160, y: 460 }, { type: "conveyor", x: 100, y: 360, flip: true }, { type: "mirror", x: 940, y: 300 }, { type: "ramp", x: 880, y: 500, angle: 15 }, { type: "slide", x: 1140, y: 380, flip: true }],
+  bonusSolution: [{ type: "lens", x: 1040, y: 240, angle: -30 }, { type: "conveyor", x: 360, y: 520 }, { type: "mirror", x: 820, y: 220, angle: 75 }, { type: "conveyor", x: 160, y: 460 }, { type: "conveyor", x: 100, y: 360, flip: true }, { type: "mirror", x: 940, y: 300 }, { type: "ramp", x: 880, y: 500, angle: 15 }, { type: "slide", x: 1140, y: 380, flip: true }]
+};

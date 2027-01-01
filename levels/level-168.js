@@ -2,18 +2,19 @@ export default {
   id: "level-168",
   name: "Druckausgleich",
   room: "fabrik",
-  task: "Bring den Gummiball in den Korb.",
-  hint: "Was vom Band fällt, landet im Eimer. Der Knopf leert den Eimer. Etwas muss darauffallen.",
+  task: "Bring die Billardkugel in den Korb.",
+  hint: "Was vom Band fällt, landet im Eimer. Nicht jedes Teil wird gebraucht.",
   fixed: [
-    { type: "rubber", id: "kugel", x: 900, y: 120 },
-    { type: "ball", id: "kugel2", x: 1200, y: 260 },
-    { type: "basket", id: "korb", x: 440, y: 600 },
-    { type: "star", id: "stern", x: 460, y: 360 }
+    { type: "ball", id: "kugel", x: 1180, y: 100 },
+    { type: "metalball", id: "kugel2", x: 1040, y: 200 },
+    { type: "ramp", x: 140, y: 420, angle: -30 },
+    { type: "basket", id: "korb", x: 500, y: 600 },
+    { type: "star", id: "stern", x: 1100, y: 540 }
   ],
-  inventory: [{ type: "bucketbelt", count: 1 }, { type: "button", count: 1 }, { type: "bumper", count: 1 }, { type: "cannon", count: 1 }, { type: "conveyor", count: 1 }],
+  inventory: [{ type: "bucketbelt", count: 1 }, { type: "button", count: 1 }, { type: "cannon", count: 1 }, { type: "turbo", count: 1 }, { type: "ramp", count: 2 }, { type: "spring", count: 1 }],
   goal: { type: "inside", object: "kugel", target: "korb" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 5,
-  solution: [{ type: "cannon", x: 900, y: 480, angle: -120 }, { type: "bucketbelt", x: 440, y: 220, flip: true }, { type: "button", x: 1180, y: 600 }, { type: "conveyor", x: 740, y: 540, flip: true }, { type: "bumper", x: 740, y: 460 }],
-  bonusSolution: [{ type: "cannon", x: 940, y: 460, angle: -105 }, { type: "bucketbelt", x: 440, y: 220, flip: true }, { type: "button", x: 1180, y: 600 }, { type: "conveyor", x: 740, y: 540, flip: true }, { type: "bumper", x: 740, y: 460 }]
+  parPieces: 6,
+  solution: [{ type: "cannon", x: 1180, y: 340, angle: -135 }, { type: "bucketbelt", x: 620, y: 260, flip: true }, { type: "ramp", x: 860, y: 340, angle: -30 }, { type: "turbo", x: 660, y: 540, angle: 30, flip: true }, { type: "button", x: 1020, y: 480 }, { type: "ramp", x: 300, y: 440, angle: 15 }],
+  bonusSolution: [{ type: "cannon", x: 1180, y: 340, angle: -135 }, { type: "bucketbelt", x: 620, y: 260, flip: true }, { type: "ramp", x: 860, y: 340, angle: -30 }, { type: "turbo", x: 660, y: 540, angle: 30, flip: true }, { type: "button", x: 1000, y: 520 }, { type: "ramp", x: 300, y: 440, angle: 15 }]
 };

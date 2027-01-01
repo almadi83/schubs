@@ -3,16 +3,16 @@ export default {
   name: "Hoch hinaus",
   room: "baustelle",
   task: "Bring die Billardkugel in den Korb.",
-  hint: "Lass die Kugel in den Aufzug rollen. Der Turbostreifen macht schnell.",
+  hint: "Lass die Kugel in den Aufzug rollen. Das Förderband bestimmt die Richtung.",
   fixed: [
-    { type: "ball", id: "kugel", x: 1100, y: 140 },
-    { type: "basket", id: "korb", x: 500, y: 600 },
-    { type: "star", id: "stern", x: 840, y: 240 }
+    { type: "ball", id: "kugel", x: 800, y: 140 },
+    { type: "basket", id: "korb", x: 80, y: 600 },
+    { type: "star", id: "stern", x: 960, y: 280 }
   ],
-  inventory: [{ type: "lift", count: 1 }, { type: "turbo", count: 1 }, { type: "ramp", count: 1 }],
+  inventory: [{ type: "lift", count: 1 }, { type: "conveyor", count: 2 }, { type: "ramp", count: 1 }],
   goal: { type: "inside", object: "kugel", target: "korb" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 3,
-  solution: [{ type: "lift", x: 340, y: 600 }, { type: "turbo", x: 1000, y: 460, angle: 30, flip: true }, { type: "ramp", x: 1160, y: 400, angle: -15 }],
-  bonusSolution: [{ type: "lift", x: 340, y: 600 }, { type: "turbo", x: 1020, y: 420, angle: 45, flip: true }, { type: "ramp", x: 1160, y: 400, angle: -15 }]
+  parPieces: 4,
+  solution: [{ type: "lift", x: 240, y: 600, flip: true }, { type: "conveyor", x: 820, y: 380 }, { type: "conveyor", x: 1000, y: 440 }, { type: "ramp", x: 1180, y: 540, angle: -30 }],
+  bonusSolution: [{ type: "lift", x: 240, y: 600, flip: true }, { type: "conveyor", x: 840, y: 300 }, { type: "conveyor", x: 1000, y: 440 }, { type: "ramp", x: 1180, y: 540, angle: -30 }]
 };

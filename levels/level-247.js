@@ -1,0 +1,30 @@
+export default {
+  id: "level-247",
+  name: "Kronleuchter",
+  room: "schloss",
+  task: "Bring die Billardkugel aus der Kiste in den Korb.",
+  hint: "Der Brennpunkt der Lupe muss genau das Seil, die Kerze oder den Ballon treffen. Der Spiegel lenkt den Lichtstrahl um.",
+  fixed: [
+    { type: "metalball", id: "kugel", x: 120, y: 100 },
+    { type: "portal", x: 120, y: 200 },
+    { type: "portal", x: 280, y: 280 },
+    { type: "portal", x: 280, y: 500 },
+    { type: "portal", x: 1040, y: 180 },
+    { type: "button", x: 1240, y: 420, opens: "lampe2" },
+    { type: "sunlamp", id: "lampe2", x: 560, y: 520, angle: -150, off: true },
+    { type: "mirror", x: 360, y: 400, angle: 60 },
+    { type: "metalball", id: "kugel2", x: 580, y: 240 },
+    { type: "rope", a: { x: 580, y: 100 }, b: { id: "kugel2", dy: -20 } },
+    { type: "button", x: 760, y: 600, opens: "kiste3" },
+    { type: "dispenser", id: "kiste3", x: 960, y: 220 },
+    { type: "ball", id: "kugel3", x: 960, y: 200 },
+    { type: "basket", id: "korb", x: 420, y: 600 },
+    { type: "star", id: "stern", x: 1220, y: 320 }
+  ],
+  inventory: [{ type: "lens", count: 1 }, { type: "mirror", count: 1 }, { type: "bumper", count: 2 }, { type: "portal", count: 2 }, { type: "cannon", count: 2 }, { type: "ramp", count: 3 }, { type: "turbo", count: 1 }],
+  goal: { type: "inside", object: "kugel3", target: "korb" },
+  bonus: { type: "star", target: "stern" },
+  parPieces: 10,
+  solution: [{ type: "lens", x: 440, y: 160 }, { type: "mirror", x: 360, y: 160, angle: -45 }, { type: "portal", x: 700, y: 240 }, { type: "ramp", x: 820, y: 360, angle: -45 }, { type: "ramp", x: 880, y: 500, angle: 45 }, { type: "portal", x: 960, y: 300 }, { type: "cannon", x: 1180, y: 500, angle: -60 }, { type: "ramp", x: 1040, y: 560, angle: -15 }, { type: "bumper", x: 720, y: 480 }, { type: "cannon", x: 1040, y: 460, angle: -135 }],
+  bonusSolution: [{ type: "lens", x: 440, y: 160 }, { type: "mirror", x: 360, y: 160, angle: -45 }, { type: "portal", x: 700, y: 240 }, { type: "ramp", x: 820, y: 360, angle: -45 }, { type: "ramp", x: 880, y: 500, angle: 45 }, { type: "portal", x: 960, y: 300 }, { type: "cannon", x: 1120, y: 480, angle: -60 }, { type: "ramp", x: 1040, y: 560, angle: -15 }, { type: "bumper", x: 720, y: 480 }, { type: "cannon", x: 1040, y: 460, angle: -135 }]
+};

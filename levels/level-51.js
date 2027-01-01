@@ -3,17 +3,16 @@ export default {
   name: "Eimer an Bord",
   room: "bahnhof",
   task: "Läute die Glocke.",
-  hint: "Wo der Kipper steht, kippt der Eimer aus. Such zuerst die Stelle für die Rampe.",
+  hint: "Fang die Kugel mit dem Eimerband. Wo der Kipper steht, kippt der Eimer aus.",
   fixed: [
-    { type: "rubber", id: "kugel", x: 820, y: 120 },
-    { type: "bucketbelt", x: 760, y: 160, flip: true },
-    { type: "bell", id: "glocke", x: 260, y: 540 },
-    { type: "star", id: "stern", x: 840, y: 540 }
+    { type: "ball", id: "kugel", x: 380, y: 120 },
+    { type: "bell", id: "glocke", x: 760, y: 520 },
+    { type: "star", id: "stern", x: 440, y: 240 }
   ],
-  inventory: [{ type: "tipper", count: 1 }, { type: "ramp", count: 1 }],
+  inventory: [{ type: "bucketbelt", count: 1 }, { type: "tipper", count: 1 }, { type: "conveyor", count: 1 }],
   goal: { type: "ring", target: "glocke" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 2,
-  solution: [{ type: "tipper", x: 740, y: 300 }, { type: "ramp", x: 880, y: 420, angle: -45 }],
-  bonusSolution: [{ type: "tipper", x: 740, y: 300 }, { type: "ramp", x: 940, y: 480, angle: -45 }]
+  parPieces: 3,
+  solution: [{ type: "tipper", x: 680, y: 480 }, { type: "bucketbelt", x: 640, y: 340, flip: true }, { type: "conveyor", x: 360, y: 160 }],
+  bonusSolution: [{ type: "tipper", x: 680, y: 480 }, { type: "bucketbelt", x: 640, y: 340, flip: true }, { type: "conveyor", x: 300, y: 220 }]
 };

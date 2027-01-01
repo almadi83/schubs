@@ -49,6 +49,9 @@ import lift from "./lift.js";
 import slide from "./slide.js";
 import bumper from "./bumper.js";
 import portal from "./portal.js";
+import sunlamp from "./sunlamp.js";
+import mirror from "./mirror.js";
+import lens from "./lens.js";
 
 // Verzeichnis aller Teile: neues Teil = neue Datei + Eintrag hier
-export const PARTS = { ball, balloon, basket, bell, bird, board, bucket, candle, cannon, cat, conveyor, crate, domino, fan, frog, funnel, gate, hammer, hamster, hedgehog, horn, magnet, metalball, needle, pillow, pinwheel, pipe, ramp, rope, rubber, scissors, seesaw, shelf, sled, snapper, spring, star, tire, toast, toaster, trampoline, trapdoor, turbo, bucketbelt, tipper, button, dispenser, lift, slide, bumper, portal };
+export const PARTS = { ball, balloon, basket, bell, bird, board, bucket, candle, cannon, cat, conveyor, crate, domino, fan, frog, funnel, gate, hammer, hamster, hedgehog, horn, magnet, metalball, needle, pillow, pinwheel, pipe, ramp, rope, rubber, scissors, seesaw, shelf, sled, snapper, spring, star, tire, toast, toaster, trampoline, trapdoor, turbo, bucketbelt, tipper, button, dispenser, lift, slide, bumper, portal, sunlamp, mirror, lens };

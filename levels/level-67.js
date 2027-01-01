@@ -3,18 +3,18 @@ export default {
   name: "Bahnhofsglocke",
   room: "bahnhof",
   task: "Läute die Glocke.",
-  hint: "Fang die Kugel mit dem Eimerband. Der Knopf leert den Eimer. Etwas muss darauffallen.",
+  hint: "Der Knopf leert den Eimer. Etwas muss darauffallen. Dreh die Feder passend.",
   fixed: [
-    { type: "ball", id: "kugel", x: 1000, y: 140 },
-    { type: "ball", id: "kugel2", x: 340, y: 260 },
-    { type: "ramp", x: 740, y: 340, angle: -15 },
-    { type: "bell", id: "glocke", x: 1240, y: 540 },
-    { type: "star", id: "stern", x: 880, y: 400 }
+    { type: "metalball", id: "kugel", x: 300, y: 140 },
+    { type: "bucketbelt", x: 520, y: 80 },
+    { type: "metalball", id: "kugel2", x: 140, y: 140 },
+    { type: "bell", id: "glocke", x: 1180, y: 500 },
+    { type: "star", id: "stern", x: 940, y: 380 }
   ],
-  inventory: [{ type: "bucketbelt", count: 1 }, { type: "button", count: 1 }, { type: "ramp", count: 1 }],
+  inventory: [{ type: "button", count: 1 }, { type: "spring", count: 1 }, { type: "turbo", count: 1 }, { type: "board", count: 1 }],
   goal: { type: "ring", target: "glocke" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 3,
-  solution: [{ type: "button", x: 320, y: 600 }, { type: "ramp", x: 540, y: 520, angle: 30 }, { type: "bucketbelt", x: 940, y: 200 }],
-  bonusSolution: [{ type: "button", x: 320, y: 600 }, { type: "ramp", x: 540, y: 520, angle: 30 }, { type: "bucketbelt", x: 860, y: 140 }]
+  parPieces: 4,
+  solution: [{ type: "button", x: 120, y: 600 }, { type: "spring", x: 280, y: 180, angle: 45 }, { type: "turbo", x: 380, y: 360, angle: -30 }, { type: "board", x: 800, y: 320 }],
+  bonusSolution: [{ type: "button", x: 120, y: 600 }, { type: "spring", x: 280, y: 180, angle: 45 }, { type: "turbo", x: 380, y: 360, angle: -30 }, { type: "board", x: 840, y: 400 }]
 };

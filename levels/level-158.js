@@ -2,21 +2,18 @@ export default {
   id: "level-158",
   name: "Zwischenlager",
   room: "fabrik",
-  task: "Wecke den Hamster.",
-  hint: "Der Turbostreifen macht schnell. Der rote Knopf öffnet die Kiste.",
+  task: "Läute die Glocke.",
+  hint: "Der Hammer schlägt zu, sobald ihn etwas berührt. Der Turbostreifen macht schnell.",
   fixed: [
-    { type: "rubber", id: "kugel", x: 560, y: 140 },
-    { type: "button", x: 680, y: 600, opens: "kiste2" },
-    { type: "dispenser", id: "kiste2", x: 240, y: 220 },
-    { type: "metalball", id: "kugel2", x: 240, y: 200 },
-    { type: "shelf", x: 660, y: 460, w: 140 },
-    { type: "hamster", id: "hamster", x: 660, y: 460, flip: true },
-    { type: "star", id: "stern", x: 80, y: 500 }
+    { type: "metalball", id: "kugel", x: 1140, y: 100 },
+    { type: "turbo", x: 1140, y: 260, angle: 30 },
+    { type: "bell", id: "glocke", x: 60, y: 480 },
+    { type: "star", id: "stern", x: 520, y: 320 }
   ],
-  inventory: [{ type: "turbo", count: 4 }],
-  goal: { type: "wake", target: "hamster" },
+  inventory: [{ type: "hammer", count: 1 }, { type: "turbo", count: 1 }, { type: "conveyor", count: 2 }, { type: "ramp", count: 2 }, { type: "spring", count: 1 }],
+  goal: { type: "ring", target: "glocke" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 4,
-  solution: [{ type: "turbo", x: 780, y: 380, angle: 30, flip: true }, { type: "turbo", x: 220, y: 320, angle: -30 }, { type: "turbo", x: 560, y: 220, angle: 30 }, { type: "turbo", x: 1120, y: 520, angle: -15 }],
-  bonusSolution: [{ type: "turbo", x: 840, y: 420, angle: 30, flip: true }, { type: "turbo", x: 220, y: 320, angle: -30 }, { type: "turbo", x: 560, y: 220, angle: 30 }, { type: "turbo", x: 1120, y: 520, angle: -15 }]
+  parPieces: 6,
+  solution: [{ type: "hammer", x: 1140, y: 380, flip: true }, { type: "turbo", x: 900, y: 520, angle: 30, flip: true }, { type: "conveyor", x: 1080, y: 540, flip: true }, { type: "conveyor", x: 380, y: 500 }, { type: "ramp", x: 480, y: 460, angle: -15 }, { type: "ramp", x: 180, y: 500, angle: 15 }],
+  bonusSolution: [{ type: "hammer", x: 1140, y: 380, flip: true }, { type: "turbo", x: 860, y: 500, angle: 45, flip: true }, { type: "conveyor", x: 1080, y: 540, flip: true }, { type: "conveyor", x: 380, y: 500 }, { type: "ramp", x: 480, y: 460, angle: -15 }, { type: "ramp", x: 180, y: 500, angle: 15 }]
 };

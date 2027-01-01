@@ -5,17 +5,16 @@ export default {
   task: "Wecke den Vogel.",
   hint: "Fang die Kugel mit dem Eimerband. Wo der Kipper steht, kippt der Eimer aus.",
   fixed: [
-    { type: "rubber", id: "kugel", x: 840, y: 120 },
-    { type: "bucketbelt", x: 800, y: 140, flip: true },
-    { type: "ball", id: "kugel2", x: 320, y: 120 },
-    { type: "funnel", x: 720, y: 480 },
-    { type: "bird", id: "vogel", x: 700, y: 600 },
-    { type: "star", id: "stern", x: 420, y: 540 }
+    { type: "ball", id: "kugel", x: 940, y: 120 },
+    { type: "bucketbelt", x: 1000, y: 160, flip: true },
+    { type: "metalball", id: "kugel2", x: 240, y: 240 },
+    { type: "bird", id: "vogel", x: 1200, y: 600 },
+    { type: "star", id: "stern", x: 320, y: 540 }
   ],
-  inventory: [{ type: "bucketbelt", count: 1 }, { type: "tipper", count: 1 }, { type: "button", count: 1 }],
+  inventory: [{ type: "bucketbelt", count: 1 }, { type: "tipper", count: 1 }, { type: "button", count: 1 }, { type: "turbo", count: 1 }],
   goal: { type: "wake", target: "vogel" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 3,
-  solution: [{ type: "tipper", x: 880, y: 280 }, { type: "button", x: 300, y: 480 }, { type: "bucketbelt", x: 920, y: 300 }],
-  bonusSolution: [{ type: "tipper", x: 880, y: 280 }, { type: "button", x: 280, y: 440 }, { type: "bucketbelt", x: 920, y: 300 }]
+  parPieces: 4,
+  solution: [{ type: "tipper", x: 980, y: 300 }, { type: "button", x: 260, y: 480 }, { type: "turbo", x: 720, y: 540, angle: 15 }, { type: "bucketbelt", x: 1000, y: 420 }],
+  bonusSolution: [{ type: "tipper", x: 980, y: 300 }, { type: "button", x: 200, y: 460 }, { type: "turbo", x: 720, y: 540, angle: 15 }, { type: "bucketbelt", x: 1000, y: 420 }]
 };

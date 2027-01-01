@@ -5,15 +5,14 @@ export default {
   task: "Wecke den Hamster.",
   hint: "Fang die Kugel mit dem Eimerband. Wo der Kipper steht, kippt der Eimer aus.",
   fixed: [
-    { type: "metalball", id: "kugel", x: 920, y: 140 },
-    { type: "shelf", x: 120, y: 540, w: 140 },
-    { type: "hamster", id: "hamster", x: 120, y: 540 },
-    { type: "star", id: "stern", x: 1160, y: 240 }
+    { type: "ball", id: "kugel", x: 400, y: 140 },
+    { type: "hamster", id: "hamster", x: 80, y: 600, flip: true },
+    { type: "star", id: "stern", x: 780, y: 420 }
   ],
-  inventory: [{ type: "bucketbelt", count: 1 }, { type: "tipper", count: 1 }, { type: "lift", count: 1 }, { type: "ramp", count: 1 }],
+  inventory: [{ type: "bucketbelt", count: 1 }, { type: "tipper", count: 1 }, { type: "lift", count: 1 }, { type: "turbo", count: 2 }],
   goal: { type: "wake", target: "hamster" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 4,
-  solution: [{ type: "tipper", x: 900, y: 360 }, { type: "ramp", x: 820, y: 480, angle: -30 }, { type: "bucketbelt", x: 920, y: 220 }, { type: "lift", x: 260, y: 600, flip: true }],
-  bonusSolution: [{ type: "tipper", x: 900, y: 360 }, { type: "ramp", x: 820, y: 480, angle: -30 }, { type: "bucketbelt", x: 1000, y: 220 }, { type: "lift", x: 260, y: 600, flip: true }]
+  parPieces: 5,
+  solution: [{ type: "tipper", x: 500, y: 360 }, { type: "turbo", x: 1140, y: 480, angle: -15, flip: true }, { type: "bucketbelt", x: 440, y: 220, flip: true }, { type: "lift", x: 1020, y: 600 }, { type: "turbo", x: 580, y: 520, angle: 15 }],
+  bonusSolution: [{ type: "tipper", x: 500, y: 360 }, { type: "turbo", x: 1140, y: 480, angle: -15, flip: true }, { type: "bucketbelt", x: 440, y: 220, flip: true }, { type: "lift", x: 1020, y: 600 }, { type: "turbo", x: 600, y: 440 }]
 };

@@ -4,6 +4,8 @@ let list = [];
 export function clear() { list = []; }
 function add(p) { if (list.length < MAX) list.push(p); }
 export function burst(x, y, n, color, speed = 260) { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, s = speed * (.4 + Math.random() * .6); add({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 3 + Math.random() * 4, c: color || COL[i % 6], t: .6, d: .6, g: 500 }); } }
+/** Feuerwerk: Kugel aus Funken, die langsam verglüht */
+export function fire(x, y, n, color) { for (let i = 0; i < n; i++) { const a = i / n * TAU * 2, s = (i % 2 ? 250 : 140) * (.85 + Math.random() * .3); add({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 4 + Math.random() * 3, c: i % 5 ? color : "#fff", t: 1.2, d: 1, g: 150 }); } }
 export function confetti() { for (let i = 0; i < 110; i++) add({ x: Math.random() * 1280, y: -20 - Math.random() * 260, vx: Math.random() * 80 - 40, vy: 150 + Math.random() * 160, r: 6 + Math.random() * 5, c: COL[i % 6], t: 4.2, d: 1, g: 0, w: Math.random() * 6, q: 1 }); }
 export function draw(ctx, dt) {
   list = list.filter(p => (p.t -= dt) > 0);

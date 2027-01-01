@@ -3,17 +3,16 @@ export default {
   name: "Hamster im Orbit",
   room: "weltraum",
   task: "Wecke den Hamster.",
-  hint: "Der Aufzug bringt die Kugel nach oben. Der Prellpilz stößt immer von seiner Mitte weg.",
+  hint: "Der Aufzug bringt die Kugel nach oben. Nicht jedes Teil wird gebraucht.",
   fixed: [
-    { type: "rubber", id: "kugel", x: 1000, y: 120 },
-    { type: "shelf", x: 660, y: 480, w: 140 },
-    { type: "hamster", id: "hamster", x: 660, y: 480 },
-    { type: "star", id: "stern", x: 1220, y: 500 }
+    { type: "ball", id: "kugel", x: 960, y: 140 },
+    { type: "hamster", id: "hamster", x: 820, y: 600 },
+    { type: "star", id: "stern", x: 720, y: 540 }
   ],
-  inventory: [{ type: "lift", count: 1 }, { type: "bumper", count: 1 }, { type: "portal", count: 2 }, { type: "spring", count: 1 }],
+  inventory: [{ type: "lift", count: 1 }, { type: "bumper", count: 1 }, { type: "portal", count: 2 }, { type: "turbo", count: 1 }, { type: "ramp", count: 1 }, { type: "spring", count: 1 }],
   goal: { type: "wake", target: "hamster" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 5,
-  solution: [{ type: "lift", x: 80, y: 560 }, { type: "bumper", x: 980, y: 540 }, { type: "portal", x: 640, y: 540 }, { type: "spring", x: 1020, y: 160, angle: -45 }, { type: "portal", x: 820, y: 280 }],
-  bonusSolution: [{ type: "lift", x: 80, y: 560 }, { type: "bumper", x: 980, y: 540 }, { type: "portal", x: 640, y: 540 }, { type: "spring", x: 980, y: 220, angle: -30 }, { type: "portal", x: 820, y: 280 }]
+  parPieces: 6,
+  solution: [{ type: "lift", x: 320, y: 600, flip: true }, { type: "turbo", x: 960, y: 380, angle: 30, flip: true }, { type: "portal", x: 200, y: 440 }, { type: "ramp", x: 720, y: 320, angle: 30 }, { type: "portal", x: 740, y: 240 }, { type: "bumper", x: 1200, y: 560 }],
+  bonusSolution: [{ type: "lift", x: 320, y: 600, flip: true }, { type: "turbo", x: 1020, y: 440, angle: 15, flip: true }, { type: "portal", x: 200, y: 440 }, { type: "ramp", x: 720, y: 320, angle: 30 }, { type: "portal", x: 740, y: 240 }, { type: "bumper", x: 1200, y: 560 }]
 };

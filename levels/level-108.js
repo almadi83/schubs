@@ -2,24 +2,18 @@ export default {
   id: "level-108",
   name: "Nachtschicht",
   room: "baustelle",
-  task: "Puste die Kerze aus.",
-  hint: "Die Rutsche macht aus Fallen Rollen. In der Reihe fehlt ein Stein.",
+  task: "Bring die Tröte zum Tröten.",
+  hint: "Der Aufzug bringt die Kugel nach oben. Die Feder schießt in ihre Richtung.",
   fixed: [
-    { type: "metalball", id: "kugel", x: 520, y: 140 },
-    { type: "domino", x: 300, y: 600, flip: true },
-    { type: "domino", x: 260, y: 600, count: 3, flip: true },
-    { type: "button", x: 100, y: 600, opens: "kiste2" },
-    { type: "dispenser", id: "kiste2", x: 120, y: 180 },
-    { type: "metalball", id: "kugel2", x: 120, y: 160 },
-    { type: "horn", id: "troete", x: 120, y: 260 },
-    { type: "shelf", x: 240, y: 320, w: 100 },
-    { type: "candle", id: "kerze", x: 240, y: 320, lit: true },
-    { type: "star", id: "stern", x: 680, y: 460 }
+    { type: "ball", id: "kugel", x: 940, y: 140 },
+    { type: "ramp", x: 1160, y: 140, angle: -15 },
+    { type: "horn", id: "troete", x: 80, y: 340 },
+    { type: "star", id: "stern", x: 160, y: 400 }
   ],
-  inventory: [{ type: "slide", count: 1 }, { type: "domino", count: 1 }, { type: "pipe", count: 1 }, { type: "ramp", count: 1 }],
-  goal: { type: "blowout", target: "kerze" },
+  inventory: [{ type: "lift", count: 1 }, { type: "spring", count: 1 }, { type: "turbo", count: 2 }, { type: "conveyor", count: 1 }],
+  goal: { type: "honk", target: "troete" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 4,
-  solution: [{ type: "slide", x: 560, y: 220 }, { type: "pipe", x: 840, y: 360, angle: 15 }, { type: "domino", x: 340, y: 600 }, { type: "ramp", x: 1080, y: 480, angle: -30 }],
-  bonusSolution: [{ type: "slide", x: 560, y: 220 }, { type: "pipe", x: 840, y: 320, angle: 15 }, { type: "domino", x: 340, y: 600 }, { type: "ramp", x: 1080, y: 480, angle: -30 }]
+  parPieces: 5,
+  solution: [{ type: "lift", x: 340, y: 600, flip: true }, { type: "conveyor", x: 1120, y: 520, flip: true }, { type: "spring", x: 60, y: 540, angle: -15 }, { type: "turbo", x: 180, y: 500, flip: true }, { type: "turbo", x: 940, y: 200, angle: -30 }],
+  bonusSolution: [{ type: "lift", x: 340, y: 600, flip: true }, { type: "conveyor", x: 1120, y: 520, flip: true }, { type: "spring", x: 60, y: 540, angle: -15 }, { type: "turbo", x: 200, y: 440, flip: true, angle: 15 }, { type: "turbo", x: 940, y: 200, angle: -30 }]
 };

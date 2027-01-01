@@ -1,0 +1,30 @@
+export default {
+  id: "level-218",
+  name: "Winkelzug",
+  room: "labor",
+  task: "Lass den Ballon platzen.",
+  hint: "Die Lupe bündelt das Licht. Am kleinen Kreis wird es heiß. Der Spiegel lenkt den Lichtstrahl um.",
+  fixed: [
+    { type: "ball", id: "kugel", x: 480, y: 140 },
+    { type: "funnel", x: 520, y: 220 },
+    { type: "ramp", x: 360, y: 360, angle: 15 },
+    { type: "bumper", x: 440, y: 280 },
+    { type: "spring", x: 380, y: 520, angle: -45 },
+    { type: "button", x: 140, y: 600, opens: "lampe2" },
+    { type: "sunlamp", id: "lampe2", x: 940, y: 120, angle: 60, off: true },
+    { type: "rubber", id: "kugel2", x: 580, y: 320 },
+    { type: "rope", a: { x: 580, y: 200 }, b: { id: "kugel2", dy: -20 } },
+    { type: "ramp", x: 680, y: 500, angle: 30 },
+    { type: "button", x: 1180, y: 600, opens: "lampe3" },
+    { type: "sunlamp", id: "lampe3", x: 740, y: 360, angle: 60, off: true },
+    { type: "shelf", x: 1060, y: 316, w: 90 },
+    { type: "balloon", id: "ballon", x: 1060, y: 360 },
+    { type: "star", id: "stern", x: 680, y: 200 }
+  ],
+  inventory: [{ type: "lens", count: 2 }, { type: "mirror", count: 2 }, { type: "portal", count: 2 }, { type: "spring", count: 2 }, { type: "conveyor", count: 1 }, { type: "turbo", count: 1 }],
+  goal: { type: "pop", target: "ballon" },
+  bonus: { type: "star", target: "stern" },
+  parPieces: 8,
+  solution: [{ type: "lens", x: 720, y: 260 }, { type: "mirror", x: 1020, y: 260, angle: -60 }, { type: "spring", x: 540, y: 560, angle: -15 }, { type: "mirror", x: 820, y: 500, angle: 15 }, { type: "lens", x: 940, y: 440, angle: -30 }, { type: "portal", x: 220, y: 240 }, { type: "portal", x: 840, y: 320 }, { type: "spring", x: 160, y: 540, angle: 15 }],
+  bonusSolution: [{ type: "lens", x: 720, y: 260 }, { type: "mirror", x: 1020, y: 260, angle: -60 }, { type: "spring", x: 520, y: 560, angle: -15 }, { type: "mirror", x: 820, y: 500, angle: 15 }, { type: "lens", x: 940, y: 440, angle: -30 }, { type: "portal", x: 220, y: 240 }, { type: "portal", x: 840, y: 320 }, { type: "spring", x: 160, y: 540, angle: 15 }]
+};

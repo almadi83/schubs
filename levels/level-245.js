@@ -1,0 +1,33 @@
+export default {
+  id: "level-245",
+  name: "Ballsaal",
+  room: "schloss",
+  task: "Läute die Glocke.",
+  hint: "Der Brennpunkt der Lupe muss genau das Seil, die Kerze oder den Ballon treffen. Der Spiegel lenkt den Lichtstrahl um.",
+  fixed: [
+    { type: "rubber", id: "kugel", x: 820, y: 120 },
+    { type: "bucketbelt", x: 760, y: 440 },
+    { type: "button", x: 600, y: 600, opens: "lampe2" },
+    { type: "sunlamp", id: "lampe2", x: 700, y: 120, angle: 120, off: true },
+    { type: "rubber", id: "kugel2", x: 340, y: 300 },
+    { type: "rope", a: { x: 340, y: 180 }, b: { id: "kugel2", dy: -20 } },
+    { type: "ramp", x: 400, y: 540, angle: -30 },
+    { type: "portal", x: 480, y: 400 },
+    { type: "portal", x: 280, y: 280 },
+    { type: "button", x: 60, y: 400, opens: "lampe3" },
+    { type: "sunlamp", id: "lampe3", x: 940, y: 300, angle: -60, off: true },
+    { type: "ball", id: "kugel3", x: 720, y: 302 },
+    { type: "rope", a: { x: 720, y: 140 }, b: { id: "kugel3", dy: -22 } },
+    { type: "portal", x: 780, y: 240 },
+    { type: "portal", x: 1120, y: 200 },
+    { type: "lift", x: 1180, y: 520, flip: true },
+    { type: "bell", id: "glocke", x: 520, y: 480 },
+    { type: "star", id: "stern", x: 1040, y: 420 }
+  ],
+  inventory: [{ type: "lens", count: 3 }, { type: "mirror", count: 2 }, { type: "tipper", count: 1 }, { type: "bumper", count: 2 }, { type: "portal", count: 2 }, { type: "spring", count: 1 }, { type: "slide", count: 1 }],
+  goal: { type: "ring", target: "glocke" },
+  bonus: { type: "star", target: "stern" },
+  parPieces: 10,
+  solution: [{ type: "lens", x: 860, y: 200 }, { type: "bumper", x: 200, y: 560 }, { type: "mirror", x: 1000, y: 200, angle: 60 }, { type: "portal", x: 200, y: 220 }, { type: "spring", x: 720, y: 380 }, { type: "lens", x: 480, y: 240 }, { type: "tipper", x: 820, y: 580 }, { type: "mirror", x: 620, y: 240, angle: -30 }, { type: "portal", x: 1060, y: 360 }, { type: "bumper", x: 60, y: 540 }],
+  bonusSolution: [{ type: "lens", x: 860, y: 200 }, { type: "bumper", x: 200, y: 560 }, { type: "mirror", x: 1000, y: 200, angle: 60 }, { type: "portal", x: 200, y: 220 }, { type: "spring", x: 720, y: 380 }, { type: "lens", x: 480, y: 240 }, { type: "tipper", x: 820, y: 580 }, { type: "mirror", x: 620, y: 240, angle: -30 }, { type: "portal", x: 1040, y: 440 }, { type: "bumper", x: 60, y: 540 }]
+};

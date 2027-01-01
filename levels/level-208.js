@@ -1,0 +1,33 @@
+export default {
+  id: "level-208",
+  name: "Spieglein, Spieglein",
+  room: "labor",
+  task: "Lass den Ballon platzen.",
+  hint: "Die Lupe bündelt das Licht. Am kleinen Kreis wird es heiß. Der Spiegel lenkt den Lichtstrahl um.",
+  fixed: [
+    { type: "ball", id: "kugel", x: 740, y: 120 },
+    { type: "turbo", x: 540, y: 540, angle: -30 },
+    { type: "button", x: 820, y: 600, opens: "lampe2" },
+    { type: "sunlamp", id: "lampe2", x: 180, y: 320, angle: -90, off: true },
+    { type: "ball", id: "kugel2", x: 400, y: 242 },
+    { type: "rope", a: { x: 400, y: 120 }, b: { id: "kugel2", dy: -22 } },
+    { type: "turbo", x: 420, y: 360, angle: -15, flip: true },
+    { type: "domino", x: 140, y: 600 },
+    { type: "domino", x: 180, y: 600 },
+    { type: "domino", x: 220, y: 600, count: 4 },
+    { type: "button", x: 420, y: 600, opens: "kiste3" },
+    { type: "dispenser", id: "kiste3", x: 480, y: 180 },
+    { type: "rubber", id: "kugel3", x: 480, y: 160 },
+    { type: "button", x: 480, y: 100, opens: "lampe4" },
+    { type: "sunlamp", id: "lampe4", x: 1060, y: 200, angle: 120, off: true },
+    { type: "shelf", x: 720, y: 316, w: 90 },
+    { type: "balloon", id: "ballon", x: 720, y: 360 },
+    { type: "star", id: "stern", x: 740, y: 240 }
+  ],
+  inventory: [{ type: "lens", count: 2 }, { type: "mirror", count: 2 }, { type: "bumper", count: 1 }, { type: "funnel", count: 1 }, { type: "ramp", count: 1 }, { type: "spring", count: 1 }, { type: "board", count: 1 }],
+  goal: { type: "pop", target: "ballon" },
+  bonus: { type: "star", target: "stern" },
+  parPieces: 7,
+  solution: [{ type: "lens", x: 260, y: 180 }, { type: "bumper", x: 480, y: 280 }, { type: "mirror", x: 180, y: 180, angle: -45 }, { type: "mirror", x: 960, y: 360, angle: -30 }, { type: "ramp", x: 780, y: 180, angle: -15 }, { type: "lens", x: 860, y: 360 }, { type: "funnel", x: 800, y: 500 }],
+  bonusSolution: [{ type: "lens", x: 260, y: 180 }, { type: "bumper", x: 480, y: 280 }, { type: "mirror", x: 180, y: 180, angle: -45 }, { type: "mirror", x: 960, y: 360, angle: -30 }, { type: "ramp", x: 820, y: 220, angle: -30 }, { type: "lens", x: 860, y: 360 }, { type: "funnel", x: 800, y: 500 }]
+};

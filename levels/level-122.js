@@ -3,18 +3,18 @@ export default {
   name: "Flaschenpost",
   room: "strand",
   task: "Bring die Billardkugel in den Korb.",
-  hint: "Die Kanone schießt in Rohrrichtung. Eine Rampe lenkt die Kugel um.",
+  hint: "Die Kanone schießt in Rohrrichtung. Die Feder schießt in ihre Richtung.",
   fixed: [
-    { type: "ball", id: "kugel", x: 1020, y: 140 },
-    { type: "spring", x: 380, y: 440, angle: -15 },
-    { type: "shelf", x: 200, y: 500, w: 160 },
-    { type: "basket", id: "korb", x: 200, y: 500 },
-    { type: "star", id: "stern", x: 760, y: 340 }
+    { type: "ball", id: "kugel", x: 860, y: 120 },
+    { type: "spring", x: 1220, y: 440, angle: -45 },
+    { type: "shelf", x: 100, y: 420, w: 160 },
+    { type: "basket", id: "korb", x: 100, y: 420 },
+    { type: "star", id: "stern", x: 420, y: 360 }
   ],
-  inventory: [{ type: "cannon", count: 1 }, { type: "ramp", count: 3 }],
+  inventory: [{ type: "cannon", count: 1 }, { type: "spring", count: 1 }, { type: "turbo", count: 1 }, { type: "ramp", count: 2 }],
   goal: { type: "inside", object: "kugel", target: "korb" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 4,
-  solution: [{ type: "cannon", x: 600, y: 500, angle: -150 }, { type: "ramp", x: 780, y: 460, angle: -15 }, { type: "ramp", x: 920, y: 400, angle: -15 }, { type: "ramp", x: 1040, y: 340, angle: -15 }],
-  bonusSolution: [{ type: "cannon", x: 600, y: 500, angle: -150 }, { type: "ramp", x: 780, y: 460, angle: -15 }, { type: "ramp", x: 860, y: 380 }, { type: "ramp", x: 1040, y: 340, angle: -15 }]
+  parPieces: 5,
+  solution: [{ type: "cannon", x: 860, y: 200, angle: -30 }, { type: "ramp", x: 580, y: 380, angle: -30 }, { type: "ramp", x: 400, y: 500, angle: 15 }, { type: "spring", x: 280, y: 520 }, { type: "turbo", x: 1020, y: 420, angle: 30, flip: true }],
+  bonusSolution: [{ type: "cannon", x: 860, y: 200, angle: -30 }, { type: "ramp", x: 600, y: 400, angle: -45 }, { type: "ramp", x: 400, y: 500, angle: 15 }, { type: "spring", x: 280, y: 520 }, { type: "turbo", x: 1020, y: 420, angle: 30, flip: true }]
 };

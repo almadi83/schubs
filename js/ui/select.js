@@ -1,13 +1,14 @@
 import { LEVELS } from "../../levels/index.js";
 import { room } from "../render/rooms.js";
 import { btn, dialog, el, icon, starSvg } from "./dom.js";
+import { ends, film, full } from "./film.js";
 import * as save from "../save.js";
-const ROOMS = [["garage", "Garage"], ["werkstatt", "Werkstatt"], ["dachboden", "Dachboden"], ["kueche", "Küche"], ["rummel", "Rummel"], ["garten", "Garten"], ["bahnhof", "Bahnhof"], ["baustelle", "Baustelle"], ["strand", "Strand"], ["fabrik", "Fabrik"], ["weltraum", "Weltraum"]];
+const ROOMS = [["garage", "Garage"], ["werkstatt", "Werkstatt"], ["dachboden", "Dachboden"], ["kueche", "Küche"], ["rummel", "Rummel"], ["garten", "Garten"], ["bahnhof", "Bahnhof"], ["baustelle", "Baustelle"], ["strand", "Strand"], ["fabrik", "Fabrik"], ["weltraum", "Weltraum"], ["labor", "Labor"], ["schloss", "Schloss"]];
 // Räume mit mehr als zehn Leveln werden in Kapitel zu je zehn geteilt: "Bahnhof 1", "Bahnhof 2" …
 const PAGE = 10, SIX = 6, CHAPTERS = ROOMS.flatMap(([id, name]) => { const list = LEVELS.filter(l => l.room === id), n = Math.ceil(list.length / PAGE); return Array.from({ length: n }, (_, k) => ({ id, name: n > 1 ? `${name} ${k + 1}` : name, list: list.slice(k * PAGE, k * PAGE + PAGE) })); });
 export function select(app, arg) {
   const near = arg?.level || LEVELS.find(l => save.unlocked(LEVELS, l) && !save.stars(l.id)[0]) || LEVELS[0]; let at = CHAPTERS.findIndex(c => c.list.includes(near)), view = Math.floor(at / SIX);
-  const ui = app.ui; let bg, drawn = null;
+  const ui = app.ui; let bg, drawn = null, movie = null;
   function overview() {
     const sum = save.total(LEVELS), next = LEVELS.find(l => l.unlock > sum), need = next && next.unlock - sum;
     const rows = ROOMS.map(([id, name]) => { const list = LEVELS.filter(l => l.room === id), got = list.reduce((n, l) => n + save.stars(l.id).reduce((a, b) => a + b, 0), 0); return `<div><span>${name}</span><i style="--k:${got / list.length / 3 * 100}%"></i><b>${got} / ${list.length * 3}</b></div>`; }).join("");
@@ -24,9 +25,11 @@ export function select(app, arg) {
       const c = el("button", `card${open ? "" : " locked"}${st[0] ? " done" : ""}`, `<span class="no">${no}</span><span class="name">${open ? l.name : l.unlock ? `Ab ${l.unlock} Sternen` : "Noch zu"}</span><span class="stars">${open ? st.map(starSvg).join("") : `<span class="btn" style="background:none;box-shadow:none;height:36px">${icon("lock")}</span>`}</span>`, () => { if (open) app.go("game", { level: l }); });
       c.dataset.id = l.id; if (!open) c.disabled = true; g.append(c);
     }
+    // Geschaffte Zehnerblöcke: Der kleine Film lässt sich noch einmal ansehen
+    const films = ends(list).filter(full); if (films.length) { const row = el("div", "films"); for (const n of films) row.append(btn("play", films.length > 1 ? `Film ${n}` : "Film", () => { movie = film(app, n, () => { movie = null; drawn = null; build(); }); }, "txt small")); h.querySelector("h1").after(row); }
     s.append(h, tabs, g); ui.append(s);
   };
-  const me = { resize() { bg = app.layer(c => room(c, CHAPTERS[at].id)); }, frame(ctx) { if (drawn !== bg) ctx.drawImage(drawn = bg, 0, 0, 1280, 720); } // steht still, also nur einmal malen
+  const me = { get film() { return movie; }, close() { movie?.close(); }, resize() { movie?.resize(); drawn = null; bg = app.layer(c => room(c, CHAPTERS[at].id)); }, frame(ctx, dt) { if (movie) return movie.frame(ctx, dt); if (drawn !== bg) ctx.drawImage(drawn = bg, 0, 0, 1280, 720); } // steht still, also nur einmal malen
   };
   build(); return me;
 }

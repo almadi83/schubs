@@ -2,22 +2,19 @@ export default {
   id: "level-132",
   name: "Schatzinsel",
   room: "strand",
-  task: "Bring die Billardkugel aus der Kiste in den Korb.",
-  hint: "Die Rutsche macht aus Fallen Rollen. Der Trichter sammelt die Kugel ein.",
+  task: "Wecke den Vogel.",
+  hint: "Die Rutsche macht aus Fallen Rollen. Die Kanone schießt in Rohrrichtung.",
   fixed: [
-    { type: "ball", id: "kugel", x: 460, y: 100 },
-    { type: "bell", x: 1060, y: 520 },
-    { type: "bird", x: 600, y: 600, pulls: "kiste2" },
-    { type: "dispenser", id: "kiste2", x: 720, y: 180 },
-    { type: "ball", id: "kugel2", x: 720, y: 160 },
-    { type: "shelf", x: 720, y: 340, w: 160 },
-    { type: "basket", id: "korb", x: 720, y: 340 },
-    { type: "star", id: "stern", x: 600, y: 520 }
+    { type: "metalball", id: "kugel", x: 620, y: 120 },
+    { type: "spring", x: 420, y: 360 },
+    { type: "ramp", x: 500, y: 140, angle: 30 },
+    { type: "bird", id: "vogel", x: 840, y: 600, flip: true },
+    { type: "star", id: "stern", x: 700, y: 380 }
   ],
-  inventory: [{ type: "slide", count: 1 }, { type: "funnel", count: 1 }, { type: "ramp", count: 2 }],
-  goal: { type: "inside", object: "kugel2", target: "korb" },
+  inventory: [{ type: "slide", count: 1 }, { type: "cannon", count: 1 }, { type: "spring", count: 2 }, { type: "ramp", count: 1 }],
+  goal: { type: "wake", target: "vogel" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 4,
-  solution: [{ type: "funnel", x: 480, y: 180 }, { type: "slide", x: 520, y: 360 }, { type: "ramp", x: 660, y: 460, angle: 15 }, { type: "ramp", x: 860, y: 540, angle: -15 }],
-  bonusSolution: [{ type: "funnel", x: 480, y: 180 }, { type: "slide", x: 520, y: 360 }, { type: "ramp", x: 740, y: 420, angle: 15 }, { type: "ramp", x: 860, y: 540, angle: -15 }]
+  parPieces: 5,
+  solution: [{ type: "cannon", x: 140, y: 280, angle: -30 }, { type: "ramp", x: 340, y: 160, angle: 30 }, { type: "spring", x: 240, y: 520, angle: -30 }, { type: "slide", x: 600, y: 200, flip: true }, { type: "spring", x: 80, y: 460 }],
+  bonusSolution: [{ type: "cannon", x: 140, y: 280, angle: -30 }, { type: "ramp", x: 340, y: 160, angle: 30 }, { type: "spring", x: 240, y: 520, angle: -30 }, { type: "slide", x: 540, y: 260, flip: true }, { type: "spring", x: 80, y: 460 }]
 };

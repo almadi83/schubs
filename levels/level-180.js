@@ -2,17 +2,17 @@ export default {
   id: "level-180",
   name: "Wurmloch",
   room: "weltraum",
-  task: "Bring den Gummiball in den Korb.",
-  hint: "Was in die eine Tür rollt, kommt aus der anderen. Die Feder schießt in ihre Richtung.",
+  task: "Bring die Billardkugel in den Korb.",
+  hint: "Die Rutsche macht aus Fallen Rollen. Nicht jedes Teil wird gebraucht.",
   fixed: [
-    { type: "rubber", id: "kugel", x: 300, y: 140 },
-    { type: "basket", id: "korb", x: 1040, y: 600 },
-    { type: "star", id: "stern", x: 540, y: 260 }
+    { type: "ball", id: "kugel", x: 1040, y: 120 },
+    { type: "basket", id: "korb", x: 100, y: 600 },
+    { type: "star", id: "stern", x: 60, y: 160 }
   ],
-  inventory: [{ type: "portal", count: 2 }, { type: "spring", count: 1 }, { type: "turbo", count: 1 }, { type: "ramp", count: 2 }],
+  inventory: [{ type: "slide", count: 1 }, { type: "portal", count: 2 }, { type: "spring", count: 1 }, { type: "turbo", count: 1 }, { type: "ramp", count: 1 }, { type: "board", count: 1 }],
   goal: { type: "inside", object: "kugel", target: "korb" },
   bonus: { type: "star", target: "stern" },
   parPieces: 6,
-  solution: [{ type: "portal", x: 880, y: 320 }, { type: "portal", x: 440, y: 560 }, { type: "ramp", x: 260, y: 160, angle: 15 }, { type: "spring", x: 700, y: 580 }, { type: "turbo", x: 300, y: 540, angle: 15 }, { type: "ramp", x: 880, y: 440, angle: -15 }],
-  bonusSolution: [{ type: "portal", x: 880, y: 320 }, { type: "portal", x: 440, y: 560 }, { type: "ramp", x: 260, y: 160, angle: 15 }, { type: "spring", x: 700, y: 580 }, { type: "turbo", x: 300, y: 540, angle: 15 }, { type: "ramp", x: 920, y: 480, angle: -30 }]
+  solution: [{ type: "portal", x: 960, y: 300 }, { type: "portal", x: 180, y: 240 }, { type: "spring", x: 1060, y: 420, angle: -45 }, { type: "slide", x: 1180, y: 180, flip: true }, { type: "ramp", x: 920, y: 340, angle: 30 }, { type: "turbo", x: 1080, y: 180, angle: -30 }],
+  bonusSolution: [{ type: "portal", x: 960, y: 300 }, { type: "portal", x: 180, y: 240 }, { type: "spring", x: 1060, y: 440, angle: -30 }, { type: "slide", x: 1180, y: 180, flip: true }, { type: "ramp", x: 920, y: 340, angle: 30 }, { type: "turbo", x: 1080, y: 180, angle: -30 }]
 };
