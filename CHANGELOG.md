@@ -1,5 +1,15 @@
 # Änderungen
 
+## 1.2.0
+- Elternbereich auf dem Startbild, geschützt durch eine Rechenaufgabe. Dort lassen sich die Spielstände zurücksetzen (zwei Rückfragen und noch eine Rechenaufgabe).
+- Pausen-Erinnerung nach 30, 45 oder 60 Minuten, im Elternbereich einstellbar oder abschaltbar. Voreingestellt sind 45 Minuten.
+- Rückgängig-Knopf beim Bauen.
+- Nach acht verschiedenen erfolglosen Versuchen fragt das Spiel, ob ein Tipp gewünscht ist. Nach einem Nein geht es ohne Tipp weiter.
+- Ton in drei Stufen: laut, leise, aus.
+- Vollbildknopf auch in der Auswahl und im Spiel.
+- Sterne-Übersicht je Raum mit dem nächsten Bonuslevel (auf die Sternzahl tippen).
+- Neues, aufgeräumtes App-Symbol mit Schriftzug.
+
 ## 1.1.1
 - Eigenes Symbol für Startbildschirm, Lesezeichen und Amazon Kids, dazu ein Vorschaubild.
 

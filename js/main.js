@@ -1,5 +1,5 @@
 import { title } from "./ui/title.js"; import { select } from "./ui/select.js"; import { game } from "./ui/game.js";
-import { btn, icon } from "./ui/dom.js"; import * as save from "./save.js"; import * as audio from "./audio.js";
+import { btn, dialog, icon } from "./ui/dom.js"; import * as save from "./save.js"; import * as audio from "./audio.js";
 import { setSimple } from "./render/draw.js";
 const W = 1280, H = 720, SCREENS = { title, select, game };
 const stage = document.getElementById("stage"), canvas = document.getElementById("field"), ui = document.getElementById("ui"), ctx = canvas.getContext("2d");
@@ -11,7 +11,12 @@ const app = {
   point(e) { const r = stage.getBoundingClientRect(); return { x: (e.clientX - r.left) / scale, y: (e.clientY - r.top) / scale }; },
   /** Einmal vorab gezeichnete Fläche in Bildschirmauflösung */
   layer(draw) { const c = document.createElement("canvas"); c.width = canvas.width; c.height = canvas.height; const x = c.getContext("2d"); x.scale(px, px); draw(x); return c; },
-  soundButton() { const b = btn(save.sound() ? "sound" : "mute", "Ton an oder aus", () => { const v = !save.sound(); save.setSound(v); audio.setOn(v); b.innerHTML = icon(v ? "sound" : "mute"); app.sound({ type: "tap" }); }); return b; }
+  soundButton() {
+    const look = () => { const v = save.sound(); b.innerHTML = icon(["mute", "quiet", "sound"][v]); b.setAttribute("aria-label", ["Ton ist aus", "Ton ist leise", "Ton ist laut"][v]); };
+    const b = btn("sound", "Ton", () => { const v = (save.sound() + 2) % 3; save.setSound(v); audio.setLevel(v); look(); app.sound({ type: "tap" }); }); look(); return b;
+  },
+  /** Vollbildknopf; nichts, wenn der Browser es nicht kann */
+  fullButton() { return document.fullscreenEnabled ? btn("full", "Vollbild", () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())?.catch?.(() => {}); }) : ""; }
 };
 function resize() {
   const w = window.innerWidth, h = window.innerHeight; if (!w || !h) return; scale = Math.min(w / W, h / H); const dpr = Math.min(level > 1 ? 1 : 2, window.devicePixelRatio || 1);
@@ -24,15 +29,23 @@ function watch(dt) {
   if (dt >= .1 || level > 1) return; sum += dt; if (++frames < 90) return;
   if (sum / frames > .027) { level++; setSimple(true); if (level > 1) resize(); } sum = frames = 0;
 }
+// Sanfte Pausen-Erinnerung: zählt nur sichtbare Spielzeit und stört nie beim Bauen oder während einer Kettenreaktion
+let played = 0, touched = 0, away = 0;
+for (const n of ["pointerdown", "pointermove", "pointerup"]) window.addEventListener(n, () => { touched = performance.now(); }, { capture: true, passive: true });
+function rest(now, dt) {
+  if (screen.name === "title") return; played += dt; const m = save.pause(), s = screen.state;
+  if (!m || played < m * 60 || now - touched < 3000 || s?.running || s?.over || ui.querySelector(".veil")) return;
+  played = 0; dialog(ui, "Kleine Pause?", `Du spielst schon ${m} Minuten. Streck dich mal und schau aus dem Fenster!`, [["Okay", "main", null]]);
+}
 let before = 0;
-function loop(now) { requestAnimationFrame(loop); const dt = Math.min(.1, (now - before) / 1000 || 0); before = now; if (document.hidden || !screen) return; watch(dt); ctx.setTransform(px, 0, 0, px, 0, 0); screen.frame(ctx, dt); }
+function loop(now) { requestAnimationFrame(loop); const dt = Math.min(.1, (now - before) / 1000 || 0); before = now; if (document.hidden || !screen) return; watch(dt); rest(now, dt); ctx.setTransform(px, 0, 0, px, 0, 0); screen.frame(ctx, dt); }
 
-audio.setOn(save.sound());
+audio.setLevel(save.sound());
 for (const n of ["pointerdown", "pointerup", "touchend"]) window.addEventListener(n, () => audio.unlock(), { capture: true, passive: true });
-document.addEventListener("visibilitychange", () => { audio.pause(document.hidden); before = performance.now(); });
+document.addEventListener("visibilitychange", () => { audio.pause(document.hidden); if (document.hidden) away = Date.now(); else if (Date.now() - away > 300000) played = 0; before = performance.now(); });
 for (const n of ["contextmenu", "gesturestart", "dblclick", "selectstart", "dragstart"]) document.addEventListener(n, e => e.preventDefault());
 document.addEventListener("touchmove", e => e.preventDefault(), { passive: false });
 window.addEventListener("resize", resize);
 const fonts = document.fonts ? Promise.race([Promise.all([document.fonts.load("700 40px Fredoka"), document.fonts.load("500 20px Fredoka")]), new Promise(r => setTimeout(r, 1500))]).catch(() => {}) : Promise.resolve();
 fonts.then(() => { resize(); app.go("title"); resize(); requestAnimationFrame(loop); });
-window.schubs = { get screen() { return screen; } }; // für den Browsertest
+window.schubs = { get screen() { return screen; }, set played(s) { played = s; } }; // für den Browsertest

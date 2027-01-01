@@ -29,6 +29,7 @@ const { chromium } = require("playwright"), fs = require("fs"), assert = require
       assert.deepEqual(await p.evaluate(() => { const { x, y, angle } = schubs.screen.state.placed.at(-1); return [x, y, angle || 0]; }), [piece.x, piece.y, piece.angle || 0]);
     } };
     await build();
+    const state = () => p.evaluate(() => JSON.stringify(schubs.screen.state.placed)), full = await state(); await p.tap('[aria-label="Entfernen"]'); assert.notEqual(await state(), full); await p.tap('[aria-label="Rückgängig"]'); assert.equal(await state(), full, "Rückgängig");
     await shot("level-01-gebaut");
     // Tipp, Aufräumen und "Später machen"
     await p.tap('[aria-label="Aufräumen"]'); await p.getByText("Ja, aufräumen").tap(); assert.equal(await p.evaluate(() => schubs.screen.state.placed.length), 0); assert.ok(!(await p.locator(".tools").isVisible()), "Werkzeuge nach Aufräumen weg");
@@ -36,10 +37,25 @@ const { chromium } = require("playwright"), fs = require("fs"), assert = require
     assert.ok(!(await p.getByText("Später machen").first().isVisible())); for (let i = 0; i < 5; i++) { await p.tap(".start"); await p.waitForTimeout(80); await p.tap(".start"); } assert.ok(await p.getByText("Später machen").first().isVisible()); 
     await p.tap(".start"); await p.getByText("Nochmal probieren?").waitFor({ timeout: 20000 }); await shot("nochmal"); await p.getByText("Ja, zurück").tap();
     await build();
+    // Tippangebot: erst nach acht verschiedenen Versuchen, Nein schließt es
+    const offer = p.getByText("Möchtest du noch einen Tipp?"); await p.evaluate(() => { window.orig = schubs.screen.state.placed[0].x; });
+    for (let i = 1; i <= 8; i++) { await p.evaluate(i => { schubs.screen.state.placed[0].x = window.orig - i * 20; }, i); await p.tap(".start"); await p.tap(".start"); if (await offer.isVisible()) { assert.ok(i >= 6, "Tippangebot zu früh"); break; } }
+    assert.ok(await offer.isVisible(), "Tippangebot kommt"); await p.waitForTimeout(300); await shot("tippangebot"); await p.getByText("Nein, danke").tap(); assert.ok(!(await offer.isVisible())); await p.evaluate(() => { schubs.screen.state.placed[0].x = window.orig; });
     // Stopp stellt alles zurück
     await p.tap(".start"); await p.waitForTimeout(500); await p.tap(".start"); assert.equal(await p.evaluate(() => schubs.screen.state.sim.steps), 0);
     await p.tap(".start"); await p.waitForSelector(".result", { timeout: 30000 }); await p.waitForTimeout(1500); await shot("ergebnis"); assert.ok(await p.locator(".result .on").count() >= 2);
     await p.reload(); await p.waitForSelector(".title-play"); await p.tap(".title-play"); await p.waitForSelector(".card"); assert.ok(await p.locator('.card[data-id="level-01"] .star.on').count() >= 2, "Fortschritt nach Neuladen"); await shot("auswahl");
+    // Spielstände zurücksetzen: erst nach zwei Ja, ein Nein ändert nichts
+    const held = () => p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("schubs")).levels).length), tapB = n => p.getByRole("button", { name: n, exact: true }).tap();
+    const solve = async wrong => { const [a, b] = (await p.locator(".task").textContent()).match(/\d+/g).map(Number); for (const k of String(a * b + (wrong ? 1 : 0))) await tapB(k); };
+    const area = async () => { await tapB("Für Eltern"); await solve(); await tapB("Spielstände zurücksetzen"); };
+    await p.tap('[aria-label="Sterne-Übersicht"]'); await p.waitForTimeout(400); await shot("uebersicht"); await tapB("Okay");
+    for (const n of ["Ton ist laut", "Ton ist leise", "Ton ist aus"]) await p.tap(`[aria-label="${n}"]`);
+    await p.evaluate(() => { schubs.played = 45 * 60; }); await p.getByText("Kleine Pause?").waitFor({ timeout: 6000 }); await p.waitForTimeout(300); await shot("pause"); await tapB("Okay");
+    await p.tap('[aria-label="Zurück"]'); await tapB("Für Eltern"); await p.waitForTimeout(300); await shot("eltern1"); await solve(true); assert.ok(await p.getByText("Leider falsch").isVisible()); await solve(); await p.waitForTimeout(300); await shot("eltern2");
+    for (const q of await p.locator(".panel button").all()) { const r = await q.boundingBox(); assert.ok(r.width >= 48 && r.height >= 48, "Knopf zu klein"); }
+    await tapB("30"); assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem("schubs")).pause), 30); await tapB("Spielstände zurücksetzen"); await tapB("Nein, behalten"); assert.equal(await held(), 1, "Nein behält die Sterne");
+    await area(); await tapB("Ja"); await p.waitForTimeout(300); await shot("eltern3"); assert.equal(await held(), 1, "ohne Rechenaufgabe bleibt alles"); await solve(); assert.equal(await held(), 0, "Sterne gelöscht"); await tapB("Okay"); await shot("titel-reset"); await p.tap(".title-play"); await p.waitForSelector(".card"); assert.equal(await p.locator(".star.on").count(), 1 , "nur der Zählerstern bleibt");
     // Knöpfe groß genug?
     for (const q of await p.locator("button").all()) { const r = await q.boundingBox(); if (r) assert.ok(r.width >= 48 && r.height >= 48, "Knopf zu klein"); }
     // Hochformat: Hinweis statt Spiel

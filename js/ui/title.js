@@ -1,8 +1,9 @@
 import { room } from "../render/rooms.js";
 import { C, circ, solid, rr, TAU } from "../render/draw.js";
 import { btn, el } from "./dom.js";
+import { parents } from "./parents.js";
 import * as save from "../save.js";
-export const VERSION = "1.1.1";
+export const VERSION = "1.2.0";
 const LET = [["S", 316, C.red], ["h", 590, C.blue], ["u", 712, C.green], ["b", 836, C.orange], ["s", 950, C.purple]], BASE = 390, CX = 456, R = 78;
 
 /** Billardkugel, die als C lesbar ist: schwarzer Körper, weißer Kreis, Öffnung rechts */
@@ -17,8 +18,9 @@ export function title(app) {
   document.body.dataset.room = "garage";
   let t = 0; const ui = app.ui; ui.replaceChildren();
   const start = btn("", "Spielen", () => app.go("select"), "txt main title-play"); const corner = el("div", "corner"); corner.append(app.soundButton());
-  if (document.fullscreenEnabled) corner.append(btn("full", "Vollbild", () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())?.catch?.(() => {}); }));
+  corner.append(app.fullButton());
   ui.append(start, corner, el("div", "version", "Version " + VERSION));
+  ui.append(btn("", "Für Eltern", () => parents(app), "txt small reset"));
   let bg;
   return {
     resize() { bg = app.layer(c => { room(c, "garage"); }); },

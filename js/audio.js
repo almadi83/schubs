@@ -1,13 +1,15 @@
 // Alle Geräusche werden selbst erzeugt. Keine Musik.
 let ac, out, noiseBuf, roll, on = true, live = 0; const last = {};
-export function setOn(v) { on = v; if (out) out.gain.value = v ? .8 : 0; }
+const LOUD = [0, .25, .8];
+/** 2 laut, 1 leise, 0 aus */
+export function setLevel(v) { on = v; if (out) out.gain.value = LOUD[v]; }
 /** Erst nach der ersten Berührung aufrufen. */
 export function unlock() {
   if (ac) { if (ac.state === "suspended" && !document.hidden) ac.resume().catch(() => {}); return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
   try {
     ac = new AC(); const lim = ac.createDynamicsCompressor(); lim.threshold.value = -14; lim.ratio.value = 14; lim.attack.value = .002; lim.release.value = .15;
-    out = ac.createGain(); out.gain.value = on ? .8 : 0; out.connect(lim); lim.connect(ac.destination);
+    out = ac.createGain(); out.gain.value = LOUD[+on]; out.connect(lim); lim.connect(ac.destination);
     noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     const n = ac.createBufferSource(); n.buffer = noiseBuf; n.loop = true; const f = ac.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 260;
     roll = ac.createGain(); roll.gain.value = 0; n.connect(f); f.connect(roll); roll.connect(out); n.start(); roll.f = f;

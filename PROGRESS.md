@@ -37,6 +37,7 @@ Diese Punkte lassen sich hier nicht nachstellen:
 - **Förderband, Feder, Schnappbrett** geben eine feste Geschwindigkeit vor. Das ist für Kinder vorhersehbarer als Reibung.
 - **Frosch** schlüpft beim Absprung unter dem Auslöser weg, sonst würde er festgehalten.
 - **Seile** dürfen beim harten Ruck kurz nachgeben, höchstens 6 px oder 2 %.
+- **Tippangebot** kommt nach acht verschiedenen erfolglosen Aufbauten, nach einem Nein erst nach acht weiteren.
 - **Nur ein Push je Auftrag**, damit wenig GitHub-Kontingent verbraucht wird. Getestet wird lokal, eigene Workflows gibt es nicht.
 
 ## Physikprüfung (Version 1.1.0)
