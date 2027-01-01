@@ -9,8 +9,8 @@ export default {
     i.on = sim.isOn(i); if (!i.on) return;
     i.spin += .5; const ux = Math.cos(i.a) * i.dir, uy = Math.sin(i.a) * i.dir;
     const inside = p => { const dx = p.x - i.x, dy = p.y - i.y, l = dx * ux + dy * uy, q = Math.abs(-dx * uy + dy * ux); return l > 0 && l < REACH && q < HALF ? 1 - l / REACH * .6 : 0; };
-    for (const [o, b] of sim.dynamics()) if (o.part.wind) { const k = inside(sim.pos(b)); if (k) sim.accel(b, ux * 1500 * k * o.part.wind, uy * 1500 * k * o.part.wind); }
-    for (const o of sim.insts) if (o.part.blow && inside(o.part.flame(sim, o))) o.part.blow(sim, o);
+    for (const [o, b] of sim.dynamics()) if (o.part.wind) { const q = sim.pos(b), k = inside(q); if (k && !sim.blocked(i, q, [i, o])) sim.accel(b, ux * 1500 * k * o.part.wind, uy * 1500 * k * o.part.wind); }
+    for (const o of sim.insts) if (o.part.blow && inside(o.part.flame(sim, o)) && !sim.blocked(i, o.part.flame(sim, o), [i, o])) o.part.blow(sim, o);
     if (sim.steps % 30 === 0) sim.emit("wind", i.x, i.y);
   },
   draw(ctx, v) {

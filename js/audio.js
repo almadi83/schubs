@@ -41,6 +41,8 @@ const FX = {
   meow() { tone(560, 820, .16, .16, "triangle"); tone(820, 430, .32, .16, "triangle", .15); }, puff() { hiss(800, .22, .22, "lowpass"); }, ignite() { hiss(2300, .3, .15, "bandpass", .8, 0, .1); },
   star() { [1320, 1760, 2093].forEach((f, i) => tone(f, f, .22, .16, "sine", i * .07)); },
   goal() { [784, 1047, 1319].forEach((f, i) => tone(f, f, .4, .2, "triangle", i * .09)); }, plop(e) { const f = [784, 988, 1175][e.n || 0]; tone(f * .6, f, .09, .25); tone(f, f, .35, .2, "sine", .07); },
+  tramp(e) { const v = Math.min(1, e.v / 600); tone(120, 300, .12, .3 * v + .08); tone(300, 180, .2, .15 * v, "sine", .1); }, cannon() { hiss(420, .28, .5, "lowpass"); tone(140, 45, .25, .4); }, whoosh() { hiss(1400, .3, .2, "bandpass", .8, 0, .08); },
+  thud() { hiss(220, .12, .4, "lowpass"); }, snuffle() { for (const d of [0, .09, .18]) hiss(1500, .05, .16, "bandpass", 4, d); },
   pick() { tone(420, 560, .06, .12); }, drop() { tone(300, 210, .07, .18, "triangle"); }, turn() { hiss(2100, .025, .16); }, tap() { tone(520, 620, .05, .1); }
 };
 const GAP = { impact: .05, domino: .04, bell: .15, hum: .45, wind: .45, patter: .15, snap: .1 };

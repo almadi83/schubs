@@ -28,11 +28,31 @@ import level27 from "./level-27.js";
 import level28 from "./level-28.js";
 import level29 from "./level-29.js";
 import level30 from "./level-30.js";
+import level31 from "./level-31.js";
+import level32 from "./level-32.js";
+import level33 from "./level-33.js";
+import level34 from "./level-34.js";
+import level35 from "./level-35.js";
+import level36 from "./level-36.js";
+import level37 from "./level-37.js";
+import level38 from "./level-38.js";
+import level39 from "./level-39.js";
+import level40 from "./level-40.js";
+import level41 from "./level-41.js";
+import level42 from "./level-42.js";
+import level43 from "./level-43.js";
+import level44 from "./level-44.js";
+import level45 from "./level-45.js";
+import level46 from "./level-46.js";
+import level47 from "./level-47.js";
+import level48 from "./level-48.js";
+import level49 from "./level-49.js";
+import level50 from "./level-50.js";
 import bonus01 from "./bonus-01.js";
 import bonus02 from "./bonus-02.js";
 import bonus03 from "./bonus-03.js";
 
 // Reihenfolge im Spiel. Neues Level = neue Datei + Eintrag hier.
 export const LEVELS = [
-  level01, level02, level03, level04, level05, level06, level07, level08, level09, level10, level11, level12, level13, level14, level15, level16, level17, level18, level19, level20, level21, level22, level23, level24, level25, level26, level27, level28, level29, level30, bonus01, bonus02, bonus03
+  level01, level02, level03, level04, level05, level06, level07, level08, level09, level10, level11, level12, level13, level14, level15, level16, level17, level18, level19, level20, level21, level22, level23, level24, level25, level26, level27, level28, level29, level30, level31, level32, level33, level34, level35, level36, level37, level38, level39, level40, level41, level42, level43, level44, level45, level46, level47, level48, level49, level50, bonus01, bonus02, bonus03
 ];

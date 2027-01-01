@@ -78,6 +78,15 @@ export class Sim {
   circle(b, r, o = {}) { return this.#fix(b, new Circle(v2(o.x || 0, o.y || 0), r / S), o); }
   poly(b, pts, o = {}) { return this.#fix(b, new Polygon(pts.map(p => v2(p[0], p[1]))), o); }
 
+  /** Volle Kugel statt Scheibe: Trägheit 2/5 m r² */
+  sphere(b, r) { const m = b.getMass(); b.setMassData({ mass: m, center: new Vec2(0, 0), I: 0.4 * m * (r / S) ** 2 }); }
+  /** Liegt eine feste Wand oder ein festes Teil zwischen zwei Punkten? */
+  blocked(p, q, skip = []) {
+    let hit = false; if (Math.hypot(p.x - q.x, p.y - q.y) < 1) return false;
+    this.world.rayCast(v2(p.x, p.y), v2(q.x, q.y), f => { const b = f.getBody(); if (b.isDynamic() || skip.includes(b.getUserData().inst)) return -1; hit = true; return 0; });
+    return hit;
+  }
+
   pos(b) { const p = b.getPosition(); return { x: p.x * S, y: p.y * S }; }
   vel(b) { const p = b.getLinearVelocity(); return { x: p.x * S, y: p.y * S }; }
   setVel(b, x, y) { b.setLinearVelocity(v2(x, y)); }

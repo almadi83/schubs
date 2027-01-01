@@ -18,6 +18,7 @@ export default {
   create(sim, i) {
     const b = sim.body(i, { type: "dynamic", bullet: true, spin: .35, damping: .02 });
     sim.circle(b, R, { density: 3, friction: .5, restitution: .15 });
+    sim.sphere(b, R);
   },
   draw(ctx, v) { const p = v.p[0]; at(ctx, { x: p.x, y: p.y }, 1, () => drawBilliard(ctx, R, p.a)); }
 };

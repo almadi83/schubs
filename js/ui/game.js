@@ -70,7 +70,7 @@ export function game(app, { level }) {
     for (const s of placed) if (footprint(s).some(f => overlap(f, probe))) { const b = bounds(s), d = Math.hypot((b.x0 + b.x1) / 2 - p.x, (b.y0 + b.y1) / 2 - p.y); if (d < bd) { bd = d; best = s; } } return best;
   }
   let press = null;
-  const down = e => { if (running || over || drag || press) return; const p = app.point(e), s = hitPiece(p); press = { id: e.pointerId, s, x: e.clientX, y: e.clientY }; };
+  const down = e => { endIntro(); if (running || over || drag || press) return; const p = app.point(e), s = hitPiece(p); press = { id: e.pointerId, s, x: e.clientX, y: e.clientY }; };
   const moved = e => { if (press && press.id === e.pointerId && press.s && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 9) { const s = press.s; press = null; select(null); grab(e, s, s); return; } move(e); };
   const up = e => { if (press?.id === e.pointerId) { select(press.s); press = null; } drop(e, e.type === "pointercancel"); };
   app.canvas.addEventListener("pointerdown", down); window.addEventListener("pointermove", moved); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
@@ -117,21 +117,29 @@ export function game(app, { level }) {
     if (sim.done && sim.time > sim.doneAt + (sim.bonus || !level.bonus ? 1 : 2.4)) finish();
     else if (!sim.done && !offered && (sim.idle || sim.time > 40)) { offered = true; say("Nochmal probieren?", btn("", "Ja, zurück", stop, "txt main small"), ...(tries >= 5 && !save.passed(level.id) ? [btn("", "Später machen", postpone, "txt small")] : [])); }
   }
+  // ---- Ziel kurz einblenden ----
+  const ids = g => g.goals ? g.goals.flatMap(ids) : [...(g.object ? [g.object] : []), ...(g.targets || [g.target])];
+  const aims = ids(level.goal).map(id => bounds(level.fixed.find(f => f.id === id))).map(b => ({ x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2, r: Math.max(b.x1 - b.x0, b.y1 - b.y0) / 2 + 16 }));
+  let intro = el("div", "intro", `<small>${no}</small><b>${level.task}</b>`), introAt = 0; ui.append(intro);
+  function endIntro() { if (!intro) return; const e = intro; intro = null; e.classList.add("off"); setTimeout(() => e.remove(), 380); }
+  ui.addEventListener("pointerdown", endIntro, true);
+  function drawAims(ctx) { for (const a of aims) { ctx.lineWidth = 7; ctx.strokeStyle = "#fff"; ctx.beginPath(); const r = a.r + Math.sin(t * 6) * 6; ctx.arc(a.x, a.y, r, 0, 7); ctx.stroke(); ctx.lineWidth = 4; ctx.strokeStyle = "#ff5a5f"; ctx.stroke(); } }
   fillTray(); rebuild(); mode();
   return {
     get state() { return { running, over, placed, sim, tries }; },
     resize() { const s = new Sim(level); bg = app.layer(c => { room(c, level.room); drawStatic(c, s); }); },
     frame(ctx, dt) {
-      t += dt;
+      t += dt; if (intro && (introAt += Math.min(dt, .1)) > 3.4) endIntro();
       if (running) { acc = Math.min(acc + dt, DT * 5); while (acc >= DT) { step(); acc -= DT; if (!running) break; } }
       if (running && !over) { let v = 0; for (const [i, b] of sim.dynamics()) if (i.part.rolls) for (let c = b.getContactList(); c; c = c.next) if (c.contact.isTouching()) { const q = b.getLinearVelocity(); v = Math.max(v, Math.hypot(q.x, q.y) * S); break; } app.rolling(v); }
       ctx.drawImage(bg, 0, 0, 1280, 720);
       if (!running && ghost) { ghost.layer ||= app.layer(c => drawScene(c, ghost.sim, 1, 0)); ctx.globalAlpha = .4 + Math.sin(t * 4) * .12; ctx.drawImage(ghost.layer, 0, 0, 1280, 720); ctx.globalAlpha = 1; }
       if (selected && !running) { ctx.setLineDash([9, 7]); ctx.lineDashOffset = -t * 20; ctx.lineWidth = 3; ctx.strokeStyle = "#3d8bfd"; const b = bounds(selected); ctx.strokeRect(b.x0 - 9, b.y0 - 9, b.x1 - b.x0 + 18, b.y1 - b.y0 + 18); ctx.setLineDash([]); }
       drawScene(ctx, sim, running ? acc / DT : 1, t);
+      if (intro) drawAims(ctx);
       if (drag) { drawScene(ctx, drag.sim, 1, t); if (!drag.ok) { ctx.fillStyle = "rgba(255,60,70,.42)"; for (const f of footprint(drag.spec)) { ctx.beginPath(); f.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fill(); } } }
       fx.draw(ctx, dt);
     },
-    close() { app.canvas.removeEventListener("pointerdown", down); window.removeEventListener("pointermove", moved); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); app.rolling(0); fx.clear(); }
+    close() { ui.removeEventListener("pointerdown", endIntro, true); app.canvas.removeEventListener("pointerdown", down); window.removeEventListener("pointermove", moved); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); app.rolling(0); fx.clear(); }
   };
 }

@@ -2,21 +2,21 @@ export default {
   id: "level-03",
   name: "Trichterwetter",
   room: "garage",
-  task: "Bring die Kugel in den Korb.",
-  hint: "Der Trichter fängt die Kugel über dem Korb.",
+  task: "Bring beide Kugeln in den Korb.",
+  hint: "Der Trichter fängt alles auf, was über dem Korb ankommt.",
   fixed: [
-    { type: "shelf", x: 240, y: 200, w: 300, h: 16, angle: 15 },
-    { type: "ball", id: "kugel", x: 150, y: 130 },
-    { type: "basket", id: "korb", x: 460, y: 600 },
-    { type: "shelf", x: 370, y: 460, w: 40, h: 140 },
-    { type: "shelf", x: 550, y: 460, w: 40, h: 140 },
-    { type: "shelf", x: 840, y: 440, w: 200, h: 160 },
-    { type: "star", id: "stern", x: 380, y: 340 }
+    { type: "ball", id: "kugel", x: 360, y: 110 },
+    { type: "rubber", id: "ball", x: 780, y: 110 },
+    { type: "basket", id: "korb", x: 700, y: 600 },
+    { type: "shelf", x: 610, y: 440, w: 40, h: 160 },
+    { type: "shelf", x: 790, y: 440, w: 40, h: 160 },
+    { type: "shelf", x: 1020, y: 440, w: 200, h: 160 },
+    { type: "star", id: "stern", x: 780, y: 360 }
   ],
-  inventory: [{ type: "funnel", count: 1 }],
-  goal: { type: "inside", object: "kugel", target: "korb" },
+  inventory: [{ type: "ramp", count: 2 }, { type: "funnel", count: 1 }],
+  goal: { type: "all", goals: [{ type: "inside", object: "kugel", target: "korb" }, { type: "inside", object: "ball", target: "korb" }] },
   bonus: { type: "star", target: "stern" },
-  parPieces: 1,
-  solution: [ { type: "funnel", x: 460, y: 380 } ],
-  bonusSolution: [ { type: "funnel", x: 400, y: 320 } ]
+  parPieces: 2,
+  solution: [ { type: "ramp", x: 380, y: 180, angle: 30 }, { type: "funnel", x: 720, y: 260 } ],
+  bonusSolution: [ { type: "ramp", x: 380, y: 180, angle: 30 }, { type: "funnel", x: 740, y: 360 } ]
 };

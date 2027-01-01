@@ -1,9 +1,9 @@
 # Fortschritt
 
-Alle acht Etappen aus `PLAN.md` sind umgesetzt: 30 Level, 3 Bonuslevel, vier Räume, Töne, Sterne, Speicherstand, Tests.
+Alle acht Etappen aus `PLAN.md` sind umgesetzt. Mit Version 1.1.0 kamen auf Wunsch 20 Level, zwei Räume, zehn Teile, die Zieleinblendung, buntere Räume und eine Physikprüfung dazu: jetzt 50 Level, 3 Bonuslevel, sechs Räume.
 
 ## Checkliste (Abschnitt 13)
-- [x] 30 Level und 3 Bonuslevel vorhanden, alle Lösbarkeitstests grün
+- [x] 50 Level und 3 Bonuslevel vorhanden, alle Lösbarkeitstests grün
 - [x] Browsertest grün (1280 × 800 und 1280 × 680, Touch), keine Konsolenfehler
 - [x] Alle Screenshots angesehen und nachgebessert
 - [x] Kein Laden von fremden Servern (wird im Browsertest geprüft)
@@ -12,7 +12,7 @@ Alle acht Etappen aus `PLAN.md` sind umgesetzt: 30 Level, 3 Bonuslevel, vier Rä
 
 ## Von Hand auf dem Fire-Tablet zu prüfen
 Diese Punkte lassen sich hier nicht nachstellen:
-- **Flüssigkeit**, vor allem Level 20, 26, 30 und das dritte Bonuslevel. Ruckelt es, schaltet das Spiel nach etwa 90 Bildern selbst auf einfachere Grafik, danach auf geringere Auflösung.
+- **Flüssigkeit**, vor allem Level 20, 26, 30, 47, 50 und das dritte Bonuslevel. Ruckelt es, schaltet das Spiel nach etwa 90 Bildern selbst auf einfachere Grafik, danach auf geringere Auflösung.
 - **Töne:** Klang, Lautstärke, ob der Ballonknall erschreckt. Die Geräusche sind nur technisch geprüft, angehört hat sie noch niemand.
 - **Fingergefühl** beim Ziehen und Drehen, auch am Rand des Bildschirms.
 - **Silk-Browser und Amazon Kids:** Vollbildknopf, Freigabe der Adresse, ob der Spielstand nach dem Schließen erhalten bleibt.
@@ -20,7 +20,9 @@ Diese Punkte lassen sich hier nicht nachstellen:
 
 ## Bekannte Abweichungen vom Plan
 - **Level 17:** Der Schlitten steht schon oben und wird nur losgeschnitten. Das Hochziehen ist entfallen, weil Hochziehen und Loslassen in einem Level schwer zu durchschauen wäre.
-- **Level 24, 8 und 9** lassen wenig Spielraum zum Verschieben, weil das Teil auf der Fläche steht. Dort zählen nur zwei Varianten der Toleranzmessung.
+- **Mehr Teile pro Level:** Der Plan begann mit einem Teil. Auf Wunsch braucht jedes Level jetzt mindestens zwei.
+- **Bonuslevel** öffnen weiter ab 30, 55 und 80 Sternen, obwohl es jetzt 150 Sterne gibt.
+- **Level 1 bis 30 umgebaut:** Die `id` blieb gleich, darum bleiben auch schon erspielte Sterne erhalten.
 - **Sterne:** Der Bonus ist oft ein sichtbarer Glitzerstern statt ganz versteckt. So wissen Kinder, wonach sie suchen.
 - **Bilder jedes Levels** macht der Browsertest bei 1280 × 680. Bei 1280 × 800 ist die Spielfläche nur größer skaliert, sonst gleich.
 
@@ -33,4 +35,12 @@ Diese Punkte lassen sich hier nicht nachstellen:
 - **Zusatzprüfung:** Jedes Teil der Musterlösung muss nötig sein.
 - **Förderband, Feder, Schnappbrett** geben eine feste Geschwindigkeit vor. Das ist für Kinder vorhersehbarer als Reibung.
 - **Frosch** schlüpft beim Absprung unter dem Auslöser weg, sonst würde er festgehalten.
-- **Seile** dürfen beim harten Ruck kurz höchstens 2 % nachgeben.
+- **Seile** dürfen beim harten Ruck kurz nachgeben, höchstens 6 px oder 2 %.
+- **Nur ein Push je Auftrag**, damit wenig GitHub-Kontingent verbraucht wird. Getestet wird lokal, eigene Workflows gibt es nicht.
+
+## Physikprüfung (Version 1.1.0)
+Gemessen mit `tests/physics.mjs`:
+- Fall über 400 px: 0,95 s, rechnerisch 0,94 s, für alle Kugeln gleich.
+- Beschleunigung am Hang: bei 15, 30 und 45 Grad 3 % unter dem Rechenwert für rollende Vollkugeln.
+- Behoben: Seil konnte schieben. Kiste flog über die Rolle. Ballonschnur ließ sich aufs Dreifache dehnen. Wind ging durch Wände. Kugeln hatten die Trägheit einer Scheibe. Schlittenräder drehten sich nicht.
+- Bewusst vereinfacht: Feder, Förderband, Schnappbrett, Kanone und Turbostreifen geben feste Geschwindigkeiten vor. Der Hammer hängt gespannt zur Seite, bis ihn etwas berührt. Die Klappe unterscheidet nur leicht und schwer. Spürbaren Luftwiderstand haben nur Ballons und Toast.
