@@ -41,6 +41,8 @@ Im Eltern-Dashboard (parents.amazon.de) das Kind auswählen und unter den Einste
 ## Als App
 `android/` enthält eine kleine App (ab Android 8), die das Spiel mitbringt und ohne Internet läuft. Nötig, weil der Amazon-Kids-Browser beim Schließen alle Spielstände löscht. Neue Versionen holt sie selbst von GitHub Pages; sie gelten ab dem nächsten Start.
 
+Herunterladen: https://almadi83.github.io/schubs/schubs.apk
+
 Bauen: `sh android/bauen.sh SDK-ORDNER SCHLÜSSEL.p12 KENNWORTDATEI schubs.apk` (braucht Android-SDK mit `build-tools` und `platforms`). Der Schlüssel gehört nie ins Repo; ohne ihn kann eine installierte App nicht durch eine neue APK ersetzt werden.
 
 ## Lizenzen
