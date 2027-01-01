@@ -1,6 +1,6 @@
 export default {
   id: "level-56",
-  name: "Level 56",
+  name: "Gleis mit Glocke",
   room: "bahnhof",
   task: "Bring die Billardkugel aus der Kiste in den Korb.",
   hint: "Der Trichter sammelt die Kugel ein. Das Förderband bestimmt die Richtung.",

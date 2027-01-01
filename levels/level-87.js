@@ -1,6 +1,6 @@
 export default {
   id: "level-87",
-  name: "Level 87",
+  name: "Hoch hinaus",
   room: "baustelle",
   task: "Bring die Billardkugel in den Korb.",
   hint: "Lass die Kugel in den Aufzug rollen. Der Turbostreifen macht schnell.",

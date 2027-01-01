@@ -1,6 +1,6 @@
 export default {
   id: "level-72",
-  name: "Level 72",
+  name: "Anschlusszug",
   room: "bahnhof",
   task: "Bring den Gummiball aus der Kiste in den Korb.",
   hint: "Was vom Band fällt, landet im Eimer. Der Knopf leert den Eimer. Etwas muss darauffallen.",

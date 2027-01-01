@@ -1,6 +1,6 @@
 export default {
   id: "level-64",
-  name: "Level 64",
+  name: "Ankunft im Korb",
   room: "bahnhof",
   task: "Bring die Billardkugel in den Korb.",
   hint: "Was vom Band fällt, landet im Eimer. Ein Brett hilft über die Lücke.",

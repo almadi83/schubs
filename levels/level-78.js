@@ -1,6 +1,6 @@
 export default {
   id: "level-78",
-  name: "Level 78",
+  name: "Schlafwagen",
   room: "bahnhof",
   task: "Wecke den Hamster.",
   hint: "Was vom Band fällt, landet im Eimer. Der Knopf leert den Eimer. Etwas muss darauffallen.",

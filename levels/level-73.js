@@ -1,6 +1,6 @@
 export default {
   id: "level-73",
-  name: "Level 73",
+  name: "Gegenverkehr",
   room: "bahnhof",
   task: "Bring den Gummiball in den Korb.",
   hint: "Der Knopf leert den Eimer. Etwas muss darauffallen. Such zuerst die Stelle für die Rampe.",

@@ -1,6 +1,6 @@
 export default {
   id: "level-66",
-  name: "Level 66",
+  name: "Fernbedienung",
   room: "bahnhof",
   task: "Bring den Gummiball aus der Kiste in den Korb.",
   hint: "Was vom Band fällt, landet im Eimer. Der Knopf leert den Eimer. Etwas muss darauffallen.",

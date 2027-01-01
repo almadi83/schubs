@@ -1,6 +1,6 @@
 export default {
   id: "level-88",
-  name: "Level 88",
+  name: "Feierabendglocke",
   room: "baustelle",
   task: "Läute die Glocke.",
   hint: "Die Rutsche macht aus Fallen Rollen. Das Förderband bestimmt die Richtung.",

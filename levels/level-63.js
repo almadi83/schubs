@@ -1,6 +1,6 @@
 export default {
   id: "level-63",
-  name: "Level 63",
+  name: "Zweimal Eimer fahren",
   room: "bahnhof",
   task: "Puste die Kerze aus.",
   hint: "Fang die Kugel mit dem Eimerband. Wo der Kipper steht, kippt der Eimer aus.",

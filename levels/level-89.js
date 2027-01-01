@@ -1,6 +1,6 @@
 export default {
   id: "level-89",
-  name: "Level 89",
+  name: "Umweg durchs Rohr",
   room: "baustelle",
   task: "Bring die Tröte zum Tröten.",
   hint: "Lass die Kugel in den Aufzug rollen. Der Turbostreifen macht schnell.",

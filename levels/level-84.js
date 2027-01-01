@@ -1,6 +1,6 @@
 export default {
   id: "level-84",
-  name: "Level 84",
+  name: "Windige Baustelle",
   room: "baustelle",
   task: "Puste die Kerze aus.",
   hint: "Die Rutsche macht aus Fallen Rollen. Die Feder schießt in ihre Richtung.",

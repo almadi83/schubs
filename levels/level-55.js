@@ -1,6 +1,6 @@
 export default {
   id: "level-55",
-  name: "Level 55",
+  name: "Alles umsteigen",
   room: "bahnhof",
   task: "Puste die Kerze aus.",
   hint: "Fang die Kugel mit dem Eimerband. Der Knopf leert den Eimer. Etwas muss darauffallen.",

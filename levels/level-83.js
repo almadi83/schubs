@@ -1,6 +1,6 @@
 export default {
   id: "level-83",
-  name: "Level 83",
+  name: "Erster Stock",
   room: "baustelle",
   task: "Wecke den Hamster.",
   hint: "Lass die Kugel in den Aufzug rollen. Der Turbostreifen macht schnell.",

@@ -1,6 +1,6 @@
 export default {
   id: "level-82",
-  name: "Level 82",
+  name: "Um die Kurve",
   room: "baustelle",
   task: "Wecke den Vogel.",
   hint: "Die Rutsche macht aus Fallen Rollen. Eine Rampe lenkt die Kugel um.",

@@ -1,6 +1,6 @@
 export default {
   id: "level-86",
-  name: "Level 86",
+  name: "Rohbau",
   room: "baustelle",
   task: "Bring die Billardkugel aus der Kiste in den Korb.",
   hint: "Das Förderband bestimmt die Richtung. Eine Rampe lenkt die Kugel um.",

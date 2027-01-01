@@ -1,6 +1,6 @@
 export default {
   id: "level-60",
-  name: "Level 60",
+  name: "Sonderzug",
   room: "bahnhof",
   task: "Bring die Tröte zum Tröten.",
   hint: "Die Feder schießt in ihre Richtung. Der Turbostreifen macht schnell.",

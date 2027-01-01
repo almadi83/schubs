@@ -1,6 +1,6 @@
 export default {
   id: "level-77",
-  name: "Level 77",
+  name: "Frühzug",
   room: "bahnhof",
   task: "Wecke den Vogel.",
   hint: "Fang die Kugel mit dem Eimerband. Wo der Kipper steht, kippt der Eimer aus.",

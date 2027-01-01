@@ -1,6 +1,6 @@
 export default {
   id: "level-52",
-  name: "Level 52",
+  name: "Knopf drücken, bitte",
   room: "bahnhof",
   task: "Bring die Tröte zum Tröten.",
   hint: "Was vom Band fällt, landet im Eimer. Der Knopf leert den Eimer. Etwas muss darauffallen.",

@@ -1,6 +1,6 @@
 export default {
   id: "level-68",
-  name: "Level 68",
+  name: "Vogel auf Gleis 2",
   room: "bahnhof",
   task: "Bring die Tröte zum Tröten.",
   hint: "Was vom Band fällt, landet im Eimer. Der Knopf leert den Eimer. Etwas muss darauffallen.",

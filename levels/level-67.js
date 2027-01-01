@@ -1,6 +1,6 @@
 export default {
   id: "level-67",
-  name: "Level 67",
+  name: "Bahnhofsglocke",
   room: "bahnhof",
   task: "Läute die Glocke.",
   hint: "Fang die Kugel mit dem Eimerband. Der Knopf leert den Eimer. Etwas muss darauffallen.",

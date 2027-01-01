@@ -1,6 +1,6 @@
 export default {
   id: "level-62",
-  name: "Level 62",
+  name: "Weichen stellen",
   room: "bahnhof",
   task: "Wecke den Hamster.",
   hint: "Die Feder schießt in ihre Richtung. Ein Brett hilft über die Lücke.",

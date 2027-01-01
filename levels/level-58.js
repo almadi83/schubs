@@ -1,6 +1,6 @@
 export default {
   id: "level-58",
-  name: "Level 58",
+  name: "Zwei Fahrgäste",
   room: "bahnhof",
   task: "Bring die Metallkugel in den Korb.",
   hint: "Was vom Band fällt, landet im Eimer. Der Knopf leert den Eimer. Etwas muss darauffallen.",

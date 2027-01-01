@@ -1,6 +1,6 @@
 export default {
   id: "level-59",
-  name: "Level 59",
+  name: "Die lange Abfahrt",
   room: "bahnhof",
   task: "Läute die Glocke.",
   hint: "Wo der Kipper steht, kippt der Eimer aus. Der Turbostreifen macht schnell.",

@@ -1,6 +1,6 @@
 export default {
   id: "level-74",
-  name: "Level 74",
+  name: "Gepäckausgabe",
   room: "bahnhof",
   task: "Bring die Billardkugel aus der Kiste in den Korb.",
   hint: "Der Knopf leert den Eimer. Etwas muss darauffallen. Das Förderband bestimmt die Richtung.",

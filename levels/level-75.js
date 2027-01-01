@@ -1,6 +1,6 @@
 export default {
   id: "level-75",
-  name: "Level 75",
+  name: "Umsteigen am Band",
   room: "bahnhof",
   task: "Läute die Glocke.",
   hint: "Fang die Kugel mit dem Eimerband. Wo der Kipper steht, kippt der Eimer aus.",

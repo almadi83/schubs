@@ -1,6 +1,6 @@
 export default {
   id: "level-71",
-  name: "Level 71",
+  name: "Licht aus im Tunnel",
   room: "bahnhof",
   task: "Puste die Kerze aus.",
   hint: "Wo der Kipper steht, kippt der Eimer aus. Der Knopf leert den Eimer. Etwas muss darauffallen.",

@@ -1,6 +1,6 @@
 export default {
   id: "level-65",
-  name: "Level 65",
+  name: "Doppelstockzug",
   room: "bahnhof",
   task: "Bring die Billardkugel in den Korb.",
   hint: "Fang die Kugel mit dem Eimerband. Wo der Kipper steht, kippt der Eimer aus.",

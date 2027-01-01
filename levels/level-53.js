@@ -1,6 +1,6 @@
 export default {
   id: "level-53",
-  name: "Level 53",
+  name: "Weckdienst",
   room: "bahnhof",
   task: "Wecke den Vogel.",
   hint: "Wo der Kipper steht, kippt der Eimer aus. Such zuerst die Stelle für die Rampe.",

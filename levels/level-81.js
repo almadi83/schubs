@@ -1,6 +1,6 @@
 export default {
   id: "level-81",
-  name: "Level 81",
+  name: "Fahrstuhl zur Tröte",
   room: "baustelle",
   task: "Bring die Tröte zum Tröten.",
   hint: "Lass die Kugel in den Aufzug rollen. Das Förderband bestimmt die Richtung.",

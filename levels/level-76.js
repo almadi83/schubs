@@ -1,6 +1,6 @@
 export default {
   id: "level-76",
-  name: "Level 76",
+  name: "Abfahrtssignal",
   room: "bahnhof",
   task: "Bring die Tröte zum Tröten.",
   hint: "Was vom Band fällt, landet im Eimer. Der Knopf leert den Eimer. Etwas muss darauffallen.",

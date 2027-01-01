@@ -1,6 +1,6 @@
 export default {
   id: "level-57",
-  name: "Level 57",
+  name: "Abgefedert",
   room: "bahnhof",
   task: "Bring die Metallkugel in den Korb.",
   hint: "Fang die Kugel mit dem Eimerband. Wo der Kipper steht, kippt der Eimer aus.",

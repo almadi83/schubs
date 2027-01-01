@@ -1,6 +1,6 @@
 export default {
   id: "level-85",
-  name: "Level 85",
+  name: "Steinreihe",
   room: "baustelle",
   task: "Bring die Billardkugel aus der Kiste in den Korb.",
   hint: "In der Reihe fehlt ein Stein. Das Rohr führt die Kugel genau.",

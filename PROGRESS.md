@@ -14,12 +14,12 @@ Mit Version 1.4.0 kamen auf Wunsch 150 Level (51 bis 200), fünf Räume und acht
 
 ## Von Hand auf dem Fire-Tablet zu prüfen
 Diese Punkte lassen sich hier nicht nachstellen:
-- **Flüssigkeit**, vor allem Level 20, 26, 30, 47, 50 und das dritte Bonuslevel. Ruckelt es, schaltet das Spiel nach etwa 90 Bildern selbst auf einfachere Grafik, danach auf geringere Auflösung.
+- **Flüssigkeit**, vor allem Level 20, 26, 30, 47, 50, 170, 200 und das dritte Bonuslevel. Ruckelt es, schaltet das Spiel nach etwa 90 Bildern selbst auf einfachere Grafik, danach auf geringere Auflösung.
 - **Töne:** Klang, Lautstärke, ob der Ballonknall erschreckt. Die Geräusche sind nur technisch geprüft, angehört hat sie noch niemand.
 - **Fingergefühl** beim Ziehen und Drehen, auch am Rand des Bildschirms.
 - **Silk-Browser und Amazon Kids:** Vollbildknopf, Freigabe der Adresse, ob der Spielstand nach dem Schließen erhalten bleibt.
 - **Symbol in Amazon Kids:** Welche Bilddatei Amazon für die Kachel nimmt, ist nicht dokumentiert. Darum liegen alle üblichen Formate bei (`tools/icons.cjs` erzeugt sie).
-- **Schwierigkeit:** Ob Kinder ab 9 die Level gut finden, zu leicht oder zu schwer, zeigt erst das Ausprobieren.
+- **Schwierigkeit:** Die Level 51 bis 200 sind rechnerisch gelöst und geprüft, aber noch von keinem Kind gespielt. Ob Kinder ab 9 die Level gut finden, zu leicht oder zu schwer, zeigt erst das Ausprobieren.
 
 ## Bekannte Abweichungen vom Plan
 - **Level 17:** Der Schlitten steht schon oben und wird nur losgeschnitten. Das Hochziehen ist entfallen, weil Hochziehen und Loslassen in einem Level schwer zu durchschauen wäre.

@@ -1,6 +1,6 @@
 export default {
   id: "level-54",
-  name: "Level 54",
+  name: "Kiste auf Abruf",
   room: "bahnhof",
   task: "Wecke den Hamster.",
   hint: "Eine Rampe lenkt die Kugel um. Der rote Knopf öffnet die Kiste.",

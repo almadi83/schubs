@@ -1,6 +1,6 @@
 export default {
   id: "level-69",
-  name: "Level 69",
+  name: "Rückfahrkarte",
   room: "bahnhof",
   task: "Wecke den Vogel.",
   hint: "Fang die Kugel mit dem Eimerband. Wo der Kipper steht, kippt der Eimer aus.",
