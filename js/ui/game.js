@@ -10,18 +10,23 @@ import { btn, el, icon, starSvg, bounds, solo, partIcon, dialog } from "./dom.js
 import * as save from "../save.js";
 
 const LIFT = 70; // so weit schwebt das Teil über dem Finger
+const OFFER = 8; // so viele verschiedene Versuche, bis gefragt wird. Nach einem Nein erst nach ebenso vielen neuen wieder
 const memo = new Map(); // Aufbau je Level, solange die Seite offen ist
+
+export const forget = () => memo.clear();
 
 export function game(app, { level }) {
   document.body.dataset.room = level.room;
   let placed = (memo.get(level.id) || []).map(p => ({ ...p })), sim, bg, running = false, acc = 0, t = 0;
   let selected = null, drag = null, ghost = null, tips = 0, tries = 0, over = false, offered = false;
+  const built = new Set(); let ask = OFFER; // verschiedene erfolglose Aufbauten; ab wann ein Tipp angeboten wird
   const ui = app.ui; ui.replaceChildren(); fx.clear();
   const no = level.unlock ? "Bonus" : "Level " + (LEVELS.indexOf(level) + 1);
   const top = el("div", "top"), goal = el("div", "goal", `${level.task}<small>${no} · ${level.name}</small>`);
   const clean = btn("broom", "Aufräumen", () => { if (running || !placed.length) return; dialog(ui, "Aufräumen?", "Alle deine Teile wandern zurück in die Leiste.", [["Nein", "", null], ["Ja, aufräumen", "main", () => { placed = []; selected = null; change(); }]]); });
+  const past = [], undo = btn("undo", "Rückgängig", () => { if (running || over || drag || !past.length) return; placed = past.pop(); selected = null; app.sound({ type: "drop" }); change(true); });
   const later = btn("", "Später machen", postpone, "txt small"); later.hidden = true;
-  top.append(btn("back", "Zurück zur Auswahl", leave), clean, goal, later, btn("tip", "Tipp", tip), app.soundButton());
+  top.append(btn("back", "Zurück zur Auswahl", leave), clean, undo, goal, later, btn("tip", "Tipp", tip), app.soundButton(), app.fullButton());
   const tray = el("div", "tray"), items = el("div", "items"), start = btn("play", "Start", toggle, "txt go start"); tray.append(items, start);
   const tools = el("div", "tools"); tools.hidden = true; let bubble = null;
   ui.append(top, tray, tools);
@@ -36,9 +41,10 @@ export function game(app, { level }) {
     }
   }
   function rebuild() { sim = new Sim(level, placed); }
-  function change() {
+  function change(back) {
     for (const p of [...placed].sort((a, b) => b.y - a.y)) p.y = settle(level, placed, p, p).y;
-    memo.set(level.id, placed.map(p => ({ ...p }))); if (ghost && placed.some(p => near(p, ghost.spec))) ghost = null; rebuild(); fillTray(); showTools(); }
+    const before = memo.get(level.id) || []; if (!back && JSON.stringify(before) !== JSON.stringify(placed)) past.push(before.map(p => ({ ...p })));
+    memo.set(level.id, placed.map(p => ({ ...p }))); if (ghost && placed.some(p => near(p, ghost.spec))) ghost = null; rebuild(); fillTray(); showTools(); mode(); }
   const near = (p, g) => p.type === g.type && Math.hypot(p.x - g.x, p.y - g.y) < 21 && turned(p.angle, g.angle) && !p.flip === !g.flip;
   const turned = (a = 0, b = 0) => ((a - b) % 360 + 360) % 360 === 0;
 
@@ -90,8 +96,8 @@ export function game(app, { level }) {
   // ---- Start und Stopp ----
   function toggle() { if (over || drag) return; running ? stop() : go(); }
   function go() { select(null); say(null); rebuild(); running = true; acc = 0; offered = false; tries++; mode(); app.sound({ type: "tap" }); }
-  function stop() { running = false; app.rolling(0); fx.clear(); say(null); rebuild(); mode(); if (tries >= 5 && !save.passed(level.id)) later.hidden = false; }
-  function mode() { start.className = "btn txt start " + (running ? "stop" : "go"); start.innerHTML = icon(running ? "stop" : "play") + `<span>${running ? "Stopp" : "Start"}</span>`; tray.classList.toggle("running", running); clean.style.opacity = running ? .4 : 1; }
+  function stop() { if (!sim.done && placed.length) built.add(JSON.stringify(placed.map(p => [p.type, p.x, p.y, p.angle || 0, !!p.flip]).sort())); running = false; app.rolling(0); fx.clear(); say(null); rebuild(); mode(); if (tries >= 5 && !save.passed(level.id)) later.hidden = false; if (built.size >= ask && !save.stars(level.id)[0]) { ask = built.size + OFFER; say(tips ? "Möchtest du noch einen Tipp?" : "Möchtest du einen Tipp?", btn("", "Ja, gern", tip, "txt main small"), btn("", "Nein, danke", () => say(null), "txt small")); } }
+  function mode() { start.className = "btn txt start " + (running ? "stop" : "go"); start.innerHTML = icon(running ? "stop" : "play") + `<span>${running ? "Stopp" : "Start"}</span>`; tray.classList.toggle("running", running); clean.style.opacity = running ? .4 : 1; undo.style.opacity = running || !past.length ? .4 : 1; }
   function say(text, ...buttons) { bubble?.remove(); bubble = null; if (text) { bubble = el("div", "bubble", `<span>${text}</span>`); bubble.append(...buttons); ui.append(bubble); } }
   function tip() {
     if (over) return; if (running) stop(); tips++; const close = btn("close", "Schließen", () => say(null));

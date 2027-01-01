@@ -22,10 +22,13 @@ button { font: inherit; font-weight: 700; color: inherit; border: 0; cursor: poi
 .title-play { position: absolute; left: 490px; top: 474px; width: 300px; height: 96px; font-size: 42px; border-radius: 32px; }
 .corner { position: absolute; right: 24px; top: 20px; display: flex; gap: 12px; }
 .version { position: absolute; right: 26px; bottom: 16px; font-size: 16px; opacity: .6; }
+.reset { position: absolute; left: 24px; bottom: 16px; height: 56px; opacity: .85; } .smile { display: block; width: 92px; height: 92px; margin: 0 auto 12px; }
+.task { display: block; font-size: 42px; margin-top: 8px; } .pad { display: grid; grid-template-columns: repeat(6, 76px); gap: 10px; justify-content: center; margin: 0 0 22px; } .pad .btn { background: #eef3fb; font-size: 28px; } .panel .pauses { margin-bottom: 30px; } .panel .pauses .btn { background: #eef3fb; min-width: 96px; } .panel .pauses .main { background: var(--blue); }
 /* Auswahl */
 .select { position: absolute; inset: 0; padding: 20px 40px; }
 .select header { display: flex; align-items: center; gap: 20px; height: 64px; }
 .select h1 { font-size: 34px; margin: 0; flex: 1; }
+.sum { display: grid; gap: 8px; margin: 0 auto 20px; width: 520px; font-size: 22px; } .sum div { display: flex; justify-content: space-between; align-items: center; } .sum i { flex: 1; height: 16px; margin: 0 16px; border-radius: 8px; background: #e6ebf5; overflow: hidden; } .sum i::before { content: ""; display: block; height: 100%; width: var(--k); background: var(--yellow); } .sum span { width: 130px; text-align: left; } .sum b { width: 76px; text-align: right; }
 .total { font-size: 28px; font-weight: 700; display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 20px; padding: 0 20px; height: 60px; }
 .tabs { display: flex; gap: 12px; margin: 16px 0 20px; }
 .tabs button { flex: 1; height: 60px; border-radius: 20px; background: rgba(255,255,255,.82); font-size: 22px; } .tabs button.on { background: var(--ink); color: #fff; }
