@@ -2,8 +2,10 @@
 
 Alle acht Etappen aus `PLAN.md` sind umgesetzt. Mit Version 1.1.0 kamen auf Wunsch 20 Level, zwei Räume, zehn Teile, die Zieleinblendung, buntere Räume und eine Physikprüfung dazu: jetzt 50 Level, 3 Bonuslevel, sechs Räume.
 
+Mit Version 1.4.0 kamen auf Wunsch 150 Level (51 bis 200), fünf Räume und acht Teile dazu: 200 Level, 3 Bonuslevel, elf Räume.
+
 ## Checkliste (Abschnitt 13)
-- [x] 50 Level und 3 Bonuslevel vorhanden, alle Lösbarkeitstests grün
+- [x] 200 Level und 3 Bonuslevel vorhanden, alle Lösbarkeitstests grün
 - [x] Browsertest grün (1280 × 800 und 1280 × 680, Touch), keine Konsolenfehler
 - [x] Alle Screenshots angesehen und nachgebessert
 - [x] Kein Laden von fremden Servern (wird im Browsertest geprüft)
@@ -22,12 +24,15 @@ Diese Punkte lassen sich hier nicht nachstellen:
 ## Bekannte Abweichungen vom Plan
 - **Level 17:** Der Schlitten steht schon oben und wird nur losgeschnitten. Das Hochziehen ist entfallen, weil Hochziehen und Loslassen in einem Level schwer zu durchschauen wäre.
 - **Mehr Teile pro Level:** Der Plan begann mit einem Teil. Auf Wunsch braucht jedes Level jetzt mindestens zwei.
-- **Bonuslevel** öffnen weiter ab 30, 55 und 80 Sternen, obwohl es jetzt 150 Sterne gibt.
+- **Bonuslevel** öffnen weiter ab 30, 55 und 80 Sternen, obwohl es jetzt 600 Sterne gibt.
 - **Level 1 bis 30 umgebaut:** Die `id` blieb gleich, darum bleiben auch schon erspielte Sterne erhalten.
 - **Sterne:** Der Bonus ist oft ein sichtbarer Glitzerstern statt ganz versteckt. So wissen Kinder, wonach sie suchen.
 - **Bilder jedes Levels** macht der Browsertest bei 1280 × 680. Bei 1280 × 800 ist die Spielfläche nur größer skaliert, sonst gleich.
 
 ## Entscheidungen
+- **Level 51 bis 200** entwirft `tools/bauer.mjs`: Es lässt die Kugel laufen, setzt ein Teil in ihre Bahn, lässt sie weiterlaufen und prüft am Ende streng (lösbar, kein überflüssiges Teil, Toleranz, Bonusstern neben der normalen Bahn). Die Rezepte (neues Teil, Ziel, Zahl der Teile) stehen am Ende der Datei. Level 51 bis 56 brauchen zwei Teile, danach steigt es auf bis zu sechs.
+- **Eimerband:** Ohne Auslöser wartet die Kugel im Eimer. Ausgeleert wird er durch einen Knopf, auf den etwas fällt, oder durch einen Kipper unter der Fahrbahn.
+- **Cookie-Format** reicht jetzt für 300 Level. Alte Cookies bleiben lesbar, das prüft der Browsertest mit einem Stand aus 1.3.
 - **Optik:** Auf Wunsch des Auftraggebers fülliger und räumlicher: Tiefe nach hinten rechts oben, Lichtkante, Schatten. Zentral in `solid()` in `js/render/draw.js`.
 - **Physik:** Planck.js 1.4.2 (MIT), nur ohne Source-Map-Verweis, in `vendor/planck.js`.
 - **Schrift:** Fredoka (SIL Open Font License) in `assets/`.

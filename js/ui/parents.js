@@ -15,7 +15,7 @@ export function parents(app) {
   const sure = () => dialog(app.ui, "Wirklich zurücksetzen?", "Alle Sterne und offenen Level gehen verloren.", [["Nein, behalten", "main", null], ["Ja", "", () => sum(app, "Wirklich, wirklich?", SMILE + "Dann löse erst diese Aufgabe:", wipe)]]);
   const unlock = () => {
     const main = LEVELS.filter(l => !l.unlock), v = dialog(app.ui, "Level öffnen", "Bis zu welchem Level soll alles offen sein? Sterne gibt es dafür nicht.", [["Abbrechen", "", null]]), row = el("div", "row pauses");
-    for (let n = 10; n <= main.length; n += 10) row.append(btn("", String(n), () => { save.open(main.slice(0, n - 1).map(l => l.id)); v.remove(); dialog(app.ui, "Erledigt!", `Die Level 1 bis ${n} sind offen.`, [["Okay", "main", null]]); }, "txt")); v.querySelector("p").after(row);
+    for (const n of [10, 20, 30, 40, 50, 80, 110, 140, 170, 200]) if (n <= main.length) row.append(btn("", String(n), () => { save.open(main.slice(0, n - 1).map(l => l.id)); v.remove(); dialog(app.ui, "Erledigt!", `Die Level 1 bis ${n} sind offen.`, [["Okay", "main", null]]); }, "txt")); v.querySelector("p").after(row);
   };
   sum(app, "Für Eltern", "Bitte ausrechnen:", () => {
     const v = dialog(app.ui, "Elternbereich", "Nach wie vielen Minuten soll das Spiel an eine Pause erinnern?", [["Spielstände zurücksetzen", "stop", sure], ["Level öffnen", "", unlock], ["Fertig", "main", null]]), row = el("div", "row pauses");

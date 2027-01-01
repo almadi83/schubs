@@ -108,7 +108,7 @@ export function game(app, { level }) {
   }
   function postpone() { save.skip(level.id); const n = nextLevel(); n ? app.go("game", { level: n }) : leave(); }
   function nextLevel() { const n = LEVELS[LEVELS.indexOf(level) + 1]; return n && save.unlocked(LEVELS, n) ? n : null; }
-  function leave() { app.go("select", { room: level.room }); }
+  function leave() { app.go("select", { level }); }
 
   function finish() {
     over = true; app.rolling(0); const got = [1, placed.length <= level.parPieces ? 1 : 0, sim.bonus ? 1 : 0], best = save.award(level.id, got); fx.confetti();

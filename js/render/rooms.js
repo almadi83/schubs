@@ -8,7 +8,12 @@ const BASE = {
   dachboden: { wall: ["#d9c6f7", "#f1e2fb"], floor: ["#bf9fdd", "#a583c9"] },
   garten: { wall: ["#8fd4f7", "#dff6ff"], floor: ["#8fd684", "#6fbf68"] },
   kueche: { wall: ["#bdeee0", "#e2faf1"], floor: ["#f0bb87", "#e0a06a"] },
-  rummel: { wall: ["#a9b4f5", "#ffdcea"], floor: ["#f6cf82", "#e7b45e"] }
+  rummel: { wall: ["#a9b4f5", "#ffdcea"], floor: ["#f6cf82", "#e7b45e"] },
+  bahnhof: { wall: ["#b7e3ef", "#e9f8f4"], floor: ["#d3c3ae", "#b9a68d"] },
+  baustelle: { wall: ["#ffdf9e", "#fff4d2"], floor: ["#e0b98a", "#c99c68"] },
+  strand: { wall: ["#9adcf8", "#e2f8ff"], floor: ["#fbe3a6", "#efcd80"] },
+  fabrik: { wall: ["#c5d3ee", "#eaf0fb"], floor: ["#b3bdd6", "#98a4c3"] },
+  weltraum: { wall: ["#a79bea", "#dccff8"], floor: ["#cfc6ee", "#b0a3dd"] }
 };
 const fill = (c, color, a = 1) => { c.globalAlpha = a; c.fillStyle = color; c.fill(); };
 const box = (c, x, y, w, h, r, color, a) => { rr(c, x, y, w, h, r); fill(c, color, a); };
@@ -74,6 +79,40 @@ const DECO = {
     const tent = (x, y, w, h, f) => { const n = 8, q = w / n; for (let i = 0; i < n; i++) { poly(c, [[x + w / 2, y], [x + i * q, y + h * .42], [x + (i + 1) * q, y + h * .42]]); fill(c, i % 2 ? "#fff" : f, .75); poly(c, [[x + i * q, y + h * .42], [x + (i + 1) * q, y + h * .42], [x + (i + 1) * q - (i < 4 ? 0 : 0), y + h], [x + i * q, y + h]]); fill(c, i % 2 ? "#fff" : f, .6); } stroke(c, [[x + w / 2, y], [x + w / 2, y - 46]], "#fff", 6, .8); poly(c, [[x + w / 2, y - 48], [x + w / 2 + 46, y - 34], [x + w / 2, y - 20]]); fill(c, "#ffd45c", .9); };
     tent(780, 210, 400, 390, "#ff8f93"); tent(600, 400, 190, 200, "#7fd6c6");
     bunting(c, -20, 76, 640, 84, 11, PARTY); bunting(c, 640, 84, 1300, 76, 11, PARTY);
+  },
+  bahnhof(c) {
+    for (let x = 0; x < W; x += 160) { c.globalAlpha = .28; c.fillStyle = "#fff"; c.fillRect(x, 0, 80, FLOOR); }
+    poly(c, [[-20, 150], [640, 60], [1300, 150], [1300, 190], [640, 100], [-20, 190]]); fill(c, "#f2a564", .6); for (const x of [110, 640, 1170]) box(c, x - 13, 110, 26, 490, 6, "#f2a564", .45);
+    dot(c, 640, 250, 74, "#fff", .85); ring(c, 640, 250, 74, 14, "#ff8f93", .7); stroke(c, [[640, 250], [640, 200]], "#7f8fc0", 9, .7); stroke(c, [[640, 250], [676, 268]], "#7f8fc0", 9, .7);
+    box(c, 180, 380, 190, 170, 16, "#ff8f93", .6); box(c, 360, 430, 130, 120, 14, "#86b8ff", .6); box(c, 205, 405, 120, 70, 10, "#fff", .75); box(c, 450, 380, 28, 60, 6, "#86b8ff", .6); for (const x of [225, 320, 440]) { dot(c, x, 560, 34, "#8ea4cc", .6); dot(c, x, 560, 12, "#fff", .7); } for (const [x, y, r] of [[470, 340, 22], [500, 305, 30], [545, 275, 38]]) dot(c, x, y, r, "#fff", .7);
+    for (const [x, f] of [[760, "#7fdcb4"], [960, "#ffd45c"]]) { box(c, x, 400, 180, 150, 14, f, .6); for (const q of [20, 100]) box(c, x + q, 425, 60, 60, 8, "#fff", .75); dot(c, x + 45, 560, 30, "#8ea4cc", .6); dot(c, x + 135, 560, 30, "#8ea4cc", .6); } stroke(c, [[120, 594], [1200, 594]], "#8ea4cc", 9, .5);
+  },
+  baustelle(c) {
+    dot(c, 200, 180, 62, "#fff3a0", .9); for (const [x, y] of [[420, 150], [900, 120]]) for (const [a, b, r] of [[0, 0, 32], [40, -14, 40], [82, 0, 30]]) dot(c, x + a, y + b, r, "#fff", .8);
+    stroke(c, [[1060, 600], [1060, 130]], "#ffab4d", 26, .65); stroke(c, [[560, 150], [1220, 150]], "#ffab4d", 22, .65); for (let y = 190; y < 590; y += 62) stroke(c, [[1050, y], [1070, y + 40]], "#fff", 5, .7); stroke(c, [[640, 150], [640, 300]], "#8ea4cc", 5, .7); box(c, 585, 300, 110, 62, 8, "#86b8ff", .6);
+    for (const [x, h, f] of [[120, 300, "#ff9fa2"], [330, 210, "#7fd6c6"]]) { box(c, x, 600 - h, 190, h, 8, f, .5); for (let y = 620 - h; y < 560; y += 70) for (const q of [24, 110]) box(c, x + q, y, 56, 44, 6, "#fff", .7); }
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 6 - r; k++) box(c, 700 + k * 52 + r * 26, 570 - r * 32, 48, 28, 5, r % 2 ? "#ff8f93" : "#ffb08a", .55);
+    for (const x of [60, 590, 1180]) { poly(c, [[x - 28, 600], [x + 28, 600], [x, 510]]); fill(c, "#ff9a3c", .65); box(c, x - 15, 556, 30, 13, 3, "#fff", .8); }
+  },
+  strand(c) {
+    dot(c, 1050, 170, 92, "#fff3a0", .5); dot(c, 1050, 170, 60, "#ffdf5c", .9); for (const [x, y] of [[180, 160], [620, 120]]) for (const [a, b, r] of [[0, 0, 36], [44, -14, 44], [90, 0, 34]]) dot(c, x + a, y + b, r, "#fff", .85);
+    box(c, -20, 400, W + 40, 150, 4, "#69c2ee", .6); for (let r = 0; r < 3; r++) for (let x = -20 + r * 30; x < W; x += 110) { c.beginPath(); c.arc(x + 30, 430 + r * 38, 28, .15 * Math.PI, .85 * Math.PI); c.globalAlpha = .6; c.lineWidth = 6; c.strokeStyle = "#fff"; c.stroke(); } box(c, -20, 530, W + 40, 90, 30, "#fbe3a6", .95);
+    poly(c, [[300, 396], [470, 396], [430, 440], [335, 440]]); fill(c, "#ff8f93", .75); poly(c, [[380, 220], [380, 385], [480, 385]]); fill(c, "#fff", .9); poly(c, [[370, 250], [370, 385], [300, 385]]); fill(c, "#ffd45c", .85);
+    stroke(c, [[800, 600], [830, 330]], "#e09b6a", 12, .7); for (let i = 0; i < 6; i++) { const a = Math.PI + .1 + i * .5; c.beginPath(); c.moveTo(832, 330); c.arc(832, 345, 140, a, a + .5); c.closePath(); fill(c, i % 2 ? "#fff" : "#ff8f93", .7); }
+    for (const [x, h, f] of [[90, 90, "#f2c56b"], [150, 130, "#f2c56b"], [210, 90, "#f2c56b"]]) { box(c, x, 600 - h, 62, h, 4, f, .8); for (const q of [0, 24, 48]) box(c, x + q, 588 - h, 14, 16, 2, f, .8); } dot(c, 1120, 560, 40, "#fff", .8); for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(1120, 560); c.arc(1120, 560, 40, i * TAU / 3, i * TAU / 3 + TAU / 6); c.closePath(); fill(c, PARTY[i], .8); } star(c, 620, 575, 26, "#ff9a7a", .75);
+  },
+  fabrik(c) {
+    for (let y = 0; y < FLOOR; y += 60) for (let x = y % 120 ? -50 : 0; x < W; x += 110) box(c, x + 3, y + 3, 104, 54, 5, "#fff", .22);
+    for (const [x, f] of [[120, "#ff9fa2"], [480, "#7fd6c6"], [840, "#ffc76b"]]) { box(c, x, 130, 250, 170, 14, "#fff", .75); for (const q of [16, 92, 168]) box(c, x + q, 146, 66, 138, 6, "#bfe6ff", .8); box(c, x, 390, 200, 210, 16, f, .5); dot(c, x + 100, 460, 42, "#fff", .75); stroke(c, [[x + 100, 460], [x + 124, 436]], "#ff8f93", 8, .8); for (const q of [40, 100, 160]) dot(c, x + q, 550, 13, PARTY[(q / 20) % 5], .8); }
+    stroke(c, [[-10, 90], [720, 90], [720, 350], [1290, 350]], "#8ea4cc", 30, .45); stroke(c, [[-10, 82], [712, 82]], "#fff", 6, .6);
+    const gear = (x, y, r, f) => { for (let i = 0; i < 10; i++) { const a = i * TAU / 10; dot(c, x + Math.cos(a) * r, y + Math.sin(a) * r, r * .2, f, .6); } ring(c, x, y, r * .78, r * .4, f, .6); }; gear(1160, 210, 74, "#c3a8ff"); gear(1210, 480, 60, "#86b8ff"); gear(400, 500, 52, "#c3a8ff");
+  },
+  weltraum(c) {
+    for (let i = 0; i < 46; i++) star(c, (i * 277) % W, 30 + (i * 149) % 540, 5 + (i * 7) % 11, "#fff", .55 + (i % 3) * .15);
+    dot(c, 250, 230, 105, "#ffb98a", .75); for (const [y, w, h] of [[190, 170, 18], [236, 200, 22], [280, 150, 16]]) box(c, 250 - w / 2, y, w, h, 9, "#fff", .4); c.save(); c.translate(250, 230); c.rotate(-.35); c.beginPath(); c.ellipse(0, 0, 175, 36, 0, 0, TAU); c.globalAlpha = .7; c.lineWidth = 14; c.strokeStyle = "#fff0a0"; c.stroke(); c.restore();
+    dot(c, 1080, 180, 64, "#8fe3d0", .75); for (const [x, y, r] of [[1060, 165, 14], [1100, 200, 18], [1096, 150, 9]]) dot(c, x, y, r, "#fff", .5); dot(c, 620, 130, 34, "#ff9fd0", .7);
+    c.save(); c.translate(800, 330); c.rotate(.5); poly(c, [[-40, 60], [-80, 110], [-36, 100]]); fill(c, "#ff8f93", .8); poly(c, [[40, 60], [80, 110], [36, 100]]); fill(c, "#ff8f93", .8); c.beginPath(); c.moveTo(0, -130); c.quadraticCurveTo(62, -50, 40, 100); c.lineTo(-40, 100); c.quadraticCurveTo(-62, -50, 0, -130); fill(c, "#fff", .85); dot(c, 0, -20, 24, "#86b8ff", .85); poly(c, [[-22, 104], [22, 104], [0, 170]]); fill(c, "#ffd45c", .85); c.restore();
+    for (const [x, r] of [[140, 130], [480, 190], [1000, 160]]) { c.beginPath(); c.ellipse(x, 615, r * 1.5, r * .55, 0, 0, TAU); fill(c, "#efe8ff", .75); } for (const [x, y, r] of [[420, 560, 26], [520, 585, 18], [980, 570, 24], [110, 585, 18]]) { c.beginPath(); c.ellipse(x, y, r * 1.5, r * .6, 0, 0, TAU); fill(c, "#c8bbef", .8); }
   }
 };
 const FLOORS = { // Muster unterhalb der Bodenkante

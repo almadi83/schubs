@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.4.0
+- 150 neue Level: 51 bis 200 hängen hinten dran, Spielstände und die alten Level bleiben, wie sie sind.
+- Fünf neue Räume: Bahnhof, Baustelle, Strand, Fabrik und Weltraum, je 30 Level in drei Kapiteln.
+- Neue Teile: Eimerband (fängt auf, was herunterfällt, und fährt es unter dem Band zurück), Kipper und Knopf zum Ausleeren, Klappkiste, Aufzug, Rutsche, Prellpilz und Zaubertür.
+- Levelauswahl zum Blättern, Sterne-Übersicht in zwei Spalten, „Level öffnen“ bis 200.
+
 ## 1.3.0
 - Schubs gibt es jetzt auch als App für Android- und Fire-Tablets: eigener Speicher, läuft ohne Internet, holt neue Versionen selbst.
 
