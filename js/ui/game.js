@@ -139,7 +139,7 @@ export function game(app, { level }) {
       if (running) { acc = Math.min(acc + dt, DT * 5); while (acc >= DT) { step(); acc -= DT; if (!running) break; } }
       if (running && !over) { let v = 0; for (const [i, b] of sim.dynamics()) if (i.part.rolls) for (let c = b.getContactList(); c; c = c.next) if (c.contact.isTouching()) { const q = b.getLinearVelocity(); v = Math.max(v, Math.hypot(q.x, q.y) * S); break; } app.rolling(v); }
       ctx.drawImage(bg, 0, 0, 1280, 720);
-      if (!running && ghost) { ghost.layer ||= app.layer(c => drawScene(c, ghost.sim, 1, 0)); ctx.globalAlpha = .4 + Math.sin(t * 4) * .12; ctx.drawImage(ghost.layer, 0, 0, 1280, 720); ctx.globalAlpha = 1; }
+      if (!running && ghost) { ghost.layer = ghost.layer || app.layer(c => drawScene(c, ghost.sim, 1, 0)); ctx.globalAlpha = .4 + Math.sin(t * 4) * .12; ctx.drawImage(ghost.layer, 0, 0, 1280, 720); ctx.globalAlpha = 1; }
       if (selected && !running) { ctx.setLineDash([9, 7]); ctx.lineDashOffset = -t * 20; ctx.lineWidth = 3; ctx.strokeStyle = "#3d8bfd"; const b = bounds(selected); ctx.strokeRect(b.x0 - 9, b.y0 - 9, b.x1 - b.x0 + 18, b.y1 - b.y0 + 18); ctx.setLineDash([]); }
       drawScene(ctx, sim, running ? acc / DT : 1, t);
       if (intro) drawAims(ctx);

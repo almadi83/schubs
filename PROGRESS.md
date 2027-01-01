@@ -39,6 +39,7 @@ Diese Punkte lassen sich hier nicht nachstellen:
 - **Seile** dürfen beim harten Ruck kurz nachgeben, höchstens 6 px oder 2 %.
 - **Tippangebot** kommt nach acht verschiedenen erfolglosen Aufbauten, nach einem Nein erst nach acht weiteren.
 - **Tempo:** kein `ctx.filter` in Hintergründen (war auf gebremster CPU 35 s je Raumwechsel). `node tools/tempo.cjs` misst nach. Neue Dateien: `node tools/preload.mjs`.
+- **App** (`android/`): Amazon Kids löscht beim Schließen alle Browserspeicher (Speicher, Datenbank, Cookie), deshalb eine App mit WebView. Das Spiel liegt in der App, Updates kommen über `dateien.json` von GitHub Pages (Prüfsummen, gelten ab dem nächsten Start). **Vor jedem Push `node tools/preload.mjs`**, sonst bekommt die App nichts. Nur bei Änderungen in `android/` ist eine neue APK nötig. Der Signaturschlüssel liegt nicht im Repo.
 - **Speichern:** localStorage, IndexedDB (schreibt sofort) und ein kurzes Cookie, der neueste Stand gilt. Auf dem Kinder-Tablet gingen die ersten beiden beim Schließen verloren. Das Cookie geht bei Abrufen an GitHub Pages mit und enthält nur Sterne und Einstellungen.
 - **Nur ein Push je Auftrag**, damit wenig GitHub-Kontingent verbraucht wird. Getestet wird lokal, eigene Workflows gibt es nicht.
 

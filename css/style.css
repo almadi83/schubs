@@ -8,7 +8,7 @@ body { --wall: #bfe0fb; --floor: #8fa6c9; background: linear-gradient(var(--wall
 body[data-room=werkstatt] { --wall: #ffe0a8; --floor: #c98f55; } body[data-room=dachboden] { --wall: #d9c6f7; --floor: #a583c9; } body[data-room=garten] { --wall: #8fd4f7; --floor: #6fbf68; }
 body[data-room=kueche] { --wall: #bdeee0; --floor: #e0a06a; } body[data-room=rummel] { --wall: #a9b4f5; --floor: #e7b45e; }
 #stage { position: absolute; overflow: hidden; }
-#field { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#field { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; touch-action: none; }
 #ui { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; pointer-events: none; }
 #ui > * { pointer-events: auto; }
 button { font: inherit; font-weight: 700; color: inherit; border: 0; cursor: pointer; touch-action: none; padding: 0; background: none; }
@@ -26,7 +26,7 @@ button { font: inherit; font-weight: 700; color: inherit; border: 0; cursor: poi
 .task { display: block; font-size: 42px; margin-top: 8px; } .pad { display: grid; grid-template-columns: repeat(6, 76px); gap: 10px; justify-content: center; margin: 0 0 22px; } .pad .btn { background: #eef3fb; font-size: 28px; } .panel .pauses { margin-bottom: 30px; } .panel .pauses .btn { background: #eef3fb; min-width: 96px; } .panel .pauses .main { background: var(--blue); }
 .since small { display: block; margin-top: 4px; font-size: 18px; opacity: .7; }
 /* Auswahl */
-.select { position: absolute; inset: 0; padding: 20px 40px; }
+.select { position: absolute; top: 0; right: 0; bottom: 0; left: 0; padding: 20px 40px; }
 .select header { display: flex; align-items: center; gap: 20px; height: 64px; }
 .select h1 { font-size: 34px; margin: 0; flex: 1; }
 .sum { display: grid; gap: 8px; margin: 0 auto 20px; width: 520px; font-size: 22px; } .sum div { display: flex; justify-content: space-between; align-items: center; } .sum i { flex: 1; height: 16px; margin: 0 16px; border-radius: 8px; background: #e6ebf5; overflow: hidden; } .sum i::before { content: ""; display: block; height: 100%; width: var(--k); background: var(--yellow); } .sum span { width: 130px; text-align: left; } .sum b { width: 76px; text-align: right; }
@@ -59,7 +59,7 @@ button { font: inherit; font-weight: 700; color: inherit; border: 0; cursor: poi
 @keyframes drop { from { opacity: 0; transform: translate(-50%, -16px); } }
 .intro { position: absolute; left: 50%; top: 196px; transform: translateX(-50%); min-width: 460px; max-width: 900px; background: #fff; border-radius: 34px; padding: 16px 44px 22px; text-align: center; box-shadow: 0 14px 40px rgba(43,51,80,.34); pointer-events: none !important; animation: drop .35s cubic-bezier(.2,1.5,.5,1); transition: opacity .35s; }
 .intro small { display: inline-block; font-size: 20px; font-weight: 700; color: #fff; background: var(--blue); border-radius: 14px; padding: 3px 16px; margin-bottom: 8px; } .intro b { display: block; font-size: 38px; line-height: 1.15; } .intro.off { opacity: 0; }
-.veil { position: absolute; inset: 0; background: rgba(43,51,80,.34); display: grid; place-items: center; }
+.veil { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(43,51,80,.34); display: grid; place-items: center; }
 .panel { background: #fff; border-radius: 40px; padding: 30px 48px 34px; text-align: center; box-shadow: 0 20px 60px rgba(43,51,80,.35); animation: pop .3s cubic-bezier(.2,1.5,.5,1); min-width: 560px; }
 @keyframes pop { from { transform: scale(.7); opacity: 0; } }
 .panel h2 { font-size: 46px; margin: 0 0 12px; } .panel p { font-size: 24px; margin: 0 0 24px; }
@@ -67,7 +67,7 @@ button { font: inherit; font-weight: 700; color: inherit; border: 0; cursor: poi
 .result { display: flex; gap: 26px; justify-content: center; margin: 6px 0 26px; } .result div { width: 170px; font-size: 19px; line-height: 1.2; }
 .result span { display: block; } .result svg { width: 104px; height: 104px; } .result .on svg { animation: plop .45s cubic-bezier(.2,1.8,.5,1) both; } .result .off { opacity: .8; }
 @keyframes plop { from { transform: scale(0) rotate(-60deg); } }
-#turn { position: fixed; inset: 0; background: var(--blue); color: #fff; font-size: 34px; font-weight: 700; display: none; place-items: center; text-align: center; z-index: 9; }
+#turn { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: var(--blue); color: #fff; font-size: 34px; font-weight: 700; display: none; place-items: center; text-align: center; z-index: 9; }
 #turn .tab-icon { width: 80px; height: 120px; border: 8px solid #fff; border-radius: 16px; margin: 0 auto 30px; animation: turn 2.4s infinite; }
 @keyframes turn { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
 @media (orientation: portrait) { #turn { display: grid; } }
