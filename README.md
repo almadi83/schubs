@@ -32,11 +32,16 @@ Eine Datei in `js/parts/` und ein Eintrag in `js/parts/index.js`. Ein Teil beste
 
 ## Update veröffentlichen
 1. Tests laufen lassen.
-2. Versionsnummer in `js/ui/title.js` erhöhen und `CHANGELOG.md` ergänzen.
+2. Versionsnummer in `js/ui/title.js` erhöhen, `CHANGELOG.md` ergänzen und `node tools/preload.mjs` ausführen (sonst bekommt die App das Update nicht).
 3. Nach `main` bringen. GitHub Pages veröffentlicht den Stand nach ein bis zwei Minuten (Settings → Pages → „Deploy from a branch“ → `main`, `/ (root)`). Der Link bleibt gleich, die Sterne auch.
 
 ## In Amazon Kids freigeben
 Im Eltern-Dashboard (parents.amazon.de) das Kind auswählen und unter den Einstellungen bei Inhalten bzw. Webbrowser die Adresse des Spiels als erlaubte Webseite hinzufügen. Die Bezeichnungen der Menüpunkte können je nach Version abweichen.
+
+## Als App
+`android/` enthält eine kleine App (ab Android 8), die das Spiel mitbringt und ohne Internet läuft. Nötig, weil der Amazon-Kids-Browser beim Schließen alle Spielstände löscht. Neue Versionen holt sie selbst von GitHub Pages; sie gelten ab dem nächsten Start.
+
+Bauen: `sh android/bauen.sh SDK-ORDNER SCHLÜSSEL.p12 KENNWORTDATEI schubs.apk` (braucht Android-SDK mit `build-tools` und `platforms`). Der Schlüssel gehört nie ins Repo; ohne ihn kann eine installierte App nicht durch eine neue APK ersetzt werden.
 
 ## Lizenzen
 Physik-Engine: [Planck.js](https://github.com/piqnt/planck.js) 1.4.2 von Ali Shakiba, eine JavaScript-Fassung von [Box2D](https://box2d.org) von Erin Catto ([MIT-Lizenz](vendor/planck-LICENSE.txt)). Sie liegt fest in `vendor/`, es wird nichts nachgeladen. Regeln, Bauteile und Level darüber sind selbst geschrieben. Schrift: [Fredoka](assets/fredoka-LICENSE.txt) (SIL OFL). Grafik, Geräusche und Level sind selbst gemacht.

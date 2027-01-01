@@ -2,6 +2,8 @@ import { Sim } from "../sim/world.js";
 import { footprint } from "../sim/build.js";
 import { PARTS } from "../parts/index.js";
 import { drawScene } from "../render/scene.js";
+// Für ältere Geräte (WebView vor Chrome 86)
+if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = function (...k) { while (this.lastChild) this.lastChild.remove(); this.append(...k); };
 export const el = (tag, cls = "", html = "", on) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; if (on) e.addEventListener("click", on); return e; };
 const I = {
   back: '<path d="M15 5l-7 7 7 7"/>', sound: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.500 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/>', quiet: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.500 9a4 4 0 010 6"/>', mute: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.500l5 5M22 9.500l-5 5"/>',

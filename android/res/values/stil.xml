@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="Spiel" parent="@android:style/Theme.Material.Light.NoActionBar.Fullscreen"><item name="android:windowBackground">@color/himmel</item></style>
+  <color name="himmel">#bfe3ff</color>
+</resources>

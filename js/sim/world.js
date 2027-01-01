@@ -20,13 +20,13 @@ export class Sim {
     this.insts = []; this.byId = new Map();
     this.done = false; this.bonus = false; this.still = 0;
     this.hold = new Map();
-    this.#bounds();
+    this._bounds();
     for (const s of level.fixed) this.add(s, false);
     // feste Reihenfolge, damit das Ergebnis nie von der Bau-Reihenfolge abhängt
     const key = s => [s.type, s.x, s.y, s.angle || 0].join("|");
     for (const s of [...placed].sort((a, b) => (key(a) < key(b) ? -1 : 1))) this.add(s, true);
     for (const i of this.insts) i.part.link?.(this, i);
-    this.world.on("begin-contact", c => this.#begin(c));
+    this.world.on("begin-contact", c => this._begin(c));
     this.world.on("pre-solve", c => {
       if (c.getFixtureA().getUserData()?.soft || c.getFixtureB().getUserData()?.soft) c.setRestitution(0);
       const a = c.getFixtureA().getBody(), b = c.getFixtureB().getBody(), ia = a.getUserData().inst, ib = b.getUserData().inst;
@@ -34,7 +34,7 @@ export class Sim {
     });
   }
 
-  #bounds() {
+  _bounds() {
     const b = this.world.createBody({ type: "static" });
     this.ground = b;
     b.setUserData({ inst: null });
@@ -70,13 +70,13 @@ export class Sim {
     inst.poses.push({ x, y, a, px: x, py: y, pa: a });
     return b;
   }
-  #fix(b, shape, o) {
+  _fix(b, shape, o) {
     return b.createFixture({ shape, density: o.density ?? 1, friction: o.friction ?? 0.5,
       restitution: o.restitution ?? 0.05, userData: o.data || null });
   }
-  rect(b, w, h, o = {}) { return this.#fix(b, new Box(w / 2 / S, h / 2 / S, v2(o.x || 0, o.y || 0), o.a || 0), o); }
-  circle(b, r, o = {}) { return this.#fix(b, new Circle(v2(o.x || 0, o.y || 0), r / S), o); }
-  poly(b, pts, o = {}) { return this.#fix(b, new Polygon(pts.map(p => v2(p[0], p[1]))), o); }
+  rect(b, w, h, o = {}) { return this._fix(b, new Box(w / 2 / S, h / 2 / S, v2(o.x || 0, o.y || 0), o.a || 0), o); }
+  circle(b, r, o = {}) { return this._fix(b, new Circle(v2(o.x || 0, o.y || 0), r / S), o); }
+  poly(b, pts, o = {}) { return this._fix(b, new Polygon(pts.map(p => v2(p[0], p[1]))), o); }
 
   /** Volle Kugel statt Scheibe: Trägheit 2/5 m r² */
   sphere(b, r) { const m = b.getMass(); b.setMassData({ mass: m, center: new Vec2(0, 0), I: 0.4 * m * (r / S) ** 2 }); }
@@ -107,7 +107,7 @@ export class Sim {
   trigger(id) { const i = this.byId.get(id); if (i) i.part.trigger?.(this, i); }
   isOn(inst) { return !inst.spec.powered || !!this.byId.get(inst.spec.powered)?.done; }
 
-  #begin(c) {
+  _begin(c) {
     const fa = c.getFixtureA(), fb = c.getFixtureB(), a = fa.getBody(), b = fb.getBody();
     const wm = c.getWorldManifold(null);
     const n = wm?.normal, p = wm?.points?.[0];
