@@ -16,6 +16,7 @@ Diese Punkte lassen sich hier nicht nachstellen:
 - **Töne:** Klang, Lautstärke, ob der Ballonknall erschreckt. Die Geräusche sind nur technisch geprüft, angehört hat sie noch niemand.
 - **Fingergefühl** beim Ziehen und Drehen, auch am Rand des Bildschirms.
 - **Silk-Browser und Amazon Kids:** Vollbildknopf, Freigabe der Adresse, ob der Spielstand nach dem Schließen erhalten bleibt.
+- **Symbol in Amazon Kids:** Welche Bilddatei Amazon für die Kachel nimmt, ist nicht dokumentiert. Darum liegen alle üblichen Formate bei (`tools/icons.cjs` erzeugt sie).
 - **Schwierigkeit:** Ob Kinder ab 9 die Level gut finden, zu leicht oder zu schwer, zeigt erst das Ausprobieren.
 
 ## Bekannte Abweichungen vom Plan
