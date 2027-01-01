@@ -1,3 +1,4 @@
 *.apk
 *.p12
 kennwort*.txt
+!/schubs.apk
