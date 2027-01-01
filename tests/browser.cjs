@@ -66,7 +66,7 @@ const { chromium } = require("playwright"), fs = require("fs"), assert = require
   })());
   for (let n = 0; n < TEIL; n++) jobs.push((async () => { // jedes Level öffnen
     const h = 680, [cx, p] = await open(1280, h, 1); await p.goto("http://localhost:8124/");
-    await p.evaluate(ids => localStorage.setItem("schubs", JSON.stringify({ v: 1, sound: true, skipped: [], levels: Object.fromEntries(ids.map(i => [i, [1, 1, 1]])) })), LEVELS.map(l => l.id)); await p.reload(); await p.waitForSelector(".title-play"); await p.tap(".title-play");
+    await p.evaluate(ids => localStorage.setItem("schubs", JSON.stringify({ v: 1, t: Date.now() + 1e6, sound: true, skipped: [], levels: Object.fromEntries(ids.map(i => [i, [1, 1, 1]])) })), LEVELS.map(l => l.id)); await p.reload(); await p.waitForSelector(".title-play"); await p.tap(".title-play");
     for (const l of LEVELS.filter((_, i) => i % TEIL === n)) {
       await p.locator(".tabs button").nth(["garage", "werkstatt", "dachboden", "kueche", "rummel", "garten"].indexOf(l.room)).tap(); await p.tap(`.card[data-id="${l.id}"]`); await p.waitForTimeout(120); if (out) await p.screenshot({ path: `${out}/${l.id}-${h}.png` });
       const fits = await p.evaluate(() => { const i = document.querySelector(".items"); return i.scrollWidth <= i.clientWidth + 6; }); assert.ok(fits, l.id + ": Teileleiste zu voll");

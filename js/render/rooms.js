@@ -81,11 +81,17 @@ const FLOORS = { // Muster unterhalb der Bodenkante
   garten: c => { for (let x = 0; x < W; x += 26) { poly(c, [[x, 612], [x + 6, 596], [x + 13, 612]]); fill(c, "#7ccb73", 1); } }
 };
 const planks = c => { for (let x = 0; x < W; x += 160) { c.globalAlpha = .18; c.fillStyle = "#fff"; c.fillRect(x, 604, 80, 116); } };
-export function room(ctx, name, blur = true) {
+// Die Deko wird klein gezeichnet und groß aufgezogen: dadurch weich, ohne teuren Filter. Je Raum nur einmal.
+const SOFT = 512 / W, soft = {};
+function deco(name) {
+  if (soft[name]) return soft[name]; const c = document.createElement("canvas"); c.width = 512; c.height = Math.ceil(H * SOFT);
+  const x = c.getContext("2d"); x.scale(SOFT, SOFT); DECO[name](x); return soft[name] = c;
+}
+export function room(ctx, name) {
   const b = BASE[name];
   let g = ctx.createLinearGradient(0, 0, 0, FLOOR); g.addColorStop(0, b.wall[0]); g.addColorStop(1, b.wall[1]);
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.save(); if (blur && "filter" in ctx) ctx.filter = "blur(2.5px)"; DECO[name](ctx); ctx.restore();
+  ctx.imageSmoothingQuality = "high"; ctx.drawImage(deco(name), 0, 0, W, Math.ceil(H * SOFT) / SOFT);
   ctx.globalAlpha = .2; ctx.fillStyle = b.wall[1]; ctx.fillRect(0, 0, W, FLOOR); ctx.globalAlpha = 1; // Dunst davor: hält die Deko hinten
   g = ctx.createLinearGradient(0, FLOOR, 0, H); g.addColorStop(0, b.floor[0]); g.addColorStop(1, b.floor[1]);
   ctx.fillStyle = g; ctx.fillRect(0, FLOOR, W, H - FLOOR); (FLOORS[name] || planks)(ctx); ctx.globalAlpha = 1; ctx.fillStyle = "rgba(255,255,255,.65)"; ctx.fillRect(0, FLOOR, W, 4);

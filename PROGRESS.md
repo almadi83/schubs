@@ -38,6 +38,8 @@ Diese Punkte lassen sich hier nicht nachstellen:
 - **Frosch** schlüpft beim Absprung unter dem Auslöser weg, sonst würde er festgehalten.
 - **Seile** dürfen beim harten Ruck kurz nachgeben, höchstens 6 px oder 2 %.
 - **Tippangebot** kommt nach acht verschiedenen erfolglosen Aufbauten, nach einem Nein erst nach acht weiteren.
+- **Tempo:** kein `ctx.filter` in Hintergründen (war auf gebremster CPU 35 s je Raumwechsel). `node tools/tempo.cjs` misst nach. Neue Dateien: `node tools/preload.mjs`.
+- **Speichern:** localStorage plus IndexedDB (schreibt sofort), der neuere Stand gilt.
 - **Nur ein Push je Auftrag**, damit wenig GitHub-Kontingent verbraucht wird. Getestet wird lokal, eigene Workflows gibt es nicht.
 
 ## Physikprüfung (Version 1.1.0)

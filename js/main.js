@@ -18,8 +18,9 @@ const app = {
   /** Vollbildknopf; nichts, wenn der Browser es nicht kann */
   fullButton() { return document.fullscreenEnabled ? btn("full", "Vollbild", () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())?.catch?.(() => {}); }) : ""; }
 };
+let size = "";
 function resize() {
-  const w = window.innerWidth, h = window.innerHeight; if (!w || !h) return; scale = Math.min(w / W, h / H); const dpr = Math.min(level > 1 ? 1 : 2, window.devicePixelRatio || 1);
+  const w = window.innerWidth, h = window.innerHeight, now = [w, h, level > 1, window.devicePixelRatio].join(); if (!w || !h || now === size) return; size = now; scale = Math.min(w / W, h / H); const dpr = Math.min(level > 1 ? 1 : 2, window.devicePixelRatio || 1);
   Object.assign(stage.style, { width: W * scale + "px", height: H * scale + "px", left: (w - W * scale) / 2 + "px", top: (h - H * scale) / 2 + "px" }); ui.style.transform = `scale(${scale})`; document.body.style.setProperty("--line", (h - H * scale) / 2 + 600 * scale + "px");
   canvas.width = Math.round(W * scale * dpr); canvas.height = Math.round(H * scale * dpr); px = canvas.width / W; screen?.resize();
 }
@@ -45,7 +46,8 @@ for (const n of ["pointerdown", "pointerup", "touchend"]) window.addEventListene
 document.addEventListener("visibilitychange", () => { audio.pause(document.hidden); if (document.hidden) away = Date.now(); else if (Date.now() - away > 300000) played = 0; before = performance.now(); });
 for (const n of ["contextmenu", "gesturestart", "dblclick", "selectstart", "dragstart"]) document.addEventListener(n, e => e.preventDefault());
 document.addEventListener("touchmove", e => e.preventDefault(), { passive: false });
-window.addEventListener("resize", resize);
+// Beim Vollbild meldet der Browser viele Größen nacheinander: höchstens einmal je Bild neu zeichnen
+let asked = 0; window.addEventListener("resize", () => { cancelAnimationFrame(asked); asked = requestAnimationFrame(resize); });
 const fonts = document.fonts ? Promise.race([Promise.all([document.fonts.load("700 40px Fredoka"), document.fonts.load("500 20px Fredoka")]), new Promise(r => setTimeout(r, 1500))]).catch(() => {}) : Promise.resolve();
-fonts.then(() => { resize(); app.go("title"); resize(); requestAnimationFrame(loop); });
+Promise.all([fonts, save.ready]).then(() => { audio.setLevel(save.sound()); resize(); app.go("title"); requestAnimationFrame(loop); });
 window.schubs = { get screen() { return screen; }, set played(s) { played = s; } }; // für den Browsertest
