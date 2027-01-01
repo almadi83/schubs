@@ -17,7 +17,7 @@ function take(text) {
 }
 // Dritter Weg für Browser, die nur Cookies behalten. Kurz, weil der Browser es bei jedem Abruf mitschickt:
 // eine Hex-Ziffer je Level (1, 2, 4 = Sterne, 8 = übersprungen), dazu Zeitpunkt, Beginn, Ton und Pause. Nichts Persönliches.
-const IDS = [[50, "level-"], [12, "bonus-"]], name = (pre, i) => pre + String(i + 1).padStart(2, "0");
+const IDS = [[300, "level-"], [12, "bonus-"]], name = (pre, i) => pre + String(i + 1).padStart(2, "0");
 function pack() {
   const part = ([n, pre]) => Array.from({ length: n }, (_, i) => { const id = name(pre, i), s = data.levels[id] || [0, 0, 0]; return (s[0] + s[1] * 2 + s[2] * 4 + (data.skipped.includes(id) ? 8 : 0)).toString(16); }).join("").replace(/0+$/, "");
   return [VERSION, data.t.toString(36), data.since.toString(36), data.sound, data.pause, ...IDS.map(part)].join(".");

@@ -1,5 +1,5 @@
 {
-  "name": "Schubs!", "short_name": "Schubs!", "description": "Ein Physik-Puzzle mit 50 Leveln", "lang": "de",
+  "name": "Schubs!", "short_name": "Schubs!", "description": "Ein Physik-Puzzle mit 200 Leveln", "lang": "de",
   "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "landscape",
   "background_color": "#bfe0fb", "theme_color": "#3d8bfd",
   "icons": [

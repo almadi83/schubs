@@ -10,7 +10,11 @@ const { chromium } = require("playwright"), fs = require("fs"), assert = require
     p.on("console", m => ["error", "warning"].includes(m.type()) && errors.push(m.text())); p.on("pageerror", e => errors.push(e.message)); p.on("request", r => { if (!r.url().startsWith("http://localhost:8124/") && !r.url().startsWith("data:")) errors.push("Fremder Server: " + r.url()); });
     return [cx, p, cdp];
   };
-  const TEIL = 3, jobs = []; // unabhängige Teile laufen gleichzeitig
+  // Zum Kapitel blättern: je sechs Reiter, dazwischen Pfeile
+  const NAMES = { garage: "Garage", werkstatt: "Werkstatt", dachboden: "Dachboden", kueche: "Küche", rummel: "Rummel", garten: "Garten", bahnhof: "Bahnhof", baustelle: "Baustelle", strand: "Strand", fabrik: "Fabrik", weltraum: "Weltraum" };
+  const chapter = async (p, l) => { const all = LEVELS.filter(x => x.room === l.room), name = NAMES[l.room] + (all.length > 10 ? " " + (Math.floor(all.indexOf(l) / 10) + 1) : ""), tab = p.locator(".tabs").getByText(name, { exact: true });
+    for (const way of ["Frühere Kapitel", "Weitere Kapitel"]) while (!(await tab.count()) && await p.locator(`[aria-label="${way}"]`).isEnabled()) await p.tap(`[aria-label="${way}"]`); await tab.tap(); };
+  const TEIL = 4, jobs = []; // unabhängige Teile laufen gleichzeitig
   for (const [w, h] of [[1280, 800], [1280, 680]]) jobs.push((async () => {
     const [cx, p, cdp] = await open(w, h);
     const shot = n => out && p.screenshot({ path: `${out}/${n}-${h}.png` });
@@ -59,7 +63,17 @@ const { chromium } = require("playwright"), fs = require("fs"), assert = require
     // Nur das Cookie überlebt: Sterne, Übersprungenes und Einstellungen kommen zurück. Danach Level öffnen
     await p.evaluate(async () => { const m = await import("/js/save.js"); m.award("level-02", [1, 0, 1]); m.award("bonus-03", [1, 1, 1]); m.skip("level-50"); localStorage.clear(); await new Promise(ok => { const r = indexedDB.open("schubs", 1); r.onsuccess = () => { const x = r.result.transaction("stand", "readwrite"); x.objectStore("stand").clear(); x.oncomplete = () => { r.result.close(); ok(); }; }; }); });
     await p.reload(); await p.waitForSelector(".title-play"); assert.deepEqual(await p.evaluate(async () => { const m = await import("/js/save.js"); return [m.stars("level-02"), m.stars("bonus-03"), m.passed("level-50"), m.passed("level-03"), m.pause(), m.sound(), { ...m.found }]; }), [[1, 0, 1], [1, 1, 1], true, false, 30, 2, { Speicher: false, Datenbank: false, Cookie: true }], "Cookie allein reicht");
-    await tapB("Für Eltern"); await solve(); await p.waitForTimeout(300); await shot("eltern4"); await tapB("Level öffnen"); await p.waitForTimeout(300); await shot("eltern5"); await tapB("20"); await tapB("Okay"); await p.tap(".title-play"); await p.locator(".tabs button").nth(1).tap(); await p.waitForSelector('.card[data-id="level-20"]'); assert.ok(await p.locator('.card[data-id="level-20"]').isEnabled());
+    await tapB("Für Eltern"); await solve(); await p.waitForTimeout(300); await shot("eltern4"); await tapB("Level öffnen"); await p.waitForTimeout(300); await shot("eltern5"); await tapB("20"); await tapB("Okay"); await p.tap(".title-play"); await chapter(p, LEVELS[19]); await p.waitForSelector('.card[data-id="level-20"]'); assert.ok(await p.locator('.card[data-id="level-20"]').isEnabled());
+    // Spielstand aus Version 1.3 (50 Level, altes Cookie-Format): nach dem Update ist alles noch da, und es geht bei Level 51 weiter
+    for (const way of ["Speicher", "Cookie"]) {
+      await p.evaluate(async ({ way, ids }) => {
+        const t = Date.now() + 5e6; localStorage.clear(); await new Promise(ok => { const r = indexedDB.open("schubs", 1); r.onsuccess = () => { const x = r.result.transaction("stand", "readwrite"); x.objectStore("stand").clear(); x.oncomplete = () => { r.result.close(); ok(); }; }; });
+        if (way === "Cookie") document.cookie = `schubs=1.${t.toString(36)}.${(1e12).toString(36)}.1.60.${"7".repeat(49)}3.7; max-age=9999; path=/`;
+        else localStorage.setItem("schubs", JSON.stringify({ v: 1, t, since: 1e12, sound: 1, pause: 60, skipped: [], levels: Object.fromEntries(ids.map((i, k) => [i, [1, 1, k === 49 ? 0 : 1]]).concat([["bonus-01", [1, 1, 1]]])) }));
+      }, { way, ids: LEVELS.slice(0, 50).map(l => l.id) });
+      await p.reload(); await p.waitForSelector(".title-play"); await p.tap(".title-play"); await p.waitForSelector('.card[data-id="level-51"]'); assert.ok(await p.locator('.card[data-id="level-51"]').isEnabled()); assert.ok(!(await p.locator('.card[data-id="level-52"]').isEnabled()));
+      assert.deepEqual(await p.evaluate(async () => { const m = await import("/js/save.js"), { LEVELS } = await import("/levels/index.js"); return [m.total(LEVELS), m.stars("bonus-01"), m.pause(), m.sound()]; }), [149, [1, 1, 1], 60, 1], "alter Stand über " + way); if (way === "Speicher") await shot("auswahl-neu");
+    }
     // Knöpfe groß genug?
     for (const q of await p.locator("button").all()) { const r = await q.boundingBox(); if (r) assert.ok(r.width >= 48 && r.height >= 48, "Knopf zu klein"); }
     // Hochformat: Hinweis statt Spiel
@@ -72,7 +86,7 @@ const { chromium } = require("playwright"), fs = require("fs"), assert = require
     const h = 680, [cx, p] = await open(1280, h, 1); await p.goto("http://localhost:8124/");
     await p.evaluate(ids => localStorage.setItem("schubs", JSON.stringify({ v: 1, t: Date.now() + 1e6, sound: true, skipped: [], levels: Object.fromEntries(ids.map(i => [i, [1, 1, 1]])) })), LEVELS.map(l => l.id)); await p.reload(); await p.waitForSelector(".title-play"); await p.tap(".title-play");
     for (const l of LEVELS.filter((_, i) => i % TEIL === n)) {
-      await p.locator(".tabs button").nth(["garage", "werkstatt", "dachboden", "kueche", "rummel", "garten"].indexOf(l.room)).tap(); await p.tap(`.card[data-id="${l.id}"]`); await p.waitForTimeout(120); if (out) await p.screenshot({ path: `${out}/${l.id}-${h}.png` });
+      await chapter(p, l); await p.tap(`.card[data-id="${l.id}"]`); await p.waitForTimeout(120); if (out) await p.screenshot({ path: `${out}/${l.id}-${h}.png` });
       const fits = await p.evaluate(() => { const i = document.querySelector(".items"); return i.scrollWidth <= i.clientWidth + 6; }); assert.ok(fits, l.id + ": Teileleiste zu voll");
       await p.tap(".start"); await p.waitForTimeout(120); await p.tap('[aria-label="Zurück zur Auswahl"]'); await p.waitForSelector(".card");
     }
