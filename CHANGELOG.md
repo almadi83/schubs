@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.1.1
+- Eigenes Symbol für Startbildschirm, Lesezeichen und Amazon Kids, dazu ein Vorschaubild.
+
 ## 1.1.0
 - 50 statt 30 Level, mit zwei neuen Räumen: Küche und Rummel. Erspielte Sterne bleiben erhalten.
 - Zehn neue Teile: Trampolin, Rohr, Kanone, Drehkreuz, Hammer, Klappe, Reifen, Kissen, Turbostreifen, Igel.
