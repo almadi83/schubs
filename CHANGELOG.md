@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.2.2
+- Spielstand zusätzlich in einem kurzen Cookie, für Browser, die sonst alles löschen.
+- Elternbereich: zeigt, welche Speicher beim Start noch da waren, und kann Level bis 10, 20, 30, 40 oder 50 öffnen.
+
 ## 1.2.1
 - Raumwechsel, Levelstart und Vollbild ohne lange Wartezeit: der Hintergrund kommt ohne Weichzeichner-Filter aus.
 - Schnellerer Start: alle Programmteile werden gleichzeitig geladen.

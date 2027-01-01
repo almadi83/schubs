@@ -24,6 +24,7 @@ button { font: inherit; font-weight: 700; color: inherit; border: 0; cursor: poi
 .version { position: absolute; right: 26px; bottom: 16px; font-size: 16px; opacity: .6; }
 .reset { position: absolute; left: 24px; bottom: 16px; height: 56px; opacity: .85; } .smile { display: block; width: 92px; height: 92px; margin: 0 auto 12px; }
 .task { display: block; font-size: 42px; margin-top: 8px; } .pad { display: grid; grid-template-columns: repeat(6, 76px); gap: 10px; justify-content: center; margin: 0 0 22px; } .pad .btn { background: #eef3fb; font-size: 28px; } .panel .pauses { margin-bottom: 30px; } .panel .pauses .btn { background: #eef3fb; min-width: 96px; } .panel .pauses .main { background: var(--blue); }
+.since small { display: block; margin-top: 4px; font-size: 18px; opacity: .7; }
 /* Auswahl */
 .select { position: absolute; inset: 0; padding: 20px 40px; }
 .select header { display: flex; align-items: center; gap: 20px; height: 64px; }
