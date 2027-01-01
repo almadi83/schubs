@@ -5,20 +5,20 @@ export default {
   task: "Bring die Tröte zum Tröten.",
   hint: "Was vom Band fällt, landet im Eimer. Der Knopf leert den Eimer. Etwas muss darauffallen.",
   fixed: [
-    { type: "ball", id: "kugel", x: 180, y: 100 },
-    { type: "ramp", x: 340, y: 240, angle: -30 },
-    { type: "bell", x: 120, y: 480 },
-    { type: "bird", x: 620, y: 600, pulls: "kiste2" },
-    { type: "dispenser", id: "kiste2", x: 620, y: 180 },
-    { type: "rubber", id: "kugel2", x: 620, y: 160 },
-    { type: "ball", id: "kugel3", x: 880, y: 240 },
-    { type: "horn", id: "troete", x: 740, y: 540 },
-    { type: "star", id: "stern", x: 1100, y: 360 }
+    { type: "ball", id: "kugel", x: 460, y: 120 },
+    { type: "turbo", x: 160, y: 500, angle: 15, flip: true },
+    { type: "bell", x: 40, y: 380 },
+    { type: "bird", x: 160, y: 600, pulls: "kiste2" },
+    { type: "dispenser", id: "kiste2", x: 900, y: 260 },
+    { type: "metalball", id: "kugel2", x: 900, y: 240 },
+    { type: "rubber", id: "kugel3", x: 1200, y: 160 },
+    { type: "horn", id: "troete", x: 660, y: 480 },
+    { type: "star", id: "stern", x: 560, y: 540 }
   ],
-  inventory: [{ type: "bucketbelt", count: 1 }, { type: "button", count: 1 }, { type: "conveyor", count: 1 }],
+  inventory: [{ type: "bucketbelt", count: 1 }, { type: "button", count: 1 }, { type: "spring", count: 1 }, { type: "ramp", count: 1 }],
   goal: { type: "honk", target: "troete" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 3,
-  solution: [{ type: "conveyor", x: 160, y: 160 }, { type: "bucketbelt", x: 600, y: 300, flip: true }, { type: "button", x: 900, y: 600 }],
-  bonusSolution: [{ type: "conveyor", x: 160, y: 160 }, { type: "bucketbelt", x: 540, y: 240, flip: true }, { type: "button", x: 900, y: 600 }]
+  parPieces: 4,
+  solution: [{ type: "bucketbelt", x: 900, y: 360 }, { type: "button", x: 1220, y: 600 }, { type: "ramp", x: 440, y: 260, angle: -15 }, { type: "spring", x: 40, y: 580 }],
+  bonusSolution: [{ type: "bucketbelt", x: 840, y: 320 }, { type: "button", x: 1220, y: 600 }, { type: "ramp", x: 440, y: 260, angle: -15 }, { type: "spring", x: 40, y: 580 }]
 };

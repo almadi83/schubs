@@ -3,23 +3,23 @@ export default {
   name: "Leuchtturm aus",
   room: "strand",
   task: "Puste die Kerze aus.",
-  hint: "Dreh die Feder passend. Der Trichter sammelt die Kugel ein.",
+  hint: "Setz die Rutsche unter die fallende Kugel. Dreh die Feder passend.",
   fixed: [
-    { type: "metalball", id: "kugel", x: 220, y: 140 },
-    { type: "spring", x: 380, y: 560, angle: 30 },
-    { type: "bell", x: 900, y: 500 },
-    { type: "bird", x: 860, y: 600, flip: true, pulls: "kiste2" },
-    { type: "dispenser", id: "kiste2", x: 380, y: 200 },
-    { type: "ball", id: "kugel2", x: 380, y: 180 },
-    { type: "horn", id: "troete", x: 800, y: 320, flip: true },
-    { type: "shelf", x: 700, y: 380, w: 100 },
-    { type: "candle", id: "kerze", x: 700, y: 380, lit: true },
-    { type: "star", id: "stern", x: 840, y: 520 }
+    { type: "metalball", id: "kugel", x: 80, y: 100 },
+    { type: "funnel", x: 240, y: 360 },
+    { type: "bell", x: 180, y: 480 },
+    { type: "bird", x: 560, y: 600, pulls: "kiste2" },
+    { type: "dispenser", id: "kiste2", x: 980, y: 300 },
+    { type: "ball", id: "kugel2", x: 980, y: 280 },
+    { type: "horn", id: "troete", x: 700, y: 460, flip: true },
+    { type: "shelf", x: 600, y: 520, w: 100 },
+    { type: "candle", id: "kerze", x: 600, y: 520, lit: true },
+    { type: "star", id: "stern", x: 1060, y: 280 }
   ],
-  inventory: [{ type: "spring", count: 1 }, { type: "funnel", count: 1 }, { type: "ramp", count: 2 }],
+  inventory: [{ type: "slide", count: 1 }, { type: "spring", count: 2 }, { type: "ramp", count: 2 }],
   goal: { type: "blowout", target: "kerze" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 4,
-  solution: [{ type: "ramp", x: 220, y: 340, angle: 45 }, { type: "ramp", x: 720, y: 480, angle: -15 }, { type: "funnel", x: 400, y: 300 }, { type: "spring", x: 1040, y: 500, angle: -30 }],
-  bonusSolution: [{ type: "ramp", x: 220, y: 340, angle: 45 }, { type: "ramp", x: 720, y: 480, angle: -15 }, { type: "funnel", x: 400, y: 300 }, { type: "spring", x: 980, y: 460, angle: -30 }]
+  parPieces: 5,
+  solution: [{ type: "spring", x: 960, y: 480, angle: 30 }, { type: "ramp", x: 1120, y: 380, angle: -45 }, { type: "ramp", x: 300, y: 440, angle: -30 }, { type: "spring", x: 1220, y: 300, angle: -45 }, { type: "slide", x: 120, y: 200 }],
+  bonusSolution: [{ type: "spring", x: 980, y: 480, angle: 15 }, { type: "ramp", x: 1120, y: 380, angle: -45 }, { type: "ramp", x: 300, y: 440, angle: -30 }, { type: "spring", x: 1220, y: 300, angle: -45 }, { type: "slide", x: 120, y: 200 }]
 };

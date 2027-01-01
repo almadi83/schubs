@@ -1,0 +1,32 @@
+export default {
+  id: "level-242",
+  name: "Spiegelsaal",
+  room: "schloss",
+  task: "Zünde die Kerze an.",
+  hint: "Die Lupe bündelt das Licht. Am kleinen Kreis wird es heiß. Der Spiegel lenkt den Lichtstrahl um.",
+  fixed: [
+    { type: "metalball", id: "kugel", x: 260, y: 120 },
+    { type: "button", x: 280, y: 600, opens: "lampe2" },
+    { type: "sunlamp", id: "lampe2", x: 1000, y: 280, angle: -120, off: true },
+    { type: "ball", id: "kugel2", x: 600, y: 242 },
+    { type: "rope", a: { x: 600, y: 120 }, b: { id: "kugel2", dy: -22 } },
+    { type: "ramp", x: 640, y: 260, angle: -45 },
+    { type: "button", x: 640, y: 600, opens: "lampe3" },
+    { type: "sunlamp", id: "lampe3", x: 1100, y: 520, off: true },
+    { type: "ball", id: "kugel3", x: 860, y: 262 },
+    { type: "rope", a: { x: 860, y: 120 }, b: { id: "kugel3", dy: -22 } },
+    { type: "conveyor", x: 840, y: 360 },
+    { type: "lift", x: 800, y: 600 },
+    { type: "button", x: 380, y: 360, opens: "lampe4" },
+    { type: "sunlamp", id: "lampe4", x: 560, y: 120, angle: 120, off: true },
+    { type: "shelf", x: 180, y: 260, w: 100 },
+    { type: "candle", id: "kerze", x: 180, y: 260, lit: false },
+    { type: "star", id: "stern", x: 360, y: 500 }
+  ],
+  inventory: [{ type: "lens", count: 3 }, { type: "mirror", count: 4 }, { type: "bumper", count: 1 }, { type: "cannon", count: 1 }, { type: "spring", count: 1 }, { type: "pipe", count: 1 }, { type: "slide", count: 1 }],
+  goal: { type: "light", target: "kerze" },
+  bonus: { type: "star", target: "stern" },
+  parPieces: 10,
+  solution: [{ type: "lens", x: 320, y: 200 }, { type: "mirror", x: 500, y: 200, angle: -30 }, { type: "mirror", x: 940, y: 180, angle: 30 }, { type: "cannon", x: 60, y: 520, angle: -45 }, { type: "mirror", x: 1200, y: 180, angle: 45 }, { type: "spring", x: 640, y: 520, angle: -45 }, { type: "mirror", x: 1200, y: 520, angle: -45 }, { type: "lens", x: 740, y: 180 }, { type: "lens", x: 1000, y: 180 }, { type: "bumper", x: 940, y: 460 }],
+  bonusSolution: [{ type: "lens", x: 320, y: 200 }, { type: "mirror", x: 500, y: 200, angle: -30 }, { type: "mirror", x: 940, y: 180, angle: 30 }, { type: "cannon", x: 120, y: 540, angle: -45 }, { type: "mirror", x: 1200, y: 180, angle: 45 }, { type: "spring", x: 640, y: 520, angle: -45 }, { type: "mirror", x: 1200, y: 520, angle: -45 }, { type: "lens", x: 740, y: 180 }, { type: "lens", x: 1000, y: 180 }, { type: "bumper", x: 940, y: 460 }]
+};

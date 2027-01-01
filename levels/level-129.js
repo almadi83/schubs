@@ -3,18 +3,18 @@ export default {
   name: "Zwei Sprungtücher",
   room: "strand",
   task: "Puste die Kerze aus.",
-  hint: "Setz die Rutsche unter die fallende Kugel. Triffst du den Pilz seitlich, geht es zur Seite.",
+  hint: "Triffst du den Pilz seitlich, geht es zur Seite. Das Trampolin wirft zurück, was darauffällt.",
   fixed: [
-    { type: "rubber", id: "kugel", x: 620, y: 100 },
-    { type: "horn", id: "troete", x: 900, y: 480, flip: true },
-    { type: "shelf", x: 800, y: 540, w: 100 },
-    { type: "candle", id: "kerze", x: 800, y: 540, lit: true },
-    { type: "star", id: "stern", x: 480, y: 440 }
+    { type: "metalball", id: "kugel", x: 940, y: 120 },
+    { type: "horn", id: "troete", x: 240, y: 500 },
+    { type: "shelf", x: 380, y: 560, w: 100 },
+    { type: "candle", id: "kerze", x: 380, y: 560, lit: true },
+    { type: "star", id: "stern", x: 340, y: 500 }
   ],
-  inventory: [{ type: "slide", count: 1 }, { type: "bumper", count: 1 }, { type: "trampoline", count: 1 }, { type: "turbo", count: 1 }],
+  inventory: [{ type: "bumper", count: 1 }, { type: "trampoline", count: 1 }, { type: "spring", count: 1 }, { type: "funnel", count: 1 }, { type: "ramp", count: 1 }],
   goal: { type: "blowout", target: "kerze" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 4,
-  solution: [{ type: "bumper", x: 100, y: 420 }, { type: "slide", x: 600, y: 200, flip: true }, { type: "turbo", x: 640, y: 520, angle: -30 }, { type: "trampoline", x: 1020, y: 600 }],
-  bonusSolution: [{ type: "bumper", x: 60, y: 460 }, { type: "slide", x: 600, y: 200, flip: true }, { type: "turbo", x: 640, y: 520, angle: -30 }, { type: "trampoline", x: 1020, y: 600 }]
+  parPieces: 5,
+  solution: [{ type: "bumper", x: 940, y: 480 }, { type: "trampoline", x: 120, y: 600 }, { type: "ramp", x: 100, y: 380, angle: -30 }, { type: "spring", x: 680, y: 400, angle: -45 }, { type: "funnel", x: 920, y: 200 }],
+  bonusSolution: [{ type: "bumper", x: 940, y: 480 }, { type: "trampoline", x: 120, y: 600 }, { type: "ramp", x: 100, y: 420, angle: -15 }, { type: "spring", x: 680, y: 400, angle: -45 }, { type: "funnel", x: 920, y: 200 }]
 };

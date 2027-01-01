@@ -3,22 +3,21 @@ export default {
   name: "Weichen stellen",
   room: "bahnhof",
   task: "Wecke den Hamster.",
-  hint: "Die Feder schießt in ihre Richtung. Ein Brett hilft über die Lücke.",
+  hint: "Der Turbostreifen macht schnell. Der Trichter sammelt die Kugel ein.",
   fixed: [
-    { type: "ball", id: "kugel", x: 280, y: 120 },
-    { type: "turbo", x: 420, y: 440, angle: 15 },
-    { type: "bell", x: 720, y: 540 },
-    { type: "bird", x: 1080, y: 600, flip: true, pulls: "kiste2" },
-    { type: "dispenser", id: "kiste2", x: 820, y: 260 },
-    { type: "metalball", id: "kugel2", x: 820, y: 240 },
-    { type: "shelf", x: 1120, y: 500, w: 140 },
-    { type: "hamster", id: "hamster", x: 1120, y: 500, flip: true },
-    { type: "star", id: "stern", x: 1220, y: 460 }
+    { type: "ball", id: "kugel", x: 1080, y: 120 },
+    { type: "funnel", x: 1180, y: 280 },
+    { type: "bell", x: 1240, y: 540 },
+    { type: "bird", x: 840, y: 600, flip: true, pulls: "kiste2" },
+    { type: "dispenser", id: "kiste2", x: 120, y: 180 },
+    { type: "metalball", id: "kugel2", x: 120, y: 160 },
+    { type: "hamster", id: "hamster", x: 140, y: 600 },
+    { type: "star", id: "stern", x: 320, y: 440 }
   ],
-  inventory: [{ type: "spring", count: 1 }, { type: "board", count: 1 }, { type: "ramp", count: 1 }],
+  inventory: [{ type: "turbo", count: 1 }, { type: "funnel", count: 1 }, { type: "conveyor", count: 2 }],
   goal: { type: "wake", target: "hamster" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 3,
-  solution: [{ type: "spring", x: 800, y: 440, angle: 30 }, { type: "ramp", x: 240, y: 340, angle: 30 }, { type: "board", x: 1020, y: 320 }],
-  bonusSolution: [{ type: "spring", x: 840, y: 460, angle: 45 }, { type: "ramp", x: 240, y: 340, angle: 30 }, { type: "board", x: 1020, y: 320 }]
+  parPieces: 4,
+  solution: [{ type: "conveyor", x: 100, y: 280 }, { type: "conveyor", x: 1120, y: 420 }, { type: "funnel", x: 220, y: 380 }, { type: "turbo", x: 1120, y: 200, angle: -15 }],
+  bonusSolution: [{ type: "conveyor", x: 100, y: 280 }, { type: "conveyor", x: 1120, y: 420 }, { type: "funnel", x: 300, y: 440 }, { type: "turbo", x: 1120, y: 200, angle: -15 }]
 };

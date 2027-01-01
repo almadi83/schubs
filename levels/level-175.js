@@ -3,17 +3,17 @@ export default {
   name: "Komet",
   room: "weltraum",
   task: "Läute die Glocke.",
-  hint: "Triffst du den Pilz seitlich, geht es zur Seite. Der Schwung bleibt beim Türwechsel erhalten.",
+  hint: "Der Schwung bleibt beim Türwechsel erhalten. Dreh die Kanone zum Ziel.",
   fixed: [
-    { type: "rubber", id: "kugel", x: 480, y: 140 },
-    { type: "cannon", x: 580, y: 540, angle: -60 },
-    { type: "bell", id: "glocke", x: 180, y: 440 },
-    { type: "star", id: "stern", x: 940, y: 440 }
+    { type: "metalball", id: "kugel", x: 540, y: 120 },
+    { type: "turbo", x: 1040, y: 360, angle: 15 },
+    { type: "bell", id: "glocke", x: 160, y: 440 },
+    { type: "star", id: "stern", x: 1160, y: 260 }
   ],
-  inventory: [{ type: "bumper", count: 1 }, { type: "portal", count: 2 }, { type: "spring", count: 1 }, { type: "ramp", count: 1 }],
+  inventory: [{ type: "portal", count: 2 }, { type: "cannon", count: 1 }, { type: "spring", count: 1 }, { type: "turbo", count: 1 }, { type: "ramp", count: 1 }, { type: "board", count: 1 }],
   goal: { type: "ring", target: "glocke" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 5,
-  solution: [{ type: "portal", x: 480, y: 560 }, { type: "portal", x: 240, y: 260 }, { type: "spring", x: 1100, y: 560, angle: -15 }, { type: "ramp", x: 180, y: 500, angle: 30 }, { type: "bumper", x: 920, y: 520 }],
-  bonusSolution: [{ type: "portal", x: 480, y: 560 }, { type: "portal", x: 240, y: 260 }, { type: "spring", x: 1100, y: 560, angle: -15 }, { type: "ramp", x: 180, y: 500, angle: 15 }, { type: "bumper", x: 920, y: 520 }]
+  parPieces: 6,
+  solution: [{ type: "portal", x: 1240, y: 160 }, { type: "ramp", x: 440, y: 500, angle: -15 }, { type: "cannon", x: 280, y: 540, angle: -135 }, { type: "spring", x: 1180, y: 420 }, { type: "portal", x: 480, y: 340 }, { type: "turbo", x: 560, y: 200 }],
+  bonusSolution: [{ type: "portal", x: 1240, y: 160 }, { type: "ramp", x: 440, y: 500, angle: -15 }, { type: "cannon", x: 280, y: 540, angle: -135 }, { type: "spring", x: 1160, y: 380, angle: -15 }, { type: "portal", x: 480, y: 340 }, { type: "turbo", x: 560, y: 200 }]
 };

@@ -13,7 +13,9 @@ const BASE = {
   baustelle: { wall: ["#ffdf9e", "#fff4d2"], floor: ["#e0b98a", "#c99c68"] },
   strand: { wall: ["#9adcf8", "#e2f8ff"], floor: ["#fbe3a6", "#efcd80"] },
   fabrik: { wall: ["#c5d3ee", "#eaf0fb"], floor: ["#b3bdd6", "#98a4c3"] },
-  weltraum: { wall: ["#a79bea", "#dccff8"], floor: ["#cfc6ee", "#b0a3dd"] }
+  weltraum: { wall: ["#a79bea", "#dccff8"], floor: ["#cfc6ee", "#b0a3dd"] },
+  labor: { wall: ["#aee3e0", "#e6f8f2"], floor: ["#c4d6df", "#a3bccb"] },
+  schloss: { wall: ["#f3c3de", "#fdeaf3"], floor: ["#d8bde6", "#bd9bd2"] }
 };
 const fill = (c, color, a = 1) => { c.globalAlpha = a; c.fillStyle = color; c.fill(); };
 const box = (c, x, y, w, h, r, color, a) => { rr(c, x, y, w, h, r); fill(c, color, a); };
@@ -113,6 +115,19 @@ const DECO = {
     dot(c, 1080, 180, 64, "#8fe3d0", .75); for (const [x, y, r] of [[1060, 165, 14], [1100, 200, 18], [1096, 150, 9]]) dot(c, x, y, r, "#fff", .5); dot(c, 620, 130, 34, "#ff9fd0", .7);
     c.save(); c.translate(800, 330); c.rotate(.5); poly(c, [[-40, 60], [-80, 110], [-36, 100]]); fill(c, "#ff8f93", .8); poly(c, [[40, 60], [80, 110], [36, 100]]); fill(c, "#ff8f93", .8); c.beginPath(); c.moveTo(0, -130); c.quadraticCurveTo(62, -50, 40, 100); c.lineTo(-40, 100); c.quadraticCurveTo(-62, -50, 0, -130); fill(c, "#fff", .85); dot(c, 0, -20, 24, "#86b8ff", .85); poly(c, [[-22, 104], [22, 104], [0, 170]]); fill(c, "#ffd45c", .85); c.restore();
     for (const [x, r] of [[140, 130], [480, 190], [1000, 160]]) { c.beginPath(); c.ellipse(x, 615, r * 1.5, r * .55, 0, 0, TAU); fill(c, "#efe8ff", .75); } for (const [x, y, r] of [[420, 560, 26], [520, 585, 18], [980, 570, 24], [110, 585, 18]]) { c.beginPath(); c.ellipse(x, y, r * 1.5, r * .6, 0, 0, TAU); fill(c, "#c8bbef", .8); }
+  },
+  labor(c) {
+    for (let x = 0; x < W; x += 64) for (let y = 0; y < 330; y += 64) box(c, x + 3, y + 3, 58, 58, 6, "#fff", .25);
+    for (const y of [210, 350]) box(c, 90, y, 430, 14, 5, "#8fb0c4", .7); [["#ff9fa2", 120, 210], ["#ffd45c", 220, 210], ["#86b8ff", 330, 210], ["#c3a8ff", 430, 210], ["#7fdcb4", 170, 350], ["#ffb36b", 290, 350], ["#ff9fd0", 410, 350]].forEach(([f, x, y]) => { poly(c, [[x + 18, y - 78], [x + 38, y - 78], [x + 38, y - 48], [x + 60, y], [x - 4, y], [x + 18, y - 48]]); fill(c, "#fff", .75); poly(c, [[x + 10, y - 30], [x + 46, y - 30], [x + 60, y], [x - 4, y]]); fill(c, f, .8); });
+    box(c, 690, 110, 480, 230, 18, "#5fae97", .55); stroke(c, [[730, 180], [860, 180]], "#fff", 7, .8); stroke(c, [[730, 220], [820, 260], [900, 200]], "#fff", 7, .8); ring(c, 1000, 210, 46, 7, "#fff", .8); ring(c, 1100, 250, 30, 7, "#fff", .8); stroke(c, [[740, 300], [1120, 300]], "#fff", 5, .6);
+    box(c, 640, 452, 560, 30, 9, "#8fb0c4", .7); for (const x of [670, 1140]) box(c, x, 482, 30, 120, 4, "#8fb0c4", .6); dot(c, 780, 400, 48, "#fff", .7); dot(c, 780, 412, 36, "#7fdcb4", .7); box(c, 766, 330, 28, 40, 5, "#fff", .7); for (const [x, y, r] of [[770, 400, 7], [792, 415, 9], [780, 300, 8], [792, 275, 6]]) dot(c, x, y, r, "#fff", .9); box(c, 940, 350, 130, 100, 12, "#ffd45c", .6); for (let i = 0; i < 3; i++) dot(c, 970 + i * 35, 420, 10, PARTY[i], .9); box(c, 958, 366, 94, 32, 6, "#fff", .8); box(c, 130, 470, 380, 130, 14, "#c3a8ff", .4); for (const x of [150, 330]) box(c, x, 490, 160, 90, 10, "#fff", .5);
+  },
+  schloss(c) {
+    for (let y = 0, r = 0; y < FLOOR; y += 58, r++) for (let x = r % 2 ? -60 : 0; x < W; x += 120) box(c, x + 3, y + 3, 114, 52, 7, "#fff", .2);
+    for (const x of [230, 640, 1050]) { c.beginPath(); c.moveTo(x - 80, 380); c.lineTo(x - 80, 190); c.quadraticCurveTo(x - 76, 90, x, 76); c.quadraticCurveTo(x + 76, 90, x + 80, 190); c.lineTo(x + 80, 380); c.closePath(); fill(c, "#aee0ff", .9); c.globalAlpha = .8; c.lineWidth = 15; c.strokeStyle = "#c98fd8"; c.stroke(); stroke(c, [[x, 82], [x, 380]], "#fff", 7, .8); stroke(c, [[x - 78, 230], [x + 78, 230]], "#fff", 7, .8); star(c, x - 38, 170, 18, "#ffd45c", .8); dot(c, x + 38, 310, 20, "#ff9fd0", .7); }
+    for (const [x, f] of [[435, "#ff8f93"], [845, "#86b8ff"]]) { stroke(c, [[x - 60, 120], [x + 60, 120]], "#ffd45c", 10, .9); poly(c, [[x - 48, 124], [x + 48, 124], [x + 48, 330], [x, 290], [x - 48, 330]]); fill(c, f, .7); star(c, x, 205, 32, "#ffd45c", .9); }
+    for (const x of [40, 1240]) { box(c, x - 34, 120, 68, 480, 10, "#e2b6ee", .7); box(c, x - 46, 104, 92, 34, 10, "#c98fd8", .7); box(c, x - 46, 566, 92, 34, 10, "#c98fd8", .7); }
+    box(c, 560, 430, 160, 170, 18, "#ffd45c", .6); poly(c, [[556, 440], [556, 380], [600, 415], [640, 365], [680, 415], [724, 380], [724, 440]]); fill(c, "#ffd45c", .75); box(c, 584, 470, 112, 90, 16, "#ff8f93", .6); for (const x of [330, 950]) { stroke(c, [[x, 600], [x, 470]], "#c98fd8", 12, .6); dot(c, x, 450, 24, "#ffe98f", .9); }
   }
 };
 const FLOORS = { // Muster unterhalb der Bodenkante

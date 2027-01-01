@@ -7,6 +7,7 @@ import { room } from "../render/rooms.js";
 import { drawScene, drawStatic } from "../render/scene.js";
 import * as fx from "../render/particles.js";
 import { btn, el, icon, starSvg, bounds, solo, partIcon, dialog } from "./dom.js";
+import { block, film, full } from "./film.js";
 import * as save from "../save.js";
 
 const LIFT = 70; // so weit schwebt das Teil über dem Finger
@@ -18,7 +19,7 @@ export const forget = () => memo.clear();
 export function game(app, { level }) {
   document.body.dataset.room = level.room;
   let placed = (memo.get(level.id) || []).map(p => ({ ...p })), sim, bg, running = false, acc = 0, t = 0;
-  let selected = null, drag = null, ghost = null, tips = 0, tries = 0, over = false, offered = false;
+  let selected = null, drag = null, ghost = null, tips = 0, tries = 0, over = false, offered = false, movie = null;
   const built = new Set(); let ask = OFFER; // verschiedene erfolglose Aufbauten; ab wann ein Tipp angeboten wird
   const ui = app.ui; ui.replaceChildren(); fx.clear();
   const no = level.unlock ? "Bonus" : "Level " + (LEVELS.indexOf(level) + 1);
@@ -111,7 +112,12 @@ export function game(app, { level }) {
   function leave() { app.go("select", { level }); }
 
   function finish() {
-    over = true; app.rolling(0); const got = [1, placed.length <= level.parPieces ? 1 : 0, sim.bonus ? 1 : 0], best = save.award(level.id, got); fx.confetti();
+    over = true; app.rolling(0); const got = [1, placed.length <= level.parPieces ? 1 : 0, sim.bonus ? 1 : 0], part = block(level), had = full(part), best = save.award(level.id, got);
+    if (!had && full(part)) { movie = film(app, part, () => { movie = null; document.body.dataset.room = level.room; result(got, best); }); return; }
+    result(got, best);
+  }
+  function result(got, best) {
+    fx.confetti();
     const v = el("div", "veil"), p = el("div", "panel", "<h2>Geschafft!</h2>"), r = el("div", "result"), old = i => best[i] && !got[i];
     ["Ziel erreicht", `Höchstens ${level.parPieces} ${level.parPieces === 1 ? "Teil" : "Teile"}`, "Geheimer Bonus"].forEach((name, i) => { const d = el("div", got[i] || old(i) ? "on" : "off", starSvg(got[i] || old(i)) + `<span>${name}${old(i) ? "<br>(schon geholt)" : ""}</span>`); d.firstChild.style.animationDelay = .25 + i * .35 + "s"; if (got[i]) app.after(.3 + i * .35, () => app.sound({ type: "plop", n: i })); r.append(d); });
     const row = el("div", "row"), n = nextLevel(); row.append(btn("", "Nochmal", () => { v.remove(); over = false; stop(); }, "txt"), btn("", n ? "Weiter" : "Zur Auswahl", () => (n ? app.go("game", { level: n }) : leave()), "txt main"));
@@ -133,8 +139,10 @@ export function game(app, { level }) {
   fillTray(); rebuild(); mode();
   return {
     get state() { return { running, over, placed, sim, tries }; },
-    resize() { const s = new Sim(level); bg = app.layer(c => { room(c, level.room); drawStatic(c, s); }); },
+    resize() { movie?.resize(); const s = new Sim(level); bg = app.layer(c => { room(c, level.room); drawStatic(c, s); }); },
+    get film() { return movie; },
     frame(ctx, dt) {
+      if (movie) return movie.frame(ctx, dt);
       t += dt; if (intro && (introAt += Math.min(dt, .1)) > 3.4) endIntro();
       if (running) { acc = Math.min(acc + dt, DT * 5); while (acc >= DT) { step(); acc -= DT; if (!running) break; } }
       if (running && !over) { let v = 0; for (const [i, b] of sim.dynamics()) if (i.part.rolls) for (let c = b.getContactList(); c; c = c.next) if (c.contact.isTouching()) { const q = b.getLinearVelocity(); v = Math.max(v, Math.hypot(q.x, q.y) * S); break; } app.rolling(v); }
@@ -146,6 +154,6 @@ export function game(app, { level }) {
       if (drag) { drawScene(ctx, drag.sim, 1, t); if (!drag.ok) { ctx.fillStyle = "rgba(255,60,70,.42)"; for (const f of footprint(drag.spec)) { ctx.beginPath(); f.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fill(); } } }
       fx.draw(ctx, dt);
     },
-    close() { ui.removeEventListener("pointerdown", endIntro, true); app.canvas.removeEventListener("pointerdown", down); window.removeEventListener("pointermove", moved); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); app.rolling(0); fx.clear(); }
+    close() { movie?.close(); ui.removeEventListener("pointerdown", endIntro, true); app.canvas.removeEventListener("pointerdown", down); window.removeEventListener("pointermove", moved); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); app.rolling(0); fx.clear(); }
   };
 }

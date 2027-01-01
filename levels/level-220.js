@@ -1,0 +1,32 @@
+export default {
+  id: "level-220",
+  name: "Nobelpreis",
+  room: "labor",
+  task: "Zünde alle Kerzen an.",
+  hint: "Die Lupe bündelt das Licht. Am kleinen Kreis wird es heiß. Der Spiegel lenkt den Lichtstrahl um.",
+  fixed: [
+    { type: "rubber", id: "kugel", x: 700, y: 140 },
+    { type: "bumper", x: 740, y: 240 },
+    { type: "metalball", id: "kugel2", x: 680, y: 240 },
+    { type: "button", x: 140, y: 600, opens: "lampe3" },
+    { type: "shelf", x: 960, y: 380, w: 100 },
+    { type: "shelf", x: 960, y: 232, w: 90 },
+    { type: "candle", x: 960, y: 380, lit: false, id: "kerze2" },
+    { type: "balloon", x: 960, y: 276 },
+    { type: "sunlamp", id: "lampe3", x: 580, y: 380, angle: 90, off: true },
+    { type: "bird", x: 1200, y: 600, flip: true, pulls: "kiste4" },
+    { type: "dispenser", id: "kiste4", x: 780, y: 180 },
+    { type: "ball", id: "kugel4", x: 780, y: 160 },
+    { type: "button", x: 1020, y: 220, opens: "lampe5" },
+    { type: "sunlamp", id: "lampe5", x: 1220, y: 480, angle: 150, off: true },
+    { type: "shelf", x: 860, y: 520, w: 100 },
+    { type: "candle", id: "kerze", x: 860, y: 520, lit: false },
+    { type: "star", id: "stern", x: 200, y: 180 }
+  ],
+  inventory: [{ type: "lens", count: 2 }, { type: "mirror", count: 2 }, { type: "bucketbelt", count: 1 }, { type: "button", count: 2 }, { type: "spring", count: 1 }, { type: "ramp", count: 1 }, { type: "conveyor", count: 1 }],
+  goal: { type: "light", targets: ["kerze2", "kerze"] },
+  bonus: { type: "star", target: "stern" },
+  parPieces: 8,
+  solution: [{ type: "lens", x: 840, y: 400, angle: -30 }, { type: "mirror", x: 1060, y: 580 }, { type: "button", x: 660, y: 600 }, { type: "mirror", x: 580, y: 540, angle: 30 }, { type: "bucketbelt", x: 240, y: 320, flip: true }, { type: "ramp", x: 480, y: 460, angle: -15 }, { type: "lens", x: 980, y: 540, angle: 30 }, { type: "spring", x: 880, y: 300 }],
+  bonusSolution: [{ type: "lens", x: 840, y: 400, angle: -30 }, { type: "mirror", x: 1060, y: 580 }, { type: "button", x: 660, y: 600 }, { type: "mirror", x: 580, y: 540, angle: 30 }, { type: "bucketbelt", x: 220, y: 240, flip: true }, { type: "ramp", x: 480, y: 460, angle: -15 }, { type: "lens", x: 980, y: 540, angle: 30 }, { type: "spring", x: 880, y: 300 }]
+};

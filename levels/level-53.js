@@ -3,17 +3,17 @@ export default {
   name: "Weckdienst",
   room: "bahnhof",
   task: "Wecke den Vogel.",
-  hint: "Wo der Kipper steht, kippt der Eimer aus. Such zuerst die Stelle für die Rampe.",
+  hint: "Wo der Kipper steht, kippt der Eimer aus. Dreh die Feder passend.",
   fixed: [
-    { type: "metalball", id: "kugel", x: 240, y: 140 },
-    { type: "bucketbelt", x: 300, y: 180 },
-    { type: "bird", id: "vogel", x: 1220, y: 600 },
-    { type: "star", id: "stern", x: 340, y: 440 }
+    { type: "rubber", id: "kugel", x: 1020, y: 140 },
+    { type: "bucketbelt", x: 620, y: 220, flip: true },
+    { type: "bird", id: "vogel", x: 80, y: 600, flip: true },
+    { type: "star", id: "stern", x: 700, y: 540 }
   ],
-  inventory: [{ type: "tipper", count: 1 }, { type: "ramp", count: 1 }],
+  inventory: [{ type: "tipper", count: 1 }, { type: "spring", count: 1 }, { type: "conveyor", count: 1 }],
   goal: { type: "wake", target: "vogel" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 2,
-  solution: [{ type: "tipper", x: 360, y: 320 }, { type: "ramp", x: 300, y: 560, angle: 15 }],
-  bonusSolution: [{ type: "tipper", x: 420, y: 320 }, { type: "ramp", x: 300, y: 560, angle: 15 }]
+  parPieces: 3,
+  solution: [{ type: "tipper", x: 600, y: 360 }, { type: "spring", x: 1040, y: 420, angle: -15 }, { type: "conveyor", x: 740, y: 440, flip: true }],
+  bonusSolution: [{ type: "tipper", x: 600, y: 360 }, { type: "spring", x: 1040, y: 420, angle: -15 }, { type: "conveyor", x: 820, y: 520, flip: true }]
 };

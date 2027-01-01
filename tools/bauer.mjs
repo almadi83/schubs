@@ -3,16 +3,27 @@
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads"; import { fileURLToPath } from "node:url"; import fs from "node:fs";
 import { Sim, run, FLOOR, W } from "../js/sim/world.js"; import { valid, footprint, snap } from "../js/sim/build.js"; import { PARTS } from "../js/parts/index.js"; import { fits, tolerance, spare } from "./lab.mjs";
 const NIE = { type: "all", goals: [{ type: "ring", target: "nie" }] }, rad = Math.PI / 180;
-const HIDE = new Set(["ramp", "board", "turbo", "spring", "trampoline", "bumper", "slide", "funnel", "pipe", "conveyor", "bucketbelt", "tipper", "lift", "cannon", "fan", "portal", "button", "domino", "hammer", "hedgehog", "pinwheel"]);
+const HIDE = new Set(["ramp", "board", "turbo", "spring", "trampoline", "bumper", "slide", "funnel", "pipe", "conveyor", "bucketbelt", "tipper", "lift", "cannon", "fan", "portal", "button", "domino", "hammer", "hedgehog", "pinwheel", "mirror", "lens"]);
 
 export function design(seed, cfg) {
   let r = seed % 2147483646 + 1; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647, R = (a, b) => a + (b - a) * rnd(), pick = a => a[Math.floor(rnd() * a.length)], sgn = () => (rnd() < .5 ? -1 : 1);
   const balls = ["ball", "ball", "rubber", "metalball"], chain = []; let n = 1, active = "kugel";
   const start = { type: cfg.ball || pick(balls), id: "kugel", x: snap(R(80, 1200)), y: snap(R(100, 150)) };
   const all = () => [start, ...chain], rad0 = t => PARTS[t].r || 22;
-  const trace = (specs, ref) => { const s = new Sim({ fixed: specs, goal: NIE }), T = {}; for (const i of s.insts) if (i.part.rolls || i.type === "hedgehog") T[i.id] = []; let apart = false; while (s.time < 20 && !s.idle) { s.step(); s.events.length = 0; for (const id in T) { const i = s.byId.get(id), b = i.bodies[0], p = s.pos(b), v = b.isActive() ? s.vel(b) : { x: 0, y: 0 }; T[id].push([p.x, p.y, v.x, v.y, b.isActive() ? 1 : 0]); } if (ref && !apart) { const k = s.steps - 1, a = T[active][k], b = ref.T[active][k]; if (!b || Math.hypot(a[0] - b[0], a[1] - b[1]) >= 4) { if (k < from) return null; apart = true; } else if (k > ref.at + 90) return null; } } return { s, T, done: s.insts.map(i => !!i.done) }; };
+  const trace = (specs, ref) => { const s = new Sim({ fixed: specs, goal: NIE }), T = {}; for (const i of s.insts) if (i.part.rolls || i.type === "hedgehog") T[i.id] = []; let apart = false; while (s.time < (cfg.sec || 20) && !s.idle) { s.step(); s.events.length = 0; for (const id in T) { const i = s.byId.get(id), b = i.bodies[0], p = s.pos(b), v = b.isActive() ? s.vel(b) : { x: 0, y: 0 }; T[id].push([p.x, p.y, v.x, v.y, b.isActive() ? 1 : 0]); } if (ref && !apart) { const k = s.steps - 1, a = T[active][k], b = ref.T[active][k]; if (!b || Math.hypot(a[0] - b[0], a[1] - b[1]) >= 4) { if (k < from) return null; apart = true; } else if (k > ref.at + 90) return null; } } return { s, T, done: s.insts.map(i => !!i.done) }; };
   const spot = () => ({ x: snap(R(100, 1180)), y: snap(R(150, 330)) });
   const box2 = at => { const id = "kugel" + ++n, q = at || spot(), t = pick(balls); return { id, specs: [{ type: "dispenser", id: "kiste" + n, x: q.x, y: q.y }, { type: t, id, x: q.x, y: q.y - rad0(t) }] }; };
+  // Lichtweg rückwärts vom Brennpunkt: Lupe, ein oder zwei Spiegel, Lampe
+  const beam = (F, id, two) => {
+    let d = pick([0, 0, 180, 180, 180, 0, 90, 30, 150, -30, -150]), x = F.x - 140 * Math.cos(d * rad), y = F.y - 140 * Math.sin(d * rad); const out = [{ type: "lens", x, y, ...(d % 180 && { angle: d > 90 ? d - 180 : d < -90 ? d + 180 : d }) }];
+    for (let k = two ? 2 : 1; k > 0; k--) { const l = snap(R(70, 420)), turn = pick([30, 45, 60]) * sgn(); x -= Math.cos(d * rad) * l; y -= Math.sin(d * rad) * l; const m = d + turn; out.push({ type: "mirror", x, y, angle: ((m % 180) + 270) % 180 - 90 }); d = d + 2 * turn; }
+    const l = snap(R(90, 420)); return [{ type: "sunlamp", id, x: x - Math.cos(d * rad) * l, y: y - Math.sin(d * rad) * l, angle: ((d % 360) + 540) % 360 - 180, off: true }, ...out];
+  };
+  const light = (p, q, two) => {
+    const k = ++n, lamp = "lampe" + k, press = { type: "button", x: p.x + R(-20, 20), y: p.y > 540 ? 600 : p.y + q + 26, opens: lamp }, x = snap(R(100, 1180)), t = pick(balls);
+    if (rnd() < .6) { const y = snap(R(90, 200)), h = 20 * Math.floor(R(5, 8)), id = "kugel" + k; return { go: id, specs: [press, ...beam({ x, y: y + 60 }, lamp, two), { type: t, id, x, y: y + h + rad0(t), raw: 1 }, { type: "rope", a: { x, y }, b: { id, dy: -rad0(t) } }] }; }
+    const b = box2(), y = snap(R(260, 440)), bx = snap(R(80, 1200)); return { go: b.id, specs: [press, { type: "shelf", x, y, w: 100 }, { type: "shelf", x, y: y - 148, w: 90, raw: 1 }, { type: "candle", x, y, lit: false }, { type: "balloon", x, y: y - 104, raw: 1 }, ...beam({ x, y: y - 60 }, lamp, two), { type: "bird", x: bx, y: 600, flip: b.specs[0].x < bx, pulls: b.specs[0].id }, ...b.specs] };
+  };
   // Jede Zutat bekommt Ort, Tempo und Radius und liefert neue Teile
   const OPS = {
     ramp(p, v, q) { const a = pick([15, 15, 30, 30, 45]) * sgn(), t = R(-60, 60), nx = Math.sin(a * rad), ny = -Math.cos(a * rad); return [{ type: "ramp", x: p.x - nx * (q + 8) + Math.cos(a * rad) * t, y: p.y - ny * (q + 8) + Math.sin(a * rad) * t, angle: a }]; },
@@ -36,6 +47,7 @@ export function design(seed, cfg) {
     relay(p, v, q) { const d = box2(); return { go: d.id, specs: [{ type: "button", x: p.x + R(-20, 20), y: p.y > 540 ? 600 : p.y + q + 26, opens: d.specs[0].id }, ...d.specs] }; },
     bird(p, v, q) { const d = box2(), a = Math.atan2(v.y, v.x), x = snap(R(80, 1200)); return { go: d.id, specs: [{ type: "bell", x: p.x + Math.cos(a) * (q + 26), y: p.y + Math.sin(a) * (q + 26) }, { type: "bird", x, y: 600, flip: d.specs[0].x < x, pulls: d.specs[0].id }, ...d.specs] }; },
     dominos(p, v) { if (p.y < 560 || Math.abs(v.x) < 90) return; const d = Math.sign(v.x), x = snap(p.x + d * 60), m = 3 + Math.floor(rnd() * 4), g = 1 + Math.floor(rnd() * (m - 2)), b = box2(), D = (k, c) => ({ type: "domino", x: x + d * 40 * k, y: 600, ...(c > 1 && { count: c }), ...(d < 0 && { flip: true }) }); return { go: b.id, specs: [D(0, g), D(g, 1), D(g + 1, m - g - 1), { type: "button", x: x + d * (40 * (m - 1) + 80), y: 600, opens: b.specs[0].id }, ...b.specs] }; },
+    light: (p, v, q) => light(p, q), light2: (p, v, q) => light(p, q, true),
     hedgehog(p, v) { if (p.y < 540) return; const id = "igel" + ++n, d = Math.sign(v.x) || sgn(); return { go: id, specs: [{ type: "hedgehog", id, x: p.x + d * 52, y: 600, flip: d < 0 }] }; }
   };
   const on = (p, q, list) => { const y = p.y > 530 ? 600 : snap(p.y + q); return list(y, y < 600 ? [{ type: "shelf", x: 0, y, w: 160 }] : []); };
@@ -45,9 +57,11 @@ export function design(seed, cfg) {
     horn(p, v, q) { const a = Math.atan2(v.y, v.x); return { goal: { type: "honk", target: "troete" }, specs: [{ type: "horn", id: "troete", x: p.x + Math.cos(a) * (q + 24), y: p.y + Math.sin(a) * (q + 24), flip: rnd() < .5 }] }; },
     hamster(p, v, q) { const d = Math.sign(v.x) || sgn(), x = snap(p.x + d * (Math.abs(v.x) > 80 ? 70 : 20)), y = p.y > 470 ? 600 : snap(p.y + 130); return { goal: { type: "wake", target: "hamster" }, specs: [...(y < 600 ? [{ type: "shelf", x, y, w: 140 }] : []), { type: "hamster", id: "hamster", x, y, flip: d > 0 }] }; },
     birdie(p, v, q) { const d = Math.sign(v.x) || sgn(), x = snap(p.x + d * 30), y = p.y > 520 ? 600 : snap(p.y + 60); return { goal: { type: "wake", target: "vogel" }, specs: [...(y < 600 ? [{ type: "shelf", x, y, w: 120 }] : []), { type: "bird", id: "vogel", x, y, flip: d > 0 }] }; },
+    glow(p, v, q) { const k = ++n, x = snap(R(100, 1180)), y = snap(R(260, 560)); return { goal: { type: "light", target: "kerze" }, specs: [{ type: "button", x: p.x + R(-20, 20), y: p.y > 540 ? 600 : p.y + q + 26, opens: "lampe" + k }, ...beam({ x, y: y - 60 }, "lampe" + k), { type: "shelf", x, y, w: 100 }, { type: "candle", id: "kerze", x, y, lit: false }] }; },
+    pop(p, v, q) { const k = ++n, x = snap(R(100, 1180)), y = snap(R(200, 460)); return { goal: { type: "pop", target: "ballon" }, specs: [{ type: "button", x: p.x + R(-20, 20), y: p.y > 540 ? 600 : p.y + q + 26, opens: "lampe" + k }, ...beam({ x, y }, "lampe" + k), { type: "shelf", x, y: y - 44, w: 90, raw: 1 }, { type: "balloon", id: "ballon", x, y, raw: 1 }] }; },
     candle(p, v, q) { const a = Math.atan2(v.y, v.x), h = { type: "horn", id: "troete", x: snap(p.x + Math.cos(a) * (q + 24)), y: snap(p.y + Math.sin(a) * (q + 24)), flip: rnd() < .5 }, x = h.x + (h.flip ? -1 : 1) * snap(R(90, 170)); if (h.y > 540) return; return { goal: { type: "blowout", target: "kerze" }, specs: [h, { type: "shelf", x, y: h.y + 60, w: 100 }, { type: "candle", id: "kerze", x, y: h.y + 60, lit: true }] }; }
   };
-  const fix = s => { const q = { ...s, x: snap(s.x), y: snap(s.y) }; if (!q.flip) delete q.flip; if (!q.angle) delete q.angle; return q; };
+  const fix = s => { if (s.type === "rope") return s; const q = s.raw ? { ...s } : { ...s, x: snap(s.x), y: snap(s.y) }; delete q.raw; if (!q.flip) delete q.flip; if (!q.angle) delete q.angle; return q; };
   const ground = specs => specs.every(s => !PARTS[s.type].stand || s.y === FLOOR || specs.some(o => o.type === "shelf" && o.y === s.y));
   let from = 2, tr = trace(all());
   const put = (make, last) => {
@@ -57,7 +71,7 @@ export function design(seed, cfg) {
       const specs = o.specs.map(fix), have = all(); let ok = ground(specs); for (let i = 0; ok && i < specs.length; i++) ok = valid({ fixed: [...have, ...specs.slice(0, i)] }, [], specs[i]) && !(specs[i].id?.startsWith("kugel") && specs.length > 1 && 0); if (!ok) { n = save; continue; }
       tr.at = at; const t2 = trace([...have, ...specs], tr); if (!t2) { n = save; continue; } const A = t2.T[active]; let d = 0; while (d < T.length && d < A.length && Math.hypot(T[d][0] - A[d][0], T[d][1] - A[d][1]) < 4) d++;
       if (d < from || d > at + 90) { n = save; continue; }
-      const mine = t2.s.insts.slice(-specs.length); if (mine.some(i => "done" in i.part || ["bucketbelt", "lift", "button", "portal", "cannon", "hedgehog", "bell", "horn", "spring", "bumper", "turbo", "hammer", "bird", "trampoline", "dispenser"].includes(i.type) && !i.done)) { n = save; continue; }
+      const mine = t2.s.insts.slice(-specs.length); if (mine.some(i => "done" in i.part || ["bucketbelt", "lift", "button", "portal", "cannon", "hedgehog", "bell", "horn", "spring", "bumper", "turbo", "hammer", "bird", "trampoline", "dispenser", "sunlamp", "rope", "balloon"].includes(i.type) && !i.done)) { n = save; continue; }
       if (tr.done.some((x, i) => x && !t2.done[i])) { n = save; continue; }
       let next = o.go || active, B = t2.T[next], f = o.go ? 0 : d + 6; while (o.go && f < B.length && Math.hypot(B[f][0] - B[0][0], B[f][1] - B[0][1]) < 3) f++; if (!o.go) { while (f < B.length && !B[f][4]) f++; if (specs[0].type === "bucketbelt") { while (f < B.length && B[f][4]) f++; while (f < B.length && !B[f][4]) f++; } }
       if (specs[0].type === "portal") f = Math.max(f, d + 12);
@@ -65,17 +79,28 @@ export function design(seed, cfg) {
       chain.push(...specs); tr = t2; active = next; from = f; return o;
     } return false;
   };
-  const list = [...cfg.must]; while (list.length < cfg.steps) list.splice(Math.floor(rnd() * (list.length + 1)), 0, pick(cfg.ops)); for (const op of list) if (!put(OPS[op])) return null;
-  let goal = null, extra = null; const end = put(ENDS[cfg.end], true); if (!end) return null; goal = end.goal;
+  // Kette bauen. Klemmt es, wird der letzte Schritt zurückgenommen oder ein anderes freies Teil probiert
+  const list = [...cfg.must]; while (list.length < cfg.steps) list.splice(Math.floor(rnd() * (list.length + 1)), 0, pick(cfg.ops));
+  const back = []; let fails = 0; for (let k = 0; k < list.length;) { const old = [chain.length, tr, active, from, n]; if (put(OPS[list[k]])) { back.push(old); k++; continue; } if (++fails > (cfg.fails || 3)) return null; if (!cfg.must.includes(list[k])) list[k] = pick(cfg.ops); if (fails % 2 === 0 && back.length) { const o = back.pop(); k--; chain.length = o[0]; [, tr, active, from, n] = o; } }
+  let goal = null, extra = null; let end = put(ENDS[cfg.end], true);
+  // Passt das Ziel nicht: andere Ziele, dann den letzten Schritt zurücknehmen
+  for (let k = 0; !end && k < (cfg.hide > 5 ? 8 : 0); k++) { if (k % 3 === 2 && back.length > cfg.hide / 2 - 1) { const o = back.pop(); chain.length = o[0]; [, tr, active, from, n] = o; const op = pick(cfg.ops), was = [chain.length, tr, active, from, n]; if (put(OPS[op])) back.push(was); } end = put(ENDS[pick(cfg.hard ? LAST : ENDL)], true); }
+  if (!end) return null; goal = end.goal;
   const fixed = all(), idx = chain.map((c, i) => i + 1).filter(i => HIDE.has(fixed[i].type) && !fixed[i].opens && !fixed[i].count), types = cfg.show || [];
-  const full = run({ fixed, goal }, []); if (!full.done || full.doneAt > 24) return null;
+  const full = run({ fixed, goal }, []); if (!full.done || full.doneAt > (cfg.sec || 20) + 4) return null;
   if (idx.length < cfg.hide) return null; let best = null;
-  for (let k = 0; k < 6; k++) {
-    const sub = [...idx].sort(() => rnd() - .5).sort((a, b) => types.includes(fixed[b].type) - types.includes(fixed[a].type)); const firsts = [], rest = []; for (const i of sub) (types.includes(fixed[i].type) && !firsts.some(j => fixed[j].type === fixed[i].type) ? firsts : rest).push(i);
-    const chosen = [...firsts, ...rest].slice(0, cfg.hide), solution = chosen.map(i => { const s = { ...fixed[i] }; delete s.id; return s; }); if (types.some(t => !solution.some(s => s.type === t)) || new Set(solution.map(s => s.type)).size > 5) continue;
-    const level = { fixed: fixed.filter((_, i) => !chosen.includes(i)), goal, bonus: null }; if (!fits(level, solution) || run(level, []).done || !run(level, solution).done) continue; if (solution.length > 1 && spare(level, solution).length) continue;
-    const t = tolerance(level, solution); if (t.rate < (cfg.tol || .4) || t.n < Math.max(2, solution.length * 1.5)) continue;
-    const st = bonus(level, solution, rnd); if (!st) continue; const sc = t.rate; if (!best || sc > best.score) best = { level: { ...level, fixed: [...level.fixed, st.star] }, solution, bonusSolution: st.sol, score: sc, tol: t.rate };
+  // Jedes Teil einzeln prüfen: nötig? verzeiht es ein Rasterfeld Abstand?
+  const info = new Map(), base = i => { const t = { ...fixed[i] }; delete t.id; return { rest: { fixed: fixed.filter((_, k) => k !== i), goal }, t }; };
+  for (const i of idx) { const { rest, t } = base(i); if (run(rest, []).done) continue; const q = tolerance(rest, [t]); if (q.n > 1 && q.ok / q.n >= .25) info.set(i, q); }
+  const use = [...info.keys()]; if (use.length < cfg.hide || types.some(t => !use.some(i => fixed[i].type === t))) return null;
+  for (let k = 0; k < 8; k++) {
+    const sub = use.map(i => [rnd() + info.get(i).ok / info.get(i).n * .6, i]).sort((a, b) => b[0] - a[0]).map(a => a[1]), firsts = types.map(t => sub.find(i => fixed[i].type === t)), chosen = []; for (const i of [...firsts, ...sub]) if (!chosen.includes(i) && chosen.length < cfg.hide && new Set([...chosen, i].map(j => fixed[j].type)).size <= (cfg.kinds || 5)) chosen.push(i);
+    if (chosen.length < cfg.hide) continue; const solution = chosen.map(i => base(i).t), level = { fixed: fixed.filter((_, i) => !chosen.includes(i)), goal, bonus: null };
+    let ok = 0, m = 0; for (const i of chosen) { ok += info.get(i).ok; m += info.get(i).n; } if (ok / m < (cfg.tol || .4)) continue;
+    if (!fits(level, solution) || run(level, []).done || !run(level, solution).done || spare(level, solution).length) continue;
+    const t = tolerance(level, solution); if (t.rate < (cfg.tol || .4) || t.n < 2) continue;
+    const st = bonus(level, solution, rnd); if (!st) continue; if (!best || t.rate > best.score) best = { level: { ...level, fixed: [...level.fixed, st.star] }, solution, bonusSolution: st.sol, score: t.rate, tol: t.rate };
+    if (k > 2 && best) break;
   }
   if (!best) return null;
   let x0 = 1e9, x1 = 0, len = 0; for (const T of Object.values(tr.T)) for (let i = 1; i < T.length; i++) { x0 = Math.min(x0, T[i][0]); x1 = Math.max(x1, T[i][0]); }
@@ -96,19 +121,24 @@ function bonus(level, sol, rnd) {
   return null;
 }
 // ---- Rezepte: Kapitel, neues Teil, Ziel, Zahl der Spielerteile ----
-const ENDL = ["basket", "bell", "hamster", "basket", "horn", "candle", "basket", "birdie"];
+const LAST = ["glow", "basket", "pop", "bell", "basket", "hamster", "glow", "candle", "pop", "horn"], GIVES = { belt: 2, beltButton: 2, portal: 2, light: 2, light2: 3, relay: 0, bird: 0, glow: 2, pop: 2 }, ENDL = ["basket", "bell", "hamster", "basket", "horn", "candle", "basket", "birdie"];
 const KAP = {
   bahnhof: { ops: ["ramp", "ramp", "spring", "turbo", "conveyor", "board", "funnel"], new: ["belt", "beltButton", "belt", "relay", "beltButton", "bird"], show: { belt: ["tipper", "bucketbelt"], beltButton: ["button", "bucketbelt"] } },
   baustelle: { ops: ["ramp", "ramp", "turbo", "pipe", "board", "spring", "conveyor"], new: ["lift", "slide", "lift", "slide", "dominos", "relay"], show: { lift: ["lift"], slide: ["slide"], dominos: ["domino"] } },
   strand: { ops: ["ramp", "spring", "funnel", "ramp", "slide", "turbo"], new: ["bumper", "trampoline", "bumper", "hedgehog", "bird", "cannon"], show: { bumper: ["bumper"], trampoline: ["trampoline"], hedgehog: ["hedgehog"], cannon: ["cannon"] } },
   fabrik: { ops: ["ramp", "ramp", "slide", "conveyor", "turbo", "bumper"], new: ["belt", "lift", "relay", "hammer", "dominos", "beltButton", "cannon"], show: { belt: ["tipper"], lift: ["lift"], hammer: ["hammer"], dominos: ["domino"], beltButton: ["button"], cannon: ["cannon"] } },
-  weltraum: { ops: ["ramp", "ramp", "bumper", "slide", "turbo", "spring"], new: ["portal", "lift", "portal", "belt", "portal", "relay", "cannon"], show: { portal: ["portal"], lift: ["lift"], belt: ["bucketbelt"], cannon: ["cannon"] } }
+  weltraum: { ops: ["ramp", "ramp", "bumper", "slide", "turbo", "spring"], new: ["portal", "lift", "portal", "belt", "portal", "relay", "cannon"], show: { portal: ["portal"], lift: ["lift"], belt: ["bucketbelt"], cannon: ["cannon"] } },
+  // Ab 201: Listen ganzer Zutatenfolgen, je Level zwei bis vier
+  labor: { ops: ["ramp", "ramp", "slide", "turbo", "bumper", "lift", "conveyor", "spring", "funnel"], sets: [["light", "belt"], ["light", "slide", "lift"], ["light2", "ramp"], ["belt", "light"], ["light", "portal"], ["cannon", "light"], ["light", "light"], ["light", "dominos"], ["bird", "light2"], ["beltButton", "light"]] },
+  schloss: { ops: ["ramp", "ramp", "slide", "turbo", "bumper", "lift", "conveyor", "spring", "cannon", "portal"], sets: [["light2", "belt", "portal"], ["light", "light2", "lift"], ["belt", "relay", "light"], ["light", "portal", "cannon", "slide"], ["dominos", "light2", "belt"], ["light", "beltButton", "lift"], ["portal", "light2", "relay"], ["light", "bird", "light"], ["lift", "light", "hammer"], ["belt", "light", "portal", "light"]] }
 };
 export const ROOMS = Object.keys(KAP);
 export function recipe(nr) {
-  const k = Math.floor((nr - 51) / 30), i = (nr - 51) % 30, room = ROOMS[k], K = KAP[room], a = K.new[i % K.new.length], late = i >= 12 || k > 2, b = K.new[(i * 3 + 1) % K.new.length];
-  const hide = i < 6 && k < 2 ? 2 : Math.min(k > 3 ? 6 : 5, 3 + Math.floor((k * 30 + i) / 50) + (i % 10 === 9 ? 1 : 0)), must = late && b !== a ? [a, b] : [a], show = [(K.show[a] || [])[i % 2] || (K.show[a] || [])[0]].filter(Boolean);
-  return { room, must, show, hide, steps: must.length + Math.max(1, hide - must.reduce((n, o) => n + ({ belt: 2, beltButton: 2, portal: 2, relay: 0, bird: 0 }[o] ?? 1), 0) + (i % 3 ? 1 : 0)), ops: K.ops, end: ENDL[(nr * 3 + k) % ENDL.length], tol: hide > 3 ? .36 : .42 };
+  const k = Math.floor((nr - 51) / 30), i = (nr - 51) % 30, room = ROOMS[k], K = KAP[room], hide = nr > 240 ? 10 : nr > 230 ? 9 : nr > 215 ? 8 : nr > 200 ? 7 : nr >= 150 ? 6 : nr > 100 ? 5 : nr > 60 ? 4 : 3;
+  const need = (must, more) => must.length + Math.max(1, hide - [...must, more].reduce((n, o) => n + (GIVES[o] ?? (o === more ? 0 : 1)), 0) + (i % 3 ? 1 : 0));
+  if (K.sets) { const must = K.sets[i % K.sets.length], end = LAST[(nr * 3) % LAST.length]; return { room, must, show: nr === 201 ? ["mirror", "lens"] : ["lens"], hide, steps: need(must, end) + (hide > 8 ? 2 : 0), ops: K.ops, end, tol: .34, sec: 32, fails: hide > 8 ? 20 : 9, kinds: 6, hard: true }; }
+  const a = K.new[i % K.new.length], late = i >= 12 || k > 2, b = K.new[(i * 3 + 1) % K.new.length], must = late && b !== a ? [a, b] : [a], show = [(K.show[a] || [])[i % 2] || (K.show[a] || [])[0]].filter(Boolean), end = ENDL[(nr * 3 + k) % ENDL.length];
+  return { room, must, show, hide, steps: need(must, end) + (hide > 5 ? 1 : 0), ops: K.ops, end, tol: hide > 3 ? .36 : .42, fails: hide > 5 ? 12 : 5, sec: 24 };
 }
 if (isMainThread && process.argv[1] === fileURLToPath(import.meta.url)) {
   const [a, b, out, sec = 40] = process.argv.slice(2), jobs = []; for (let i = +a; i <= +b; i++) if (!fs.existsSync(`${out}/${i}.json`)) jobs.push(i);
@@ -116,6 +146,6 @@ if (isMainThread && process.argv[1] === fileURLToPath(import.meta.url)) {
 } else if (!isMainThread && workerData > 0) parentPort.on("message", nr => {
   const plan = recipe(nr), K = KAP[plan.room], t0 = Date.now(); let best = null, tries = 0, good = 0; while (Date.now() - t0 < workerData * (best ? 1000 : 3000) && good < 16) { let d = null, cfg = plan;
     // Klappt es lange nicht: anderes Ziel, dann auch ein anderes Hauptteil
-    if (tries > 200 && tries % 3) { const e = ENDL[(nr + tries) % ENDL.length]; cfg = { ...plan, end: e }; if (tries % 3 === 2) { const a = K.new[(nr + Math.floor(tries / 3)) % K.new.length]; cfg = { ...cfg, must: [a], show: (K.show[a] || []).slice(0, 1), steps: plan.hide + 1 }; } if (tries > 400 && plan.hide > 3) cfg = { ...cfg, hide: plan.hide - 1, steps: cfg.steps - 1 }; }
+    if (Date.now() - t0 > workerData * 900 && !best && tries % 3) { const L = plan.hard ? LAST : ENDL, end = L[(nr + tries) % L.length]; cfg = { ...plan, end }; if (tries % 3 === 2) { const must = plan.hard ? (tries % 2 ? K.sets[tries % K.sets.length] : ["belt", "light", "portal", "light"]) : [K.new[(nr + tries) % K.new.length]]; cfg = { ...cfg, must, show: plan.hard ? ["lens"] : (K.show[must[0]] || []).slice(0, 1), steps: plan.steps + 1 }; } }
     try { d = design(nr * 7919 + tries * 104729 + (+process.env.SEED || 0), cfg); } catch (e) { if (!tries) console.log(nr, e.stack); } tries++; if (d) { good++; if (!best || d.score > best.score) best = d; } } parentPort.postMessage({ nr, best, tries, good });
 });

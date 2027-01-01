@@ -2,22 +2,22 @@ export default {
   id: "level-190",
   name: "Galaxie",
   room: "weltraum",
-  task: "Bring den Gummiball aus der Kiste in den Korb.",
-  hint: "Die Rutsche macht aus Fallen Rollen. Was in die eine Tür rollt, kommt aus der anderen.",
+  task: "Bring die Metallkugel aus der Kiste in den Korb.",
+  hint: "Was in die eine Tür rollt, kommt aus der anderen. Der Turbostreifen macht schnell.",
   fixed: [
-    { type: "metalball", id: "kugel", x: 940, y: 120 },
-    { type: "button", x: 920, y: 600, opens: "kiste2" },
-    { type: "dispenser", id: "kiste2", x: 180, y: 240 },
-    { type: "rubber", id: "kugel2", x: 180, y: 220 },
-    { type: "spring", x: 420, y: 480, angle: 45 },
-    { type: "shelf", x: 860, y: 400, w: 160 },
-    { type: "basket", id: "korb", x: 860, y: 400 },
-    { type: "star", id: "stern", x: 320, y: 440 }
+    { type: "ball", id: "kugel", x: 1060, y: 120 },
+    { type: "ramp", x: 900, y: 560, angle: 15 },
+    { type: "button", x: 40, y: 600, opens: "kiste2" },
+    { type: "dispenser", id: "kiste2", x: 680, y: 160 },
+    { type: "metalball", id: "kugel2", x: 680, y: 140 },
+    { type: "shelf", x: 340, y: 360, w: 160 },
+    { type: "basket", id: "korb", x: 340, y: 360 },
+    { type: "star", id: "stern", x: 60, y: 340 }
   ],
-  inventory: [{ type: "slide", count: 2 }, { type: "portal", count: 2 }, { type: "ramp", count: 2 }],
+  inventory: [{ type: "portal", count: 2 }, { type: "turbo", count: 3 }, { type: "ramp", count: 1 }, { type: "slide", count: 1 }],
   goal: { type: "inside", object: "kugel2", target: "korb" },
   bonus: { type: "star", target: "stern" },
   parPieces: 6,
-  solution: [{ type: "slide", x: 160, y: 400, flip: true }, { type: "ramp", x: 920, y: 280, angle: 30 }, { type: "ramp", x: 1080, y: 440, angle: 15 }, { type: "portal", x: 200, y: 520 }, { type: "slide", x: 520, y: 420, flip: true }, { type: "portal", x: 520, y: 340 }],
-  bonusSolution: [{ type: "slide", x: 160, y: 400, flip: true }, { type: "ramp", x: 920, y: 280, angle: 30 }, { type: "ramp", x: 1080, y: 440, angle: 15 }, { type: "portal", x: 180, y: 520 }, { type: "slide", x: 520, y: 420, flip: true }, { type: "portal", x: 520, y: 340 }]
+  solution: [{ type: "portal", x: 940, y: 380 }, { type: "portal", x: 200, y: 180 }, { type: "turbo", x: 1140, y: 320, angle: -30, flip: true }, { type: "turbo", x: 460, y: 420, angle: -30 }, { type: "ramp", x: 660, y: 240, angle: -30 }, { type: "turbo", x: 1100, y: 140, angle: -30 }],
+  bonusSolution: [{ type: "portal", x: 940, y: 380 }, { type: "portal", x: 200, y: 180 }, { type: "turbo", x: 1160, y: 260, angle: -30, flip: true }, { type: "turbo", x: 460, y: 420, angle: -30 }, { type: "ramp", x: 660, y: 240, angle: -30 }, { type: "turbo", x: 1100, y: 140, angle: -30 }]
 };

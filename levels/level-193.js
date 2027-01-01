@@ -3,18 +3,18 @@ export default {
   name: "Außenposten",
   room: "weltraum",
   task: "Wecke den Vogel.",
-  hint: "Lass die Kugel in den Aufzug rollen. Der Schwung bleibt beim Türwechsel erhalten.",
+  hint: "Lass die Kugel in den Aufzug rollen. Triffst du den Pilz seitlich, geht es zur Seite.",
   fixed: [
-    { type: "rubber", id: "kugel", x: 1080, y: 120 },
-    { type: "bumper", x: 1060, y: 540 },
-    { type: "shelf", x: 60, y: 400, w: 120 },
-    { type: "bird", id: "vogel", x: 60, y: 400 },
-    { type: "star", id: "stern", x: 180, y: 120 }
+    { type: "metalball", id: "kugel", x: 260, y: 140 },
+    { type: "spring", x: 640, y: 520 },
+    { type: "shelf", x: 780, y: 360, w: 120 },
+    { type: "bird", id: "vogel", x: 780, y: 360, flip: true },
+    { type: "star", id: "stern", x: 460, y: 400 }
   ],
-  inventory: [{ type: "lift", count: 1 }, { type: "portal", count: 2 }, { type: "turbo", count: 2 }],
+  inventory: [{ type: "lift", count: 1 }, { type: "bumper", count: 1 }, { type: "portal", count: 2 }, { type: "ramp", count: 2 }, { type: "trampoline", count: 1 }],
   goal: { type: "wake", target: "vogel" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 5,
-  solution: [{ type: "lift", x: 420, y: 600, flip: true }, { type: "portal", x: 400, y: 160 }, { type: "portal", x: 100, y: 540 }, { type: "turbo", x: 360, y: 320, flip: true }, { type: "turbo", x: 920, y: 500, angle: -30, flip: true }],
-  bonusSolution: [{ type: "lift", x: 420, y: 600, flip: true }, { type: "portal", x: 400, y: 160 }, { type: "portal", x: 100, y: 540 }, { type: "turbo", x: 420, y: 320, flip: true, angle: 15 }, { type: "turbo", x: 920, y: 500, angle: -30, flip: true }]
+  parPieces: 6,
+  solution: [{ type: "lift", x: 900, y: 600 }, { type: "ramp", x: 360, y: 460, angle: 45 }, { type: "portal", x: 560, y: 340 }, { type: "bumper", x: 240, y: 240 }, { type: "ramp", x: 540, y: 240, angle: -30 }, { type: "portal", x: 980, y: 400 }],
+  bonusSolution: [{ type: "lift", x: 900, y: 600 }, { type: "ramp", x: 360, y: 460, angle: 45 }, { type: "portal", x: 560, y: 340 }, { type: "bumper", x: 240, y: 240 }, { type: "ramp", x: 620, y: 240, angle: -30 }, { type: "portal", x: 980, y: 400 }]
 };

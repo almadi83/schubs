@@ -5,19 +5,18 @@ export default {
   task: "Puste die Kerze aus.",
   hint: "Fang die Kugel mit dem Eimerband. Wo der Kipper steht, kippt der Eimer aus.",
   fixed: [
-    { type: "rubber", id: "kugel", x: 420, y: 120 },
-    { type: "bucketbelt", x: 420, y: 160 },
-    { type: "metalball", id: "kugel2", x: 920, y: 140 },
-    { type: "conveyor", x: 620, y: 540 },
-    { type: "horn", id: "troete", x: 700, y: 460, flip: true },
-    { type: "shelf", x: 560, y: 520, w: 100 },
-    { type: "candle", id: "kerze", x: 560, y: 520, lit: true },
-    { type: "star", id: "stern", x: 60, y: 500 }
+    { type: "metalball", id: "kugel", x: 220, y: 100 },
+    { type: "bucketbelt", x: 260, y: 140 },
+    { type: "rubber", id: "kugel2", x: 1080, y: 240 },
+    { type: "horn", id: "troete", x: 620, y: 380 },
+    { type: "shelf", x: 780, y: 440, w: 100 },
+    { type: "candle", id: "kerze", x: 780, y: 440, lit: true },
+    { type: "star", id: "stern", x: 700, y: 540 }
   ],
-  inventory: [{ type: "bucketbelt", count: 1 }, { type: "tipper", count: 1 }, { type: "button", count: 1 }],
+  inventory: [{ type: "bucketbelt", count: 1 }, { type: "tipper", count: 1 }, { type: "button", count: 1 }, { type: "turbo", count: 1 }],
   goal: { type: "blowout", target: "kerze" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 3,
-  solution: [{ type: "tipper", x: 460, y: 300 }, { type: "bucketbelt", x: 400, y: 320, flip: true }, { type: "button", x: 920, y: 480 }],
-  bonusSolution: [{ type: "tipper", x: 460, y: 300 }, { type: "bucketbelt", x: 440, y: 320, flip: true }, { type: "button", x: 920, y: 480 }]
+  parPieces: 4,
+  solution: [{ type: "tipper", x: 320, y: 280 }, { type: "button", x: 1080, y: 600 }, { type: "bucketbelt", x: 260, y: 340, flip: true }, { type: "turbo", x: 500, y: 440, angle: -15 }],
+  bonusSolution: [{ type: "tipper", x: 320, y: 280 }, { type: "button", x: 1080, y: 600 }, { type: "bucketbelt", x: 260, y: 340, flip: true }, { type: "turbo", x: 520, y: 520, angle: -30 }]
 };

@@ -2,18 +2,19 @@ export default {
   id: "level-107",
   name: "Dachdecker",
   room: "baustelle",
-  task: "Wecke den Hamster.",
-  hint: "Lass die Kugel in den Aufzug rollen. Setz die Rutsche unter die fallende Kugel.",
+  task: "Wecke den Vogel.",
+  hint: "Setz die Rutsche unter die fallende Kugel. Dreh die Feder passend.",
   fixed: [
-    { type: "metalball", id: "kugel", x: 660, y: 120 },
-    { type: "board", x: 1040, y: 580 },
-    { type: "hamster", id: "hamster", x: 1220, y: 600, flip: true },
-    { type: "star", id: "stern", x: 520, y: 520 }
+    { type: "ball", id: "kugel", x: 1180, y: 120 },
+    { type: "conveyor", x: 1180, y: 240, flip: true },
+    { type: "spring", x: 1020, y: 480 },
+    { type: "bird", id: "vogel", x: 1180, y: 600 },
+    { type: "star", id: "stern", x: 420, y: 500 }
   ],
-  inventory: [{ type: "lift", count: 1 }, { type: "slide", count: 1 }, { type: "ramp", count: 2 }],
-  goal: { type: "wake", target: "hamster" },
+  inventory: [{ type: "slide", count: 1 }, { type: "spring", count: 1 }, { type: "pipe", count: 1 }, { type: "board", count: 1 }, { type: "ramp", count: 1 }],
+  goal: { type: "wake", target: "vogel" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 4,
-  solution: [{ type: "lift", x: 760, y: 600 }, { type: "ramp", x: 540, y: 460, angle: 15 }, { type: "ramp", x: 720, y: 140, angle: -30 }, { type: "slide", x: 900, y: 500 }],
-  bonusSolution: [{ type: "lift", x: 760, y: 600 }, { type: "ramp", x: 520, y: 540, angle: 15 }, { type: "ramp", x: 720, y: 140, angle: -30 }, { type: "slide", x: 900, y: 500 }]
+  parPieces: 5,
+  solution: [{ type: "slide", x: 800, y: 520 }, { type: "ramp", x: 440, y: 260, angle: -30 }, { type: "pipe", x: 880, y: 380, angle: -15 }, { type: "spring", x: 500, y: 460 }, { type: "board", x: 640, y: 440 }],
+  bonusSolution: [{ type: "slide", x: 800, y: 520 }, { type: "ramp", x: 440, y: 260, angle: -30 }, { type: "pipe", x: 880, y: 380, angle: -15 }, { type: "spring", x: 440, y: 540 }, { type: "board", x: 640, y: 440 }]
 };

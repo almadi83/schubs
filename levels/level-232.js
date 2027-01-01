@@ -1,0 +1,30 @@
+export default {
+  id: "level-232",
+  name: "Schlossgespenst",
+  room: "schloss",
+  task: "Zünde die Kerze an.",
+  hint: "Die Lupe bündelt das Licht. Am kleinen Kreis wird es heiß. Der Spiegel lenkt den Lichtstrahl um.",
+  fixed: [
+    { type: "metalball", id: "kugel", x: 160, y: 120 },
+    { type: "ramp", x: 160, y: 440, angle: 45 },
+    { type: "button", x: 200, y: 600, opens: "lampe2" },
+    { type: "sunlamp", id: "lampe2", x: 600, y: 140, angle: 120, off: true },
+    { type: "rubber", id: "kugel2", x: 320, y: 260 },
+    { type: "rope", a: { x: 320, y: 100 }, b: { id: "kugel2", dy: -20 } },
+    { type: "button", x: 320, y: 340, opens: "lampe3" },
+    { type: "sunlamp", id: "lampe3", x: 600, y: 540, angle: -30, off: true },
+    { type: "rubber", id: "kugel3", x: 640, y: 280 },
+    { type: "rope", a: { x: 640, y: 160 }, b: { id: "kugel3", dy: -20 } },
+    { type: "button", x: 1240, y: 520, opens: "lampe4" },
+    { type: "sunlamp", id: "lampe4", x: 420, y: 120, angle: 90, off: true },
+    { type: "shelf", x: 960, y: 360, w: 100 },
+    { type: "candle", id: "kerze", x: 960, y: 360, lit: false },
+    { type: "star", id: "stern", x: 180, y: 540 }
+  ],
+  inventory: [{ type: "lens", count: 3 }, { type: "mirror", count: 4 }, { type: "lift", count: 1 }, { type: "bumper", count: 1 }, { type: "slide", count: 1 }, { type: "board", count: 1 }],
+  goal: { type: "light", target: "kerze" },
+  bonus: { type: "star", target: "stern" },
+  parPieces: 9,
+  solution: [{ type: "lens", x: 440, y: 240, angle: 30 }, { type: "mirror", x: 420, y: 300, angle: 45 }, { type: "mirror", x: 880, y: 380, angle: -60 }, { type: "lens", x: 820, y: 300 }, { type: "mirror", x: 880, y: 220, angle: 45 }, { type: "bumper", x: 320, y: 540 }, { type: "lens", x: 780, y: 220 }, { type: "mirror", x: 520, y: 280, angle: -15 }, { type: "lift", x: 1140, y: 600 }],
+  bonusSolution: [{ type: "lens", x: 440, y: 240, angle: 30 }, { type: "mirror", x: 420, y: 300, angle: 45 }, { type: "mirror", x: 880, y: 380, angle: -60 }, { type: "lens", x: 820, y: 300 }, { type: "mirror", x: 880, y: 220, angle: 45 }, { type: "bumper", x: 340, y: 560 }, { type: "lens", x: 780, y: 220 }, { type: "mirror", x: 520, y: 280, angle: -15 }, { type: "lift", x: 1140, y: 600 }]
+};

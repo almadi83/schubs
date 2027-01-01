@@ -2,19 +2,19 @@ export default {
   id: "level-64",
   name: "Ankunft im Korb",
   room: "bahnhof",
-  task: "Bring die Billardkugel in den Korb.",
-  hint: "Was vom Band fällt, landet im Eimer. Ein Brett hilft über die Lücke.",
+  task: "Bring den Gummiball in den Korb.",
+  hint: "Was vom Band fällt, landet im Eimer. Der Knopf leert den Eimer. Etwas muss darauffallen.",
   fixed: [
-    { type: "ball", id: "kugel", x: 1060, y: 140 },
-    { type: "rubber", id: "kugel2", x: 160, y: 120 },
-    { type: "button", x: 140, y: 400 },
-    { type: "basket", id: "korb", x: 1140, y: 600 },
-    { type: "star", id: "stern", x: 1000, y: 460 }
+    { type: "rubber", id: "kugel", x: 500, y: 140 },
+    { type: "board", x: 840, y: 380 },
+    { type: "metalball", id: "kugel2", x: 260, y: 140 },
+    { type: "basket", id: "korb", x: 820, y: 600 },
+    { type: "star", id: "stern", x: 760, y: 240 }
   ],
-  inventory: [{ type: "bucketbelt", count: 1 }, { type: "board", count: 1 }, { type: "ramp", count: 1 }],
+  inventory: [{ type: "bucketbelt", count: 1 }, { type: "button", count: 1 }, { type: "turbo", count: 1 }, { type: "funnel", count: 1 }],
   goal: { type: "inside", object: "kugel", target: "korb" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 3,
-  solution: [{ type: "bucketbelt", x: 1060, y: 220 }, { type: "ramp", x: 820, y: 360, angle: 15 }, { type: "board", x: 960, y: 400 }],
-  bonusSolution: [{ type: "bucketbelt", x: 1060, y: 220 }, { type: "ramp", x: 820, y: 360, angle: 15 }, { type: "board", x: 1000, y: 480 }]
+  parPieces: 4,
+  solution: [{ type: "bucketbelt", x: 1060, y: 380 }, { type: "turbo", x: 580, y: 460, angle: -30 }, { type: "button", x: 260, y: 600 }, { type: "funnel", x: 540, y: 200 }],
+  bonusSolution: [{ type: "bucketbelt", x: 1060, y: 380 }, { type: "turbo", x: 560, y: 420, angle: -15 }, { type: "button", x: 260, y: 600 }, { type: "funnel", x: 540, y: 200 }]
 };

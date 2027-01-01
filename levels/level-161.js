@@ -3,18 +3,19 @@ export default {
   name: "Kugelmaschine",
   room: "fabrik",
   task: "Bring die Metallkugel in den Korb.",
-  hint: "Fang die Kugel mit dem Eimerband. Der Knopf leert den Eimer. Etwas muss darauffallen.",
+  hint: "Der Knopf leert den Eimer. Etwas muss darauffallen. Setz die Rutsche unter die fallende Kugel.",
   fixed: [
-    { type: "metalball", id: "kugel", x: 380, y: 140 },
-    { type: "conveyor", x: 400, y: 280 },
-    { type: "ball", id: "kugel2", x: 540, y: 140 },
-    { type: "basket", id: "korb", x: 480, y: 600 },
-    { type: "star", id: "stern", x: 420, y: 340 }
+    { type: "metalball", id: "kugel", x: 540, y: 100 },
+    { type: "bucketbelt", x: 320, y: 320 },
+    { type: "ball", id: "kugel2", x: 860, y: 220 },
+    { type: "ramp", x: 240, y: 540, angle: -15 },
+    { type: "basket", id: "korb", x: 400, y: 600 },
+    { type: "star", id: "stern", x: 940, y: 540 }
   ],
-  inventory: [{ type: "bucketbelt", count: 1 }, { type: "button", count: 1 }, { type: "bumper", count: 1 }, { type: "cannon", count: 1 }, { type: "turbo", count: 1 }],
+  inventory: [{ type: "button", count: 1 }, { type: "slide", count: 2 }, { type: "bumper", count: 1 }, { type: "cannon", count: 1 }, { type: "conveyor", count: 1 }, { type: "ramp", count: 1 }],
   goal: { type: "inside", object: "kugel", target: "korb" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 5,
-  solution: [{ type: "cannon", x: 600, y: 400, angle: -60 }, { type: "turbo", x: 760, y: 320, flip: true }, { type: "button", x: 540, y: 480 }, { type: "bumper", x: 320, y: 480 }, { type: "bucketbelt", x: 940, y: 160 }],
-  bonusSolution: [{ type: "cannon", x: 600, y: 400, angle: -60 }, { type: "turbo", x: 760, y: 320, flip: true }, { type: "button", x: 540, y: 480 }, { type: "bumper", x: 380, y: 500 }, { type: "bucketbelt", x: 940, y: 160 }]
+  parPieces: 6,
+  solution: [{ type: "cannon", x: 680, y: 400, angle: -135 }, { type: "bumper", x: 760, y: 300 }, { type: "conveyor", x: 180, y: 280 }, { type: "slide", x: 580, y: 200 }, { type: "slide", x: 140, y: 460 }, { type: "button", x: 840, y: 480 }],
+  bonusSolution: [{ type: "cannon", x: 680, y: 400, angle: -135 }, { type: "bumper", x: 760, y: 300 }, { type: "conveyor", x: 180, y: 280 }, { type: "slide", x: 580, y: 200 }, { type: "slide", x: 140, y: 460 }, { type: "button", x: 820, y: 460 }]
 };

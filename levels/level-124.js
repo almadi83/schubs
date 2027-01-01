@@ -2,22 +2,23 @@ export default {
   id: "level-124",
   name: "Sandburg mit Korb",
   room: "strand",
-  task: "Bring die Metallkugel aus der Kiste in den Korb.",
-  hint: "Die Rutsche macht aus Fallen Rollen. Das Trampolin wirft zurück, was darauffällt.",
+  task: "Bring die Billardkugel aus der Kiste in den Korb.",
+  hint: "Das Trampolin wirft zurück, was darauffällt. Die Feder schießt in ihre Richtung.",
   fixed: [
-    { type: "ball", id: "kugel", x: 360, y: 140 },
-    { type: "turbo", x: 220, y: 500 },
-    { type: "bell", x: 820, y: 460 },
-    { type: "bird", x: 480, y: 600, pulls: "kiste2" },
-    { type: "dispenser", id: "kiste2", x: 1080, y: 240 },
-    { type: "metalball", id: "kugel2", x: 1080, y: 220 },
-    { type: "basket", id: "korb", x: 900, y: 600 },
-    { type: "star", id: "stern", x: 420, y: 360 }
+    { type: "ball", id: "kugel", x: 440, y: 120 },
+    { type: "slide", x: 420, y: 240, flip: true },
+    { type: "bell", x: 1080, y: 520 },
+    { type: "bird", x: 700, y: 600, pulls: "kiste2" },
+    { type: "dispenser", id: "kiste2", x: 900, y: 160 },
+    { type: "ball", id: "kugel2", x: 900, y: 140 },
+    { type: "shelf", x: 1080, y: 380, w: 160 },
+    { type: "basket", id: "korb", x: 1080, y: 380 },
+    { type: "star", id: "stern", x: 660, y: 420 }
   ],
-  inventory: [{ type: "slide", count: 1 }, { type: "trampoline", count: 1 }, { type: "funnel", count: 1 }, { type: "ramp", count: 1 }],
+  inventory: [{ type: "trampoline", count: 1 }, { type: "spring", count: 1 }, { type: "turbo", count: 1 }, { type: "ramp", count: 2 }],
   goal: { type: "inside", object: "kugel2", target: "korb" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 4,
-  solution: [{ type: "trampoline", x: 620, y: 600 }, { type: "funnel", x: 200, y: 380 }, { type: "ramp", x: 360, y: 260, angle: -30 }, { type: "slide", x: 1060, y: 300, flip: true }],
-  bonusSolution: [{ type: "trampoline", x: 620, y: 600 }, { type: "funnel", x: 200, y: 380 }, { type: "ramp", x: 280, y: 220, angle: -30 }, { type: "slide", x: 1060, y: 300, flip: true }]
+  parPieces: 5,
+  solution: [{ type: "trampoline", x: 1000, y: 600 }, { type: "ramp", x: 920, y: 260, angle: 15 }, { type: "turbo", x: 340, y: 420, angle: -30 }, { type: "ramp", x: 1080, y: 440, angle: 15 }, { type: "spring", x: 220, y: 400, angle: 15 }],
+  bonusSolution: [{ type: "trampoline", x: 1000, y: 600 }, { type: "ramp", x: 920, y: 260, angle: 15 }, { type: "turbo", x: 360, y: 460, angle: -15 }, { type: "ramp", x: 1080, y: 440, angle: 15 }, { type: "spring", x: 220, y: 400, angle: 15 }]
 };

@@ -1,23 +1,20 @@
 export default {
   id: "level-109",
-  name: "Gerüst mit Rutsche",
+  name: "Gerüst mit Aussicht",
   room: "baustelle",
-  task: "Puste die Kerze aus.",
-  hint: "Dreh die Feder passend. Das Rohr führt die Kugel genau.",
+  task: "Wecke den Hamster.",
+  hint: "Lass die Kugel in den Aufzug rollen. Dreh die Feder passend.",
   fixed: [
-    { type: "ball", id: "kugel", x: 1100, y: 120 },
-    { type: "button", x: 1240, y: 600, opens: "kiste2" },
-    { type: "dispenser", id: "kiste2", x: 440, y: 160 },
-    { type: "ball", id: "kugel2", x: 440, y: 140 },
-    { type: "horn", id: "troete", x: 600, y: 240 },
-    { type: "shelf", x: 700, y: 300, w: 100 },
-    { type: "candle", id: "kerze", x: 700, y: 300, lit: true },
-    { type: "star", id: "stern", x: 500, y: 520 }
+    { type: "rubber", id: "kugel", x: 680, y: 140 },
+    { type: "spring", x: 200, y: 500, angle: 15 },
+    { type: "ramp", x: 140, y: 200, angle: -30 },
+    { type: "hamster", id: "hamster", x: 120, y: 600, flip: true },
+    { type: "star", id: "stern", x: 480, y: 220 }
   ],
-  inventory: [{ type: "spring", count: 1 }, { type: "pipe", count: 1 }, { type: "conveyor", count: 1 }, { type: "ramp", count: 1 }],
-  goal: { type: "blowout", target: "kerze" },
+  inventory: [{ type: "lift", count: 1 }, { type: "spring", count: 1 }, { type: "turbo", count: 1 }, { type: "pipe", count: 1 }, { type: "ramp", count: 1 }],
+  goal: { type: "wake", target: "hamster" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 4,
-  solution: [{ type: "ramp", x: 1160, y: 140, angle: -45 }, { type: "pipe", x: 920, y: 500, angle: -45 }, { type: "conveyor", x: 400, y: 280 }, { type: "spring", x: 600, y: 340, angle: -45 }],
-  bonusSolution: [{ type: "ramp", x: 1160, y: 140, angle: -45 }, { type: "pipe", x: 920, y: 500, angle: -45 }, { type: "conveyor", x: 400, y: 240 }, { type: "spring", x: 600, y: 340, angle: -45 }]
+  parPieces: 5,
+  solution: [{ type: "lift", x: 1200, y: 600, flip: true }, { type: "pipe", x: 980, y: 500, angle: 30 }, { type: "turbo", x: 1060, y: 460, angle: 30, flip: true }, { type: "spring", x: 280, y: 320, angle: -15 }, { type: "ramp", x: 640, y: 180, angle: 30 }],
+  bonusSolution: [{ type: "lift", x: 1200, y: 600, flip: true }, { type: "pipe", x: 980, y: 500, angle: 30 }, { type: "turbo", x: 1060, y: 460, angle: 30, flip: true }, { type: "spring", x: 240, y: 280 }, { type: "ramp", x: 640, y: 180, angle: 30 }]
 };

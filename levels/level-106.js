@@ -5,21 +5,21 @@ export default {
   task: "Wecke den Vogel.",
   hint: "Die Rutsche macht aus Fallen Rollen. Die Feder schießt in ihre Richtung.",
   fixed: [
-    { type: "ball", id: "kugel", x: 760, y: 120 },
-    { type: "domino", x: 460, y: 600, count: 2, flip: true },
-    { type: "domino", x: 380, y: 600, flip: true },
-    { type: "domino", x: 340, y: 600, count: 2, flip: true },
-    { type: "button", x: 220, y: 600, opens: "kiste2" },
-    { type: "dispenser", id: "kiste2", x: 460, y: 240 },
-    { type: "rubber", id: "kugel2", x: 460, y: 220 },
-    { type: "shelf", x: 100, y: 160, w: 120 },
-    { type: "bird", id: "vogel", x: 100, y: 160 },
-    { type: "star", id: "stern", x: 240, y: 500 }
+    { type: "ball", id: "kugel", x: 180, y: 120 },
+    { type: "domino", x: 560, y: 600, count: 2 },
+    { type: "domino", x: 640, y: 600 },
+    { type: "domino", x: 680, y: 600, count: 3 },
+    { type: "button", x: 840, y: 600, opens: "kiste2" },
+    { type: "dispenser", id: "kiste2", x: 820, y: 220 },
+    { type: "rubber", id: "kugel2", x: 820, y: 200 },
+    { type: "shelf", x: 1100, y: 580, w: 120 },
+    { type: "bird", id: "vogel", x: 1100, y: 580 },
+    { type: "star", id: "stern", x: 960, y: 540 }
   ],
-  inventory: [{ type: "slide", count: 1 }, { type: "spring", count: 2 }, { type: "ramp", count: 1 }],
+  inventory: [{ type: "slide", count: 1 }, { type: "spring", count: 1 }, { type: "conveyor", count: 1 }, { type: "ramp", count: 2 }],
   goal: { type: "wake", target: "vogel" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 4,
-  solution: [{ type: "slide", x: 800, y: 240 }, { type: "spring", x: 920, y: 320, angle: -15 }, { type: "spring", x: 400, y: 440 }, { type: "ramp", x: 520, y: 360, angle: -45 }],
-  bonusSolution: [{ type: "slide", x: 800, y: 240 }, { type: "spring", x: 920, y: 320, angle: -15 }, { type: "spring", x: 320, y: 440 }, { type: "ramp", x: 520, y: 360, angle: -45 }]
+  parPieces: 5,
+  solution: [{ type: "slide", x: 100, y: 420 }, { type: "ramp", x: 1120, y: 400, angle: -30 }, { type: "ramp", x: 240, y: 240, angle: -30 }, { type: "conveyor", x: 840, y: 340 }, { type: "spring", x: 1000, y: 420, angle: 15 }],
+  bonusSolution: [{ type: "slide", x: 100, y: 420 }, { type: "ramp", x: 1120, y: 400, angle: -30 }, { type: "ramp", x: 240, y: 240, angle: -30 }, { type: "conveyor", x: 760, y: 340 }, { type: "spring", x: 1000, y: 420, angle: 15 }]
 };

@@ -5,16 +5,16 @@ export default {
   task: "Läute die Glocke.",
   hint: "Der Knopf leert den Eimer. Etwas muss darauffallen. Die Rutsche macht aus Fallen Rollen.",
   fixed: [
-    { type: "ball", id: "kugel", x: 280, y: 100 },
-    { type: "bucketbelt", x: 860, y: 260, flip: true },
-    { type: "rubber", id: "kugel2", x: 980, y: 220 },
-    { type: "bell", id: "glocke", x: 1240, y: 480 },
-    { type: "star", id: "stern", x: 840, y: 540 }
+    { type: "ball", id: "kugel", x: 160, y: 120 },
+    { type: "bucketbelt", x: 900, y: 280, flip: true },
+    { type: "ball", id: "kugel2", x: 380, y: 100 },
+    { type: "bell", id: "glocke", x: 820, y: 480 },
+    { type: "star", id: "stern", x: 280, y: 540 }
   ],
-  inventory: [{ type: "button", count: 1 }, { type: "slide", count: 1 }, { type: "cannon", count: 1 }, { type: "turbo", count: 1 }, { type: "ramp", count: 1 }],
+  inventory: [{ type: "button", count: 1 }, { type: "slide", count: 1 }, { type: "cannon", count: 1 }, { type: "conveyor", count: 2 }, { type: "ramp", count: 1 }, { type: "spring", count: 1 }],
   goal: { type: "ring", target: "glocke" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 5,
-  solution: [{ type: "cannon", x: 360, y: 400, angle: -60 }, { type: "ramp", x: 280, y: 180, angle: -30 }, { type: "turbo", x: 100, y: 400 }, { type: "button", x: 960, y: 480 }, { type: "slide", x: 1120, y: 440 }],
-  bonusSolution: [{ type: "cannon", x: 360, y: 400, angle: -60 }, { type: "ramp", x: 280, y: 180, angle: -30 }, { type: "turbo", x: 100, y: 400 }, { type: "button", x: 1020, y: 500 }, { type: "slide", x: 1120, y: 440 }]
+  parPieces: 6,
+  solution: [{ type: "cannon", x: 480, y: 480, angle: -60 }, { type: "ramp", x: 920, y: 540, angle: 15 }, { type: "slide", x: 980, y: 460, flip: true }, { type: "conveyor", x: 220, y: 160 }, { type: "button", x: 380, y: 480 }, { type: "conveyor", x: 1180, y: 380, flip: true }],
+  bonusSolution: [{ type: "cannon", x: 480, y: 480, angle: -60 }, { type: "ramp", x: 920, y: 540, angle: 15 }, { type: "slide", x: 980, y: 460, flip: true }, { type: "conveyor", x: 160, y: 160 }, { type: "button", x: 380, y: 480 }, { type: "conveyor", x: 1180, y: 380, flip: true }]
 };

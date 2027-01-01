@@ -1,0 +1,30 @@
+export default {
+  id: "level-235",
+  name: "Burggraben",
+  room: "schloss",
+  task: "Bring die Tröte zum Tröten.",
+  hint: "Der Brennpunkt der Lupe muss genau das Seil, die Kerze oder den Ballon treffen. Der Spiegel lenkt den Lichtstrahl um.",
+  fixed: [
+    { type: "rubber", id: "kugel", x: 880, y: 140 },
+    { type: "ramp", x: 1160, y: 500, angle: 45 },
+    { type: "domino", x: 260, y: 600 },
+    { type: "domino", x: 300, y: 600 },
+    { type: "domino", x: 340, y: 600 },
+    { type: "button", x: 420, y: 600, opens: "kiste2" },
+    { type: "dispenser", id: "kiste2", x: 1120, y: 200 },
+    { type: "ball", id: "kugel2", x: 1120, y: 180 },
+    { type: "button", x: 1220, y: 220, opens: "lampe3" },
+    { type: "sunlamp", id: "lampe3", x: 120, y: 220, angle: 30, off: true },
+    { type: "ball", id: "kugel3", x: 600, y: 282 },
+    { type: "rope", a: { x: 600, y: 140 }, b: { id: "kugel3", dy: -22 } },
+    { type: "spring", x: 720, y: 520 },
+    { type: "horn", id: "troete", x: 540, y: 120 },
+    { type: "star", id: "stern", x: 640, y: 160 }
+  ],
+  inventory: [{ type: "lens", count: 1 }, { type: "mirror", count: 2 }, { type: "bucketbelt", count: 1 }, { type: "tipper", count: 1 }, { type: "cannon", count: 4 }, { type: "turbo", count: 1 }, { type: "pipe", count: 1 }],
+  goal: { type: "honk", target: "troete" },
+  bonus: { type: "star", target: "stern" },
+  parPieces: 9,
+  solution: [{ type: "lens", x: 460, y: 200 }, { type: "bucketbelt", x: 600, y: 320, flip: true }, { type: "mirror", x: 240, y: 280, angle: -30 }, { type: "tipper", x: 640, y: 460 }, { type: "turbo", x: 940, y: 540, angle: 30, flip: true }, { type: "cannon", x: 780, y: 220, angle: -120 }, { type: "cannon", x: 880, y: 240, angle: -75 }, { type: "mirror", x: 240, y: 200, angle: -45 }, { type: "cannon", x: 1120, y: 280, angle: -45 }],
+  bonusSolution: [{ type: "lens", x: 460, y: 200 }, { type: "bucketbelt", x: 600, y: 320, flip: true }, { type: "mirror", x: 240, y: 280, angle: -30 }, { type: "tipper", x: 640, y: 460 }, { type: "turbo", x: 940, y: 540, angle: 30, flip: true }, { type: "cannon", x: 700, y: 260, angle: -120 }, { type: "cannon", x: 880, y: 240, angle: -75 }, { type: "mirror", x: 240, y: 200, angle: -45 }, { type: "cannon", x: 1120, y: 280, angle: -45 }]
+};

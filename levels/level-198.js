@@ -3,19 +3,19 @@ export default {
   name: "Mission Korb",
   room: "weltraum",
   task: "Bring die Billardkugel aus der Kiste in den Korb.",
-  hint: "Der Prellpilz stößt immer von seiner Mitte weg. Die Kanone schießt in Rohrrichtung.",
+  hint: "Die Kanone schießt in Rohrrichtung. Nicht jedes Teil wird gebraucht.",
   fixed: [
-    { type: "ball", id: "kugel", x: 700, y: 120 },
-    { type: "button", x: 60, y: 600, opens: "kiste2" },
-    { type: "dispenser", id: "kiste2", x: 1040, y: 300 },
-    { type: "ball", id: "kugel2", x: 1040, y: 280 },
-    { type: "basket", id: "korb", x: 800, y: 600 },
-    { type: "star", id: "stern", x: 460, y: 340 }
+    { type: "ball", id: "kugel", x: 840, y: 120 },
+    { type: "button", x: 660, y: 600, opens: "kiste2" },
+    { type: "dispenser", id: "kiste2", x: 700, y: 240 },
+    { type: "ball", id: "kugel2", x: 700, y: 220 },
+    { type: "basket", id: "korb", x: 840, y: 600 },
+    { type: "star", id: "stern", x: 60, y: 420 }
   ],
-  inventory: [{ type: "bumper", count: 1 }, { type: "cannon", count: 1 }, { type: "spring", count: 1 }, { type: "ramp", count: 2 }],
+  inventory: [{ type: "cannon", count: 1 }, { type: "spring", count: 3 }, { type: "ramp", count: 2 }, { type: "slide", count: 1 }],
   goal: { type: "inside", object: "kugel2", target: "korb" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 5,
-  solution: [{ type: "cannon", x: 780, y: 200, angle: -135 }, { type: "ramp", x: 680, y: 280, angle: 30 }, { type: "spring", x: 800, y: 360 }, { type: "ramp", x: 900, y: 140, angle: 30 }, { type: "bumper", x: 1080, y: 560 }],
-  bonusSolution: [{ type: "cannon", x: 820, y: 240, angle: -120 }, { type: "ramp", x: 680, y: 280, angle: 30 }, { type: "spring", x: 800, y: 360 }, { type: "ramp", x: 900, y: 140, angle: 30 }, { type: "bumper", x: 1080, y: 560 }]
+  parPieces: 6,
+  solution: [{ type: "cannon", x: 940, y: 300, angle: -135 }, { type: "spring", x: 240, y: 260, angle: 15 }, { type: "ramp", x: 1020, y: 140, angle: 30 }, { type: "spring", x: 820, y: 320, angle: 15 }, { type: "ramp", x: 680, y: 380, angle: 45 }, { type: "spring", x: 540, y: 160, angle: -45 }],
+  bonusSolution: [{ type: "cannon", x: 940, y: 300, angle: -135 }, { type: "spring", x: 240, y: 340, angle: 30 }, { type: "ramp", x: 1020, y: 140, angle: 30 }, { type: "spring", x: 820, y: 320, angle: 15 }, { type: "ramp", x: 680, y: 380, angle: 45 }, { type: "spring", x: 540, y: 160, angle: -45 }]
 };

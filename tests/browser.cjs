@@ -11,10 +11,10 @@ const { chromium } = require("playwright"), fs = require("fs"), assert = require
     return [cx, p, cdp];
   };
   // Zum Kapitel blättern: je sechs Reiter, dazwischen Pfeile
-  const NAMES = { garage: "Garage", werkstatt: "Werkstatt", dachboden: "Dachboden", kueche: "Küche", rummel: "Rummel", garten: "Garten", bahnhof: "Bahnhof", baustelle: "Baustelle", strand: "Strand", fabrik: "Fabrik", weltraum: "Weltraum" };
+  const NAMES = { garage: "Garage", werkstatt: "Werkstatt", dachboden: "Dachboden", kueche: "Küche", rummel: "Rummel", garten: "Garten", bahnhof: "Bahnhof", baustelle: "Baustelle", strand: "Strand", fabrik: "Fabrik", weltraum: "Weltraum", labor: "Labor", schloss: "Schloss" };
   const chapter = async (p, l) => { const all = LEVELS.filter(x => x.room === l.room), name = NAMES[l.room] + (all.length > 10 ? " " + (Math.floor(all.indexOf(l) / 10) + 1) : ""), tab = p.locator(".tabs").getByText(name, { exact: true });
     for (const way of ["Frühere Kapitel", "Weitere Kapitel"]) while (!(await tab.count()) && await p.locator(`[aria-label="${way}"]`).isEnabled()) await p.tap(`[aria-label="${way}"]`); await tab.tap(); };
-  const TEIL = 4, jobs = []; // unabhängige Teile laufen gleichzeitig
+  const TEIL = 5, jobs = []; // unabhängige Teile laufen gleichzeitig
   for (const [w, h] of [[1280, 800], [1280, 680]]) jobs.push((async () => {
     const [cx, p, cdp] = await open(w, h);
     const shot = n => out && p.screenshot({ path: `${out}/${n}-${h}.png` });
@@ -91,6 +91,19 @@ const { chromium } = require("playwright"), fs = require("fs"), assert = require
       await p.tap(".start"); await p.waitForTimeout(120); await p.tap('[aria-label="Zurück zur Auswahl"]'); await p.waitForSelector(".card");
     }
     await cx.close(); console.log(`✓ Level-Teil ${n + 1}`);
+  })());
+  jobs.push((async () => { // Film nach jedem zehnten Level
+    const [cx, p] = await open(1280, 800, 1), stand = (ids, more) => p.evaluate(([ids, more]) => localStorage.setItem("schubs", JSON.stringify({ v: 1, t: Date.now() + more, sound: 2, skipped: ["level-09"], levels: Object.fromEntries(ids.map(i => [i, [1, 0, 0]])) })), [ids, more]);
+    const play = async l => { await chapter(p, l); await p.tap(`.card[data-id="${l.id}"]`); await p.evaluate(s => schubs.screen.state.placed.push(...s), l.solution); await p.tap(".start"); }, film = () => p.evaluate(() => schubs.screen.film?.name ?? null);
+    await p.goto("http://localhost:8124/"); await p.waitForSelector(".title-play"); await stand(LEVELS.slice(0, 8).map(l => l.id), 1e6); await p.reload(); await p.tap(".title-play"); await p.waitForSelector(".card"); assert.equal(await p.locator(".films").count(), 0, "noch kein Film");
+    await play(LEVELS[9]); await p.waitForSelector(".result", { timeout: 30000 }); assert.equal(await film(), null, "Level 9 fehlt noch"); await p.tap(".panel .main"); await p.tap('[aria-label="Zurück zur Auswahl"]');
+    await play(LEVELS[8]); await p.waitForSelector(".film", { timeout: 30000 }); assert.equal(await film(), 1); assert.ok(!(await p.locator(".tray").isVisible())); await p.waitForTimeout(1500); if (out) await p.screenshot({ path: `${out}/film.png` }); await p.tap(".film .skip"); await p.waitForSelector(".result"); assert.equal(await p.locator(".film").count(), 0);
+    await p.getByText("Nochmal", { exact: true }).tap(); await p.tap(".start"); await p.waitForSelector(".result", { timeout: 30000 }); assert.equal(await film(), null, "Film kommt nur einmal von selbst");
+    await p.tap(".panel .main"); await p.tap('[aria-label="Zurück zur Auswahl"]'); await p.waitForTimeout(200); if (out) await p.screenshot({ path: `${out}/film-auswahl.png` }); await p.locator(".films button").first().tap(); assert.equal(await film(), 1); await p.waitForTimeout(1500); await p.tap(".film .skip"); await p.waitForSelector(".card");
+    // Jeder Film läuft bis zum Ende und meldet sich genau einmal
+    const ends = await p.evaluate(async () => { const m = await import("/js/ui/film.js"), c = document.createElement("canvas"), x = c.getContext("2d"), res = []; c.width = 320; c.height = 180; x.scale(.25, .25); for (let n = 1; n <= m.COUNT; n++) { let done = 0, t = 0; const f = m.film({ ui: document.createElement("div"), sound() {}, layer: () => document.createElement("canvas") && c }, n, () => done++); while (!done && t < 40) { f.frame(x, .1); t += .1; } res.push(done); await 0; } return [res, m.COUNT]; });
+    assert.deepEqual(ends, [Array(LEVELS.filter(l => !l.unlock).length / 10).fill(1), LEVELS.filter(l => !l.unlock).length / 10], "ein Film je zehn Level");
+    await cx.close(); console.log("✓ Filme");
   })());
   await Promise.all(jobs);
   await b.close(); s.close(); assert.deepEqual(errors, []); console.log("✓ Browsertest ohne Konsolenfehler"); process.exit(0);

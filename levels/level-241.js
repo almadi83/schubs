@@ -1,0 +1,33 @@
+export default {
+  id: "level-241",
+  name: "Zehn auf einen Streich",
+  room: "schloss",
+  task: "Puste die Kerze aus.",
+  hint: "Der Brennpunkt der Lupe muss genau das Seil, die Kerze oder den Ballon treffen. Der Spiegel lenkt den Lichtstrahl um.",
+  fixed: [
+    { type: "ball", id: "kugel", x: 120, y: 120 },
+    { type: "button", x: 360, y: 600, opens: "lampe2" },
+    { type: "sunlamp", id: "lampe2", x: 360, y: 520, angle: -90, off: true },
+    { type: "ball", id: "kugel2", x: 620, y: 262 },
+    { type: "rope", a: { x: 620, y: 120 }, b: { id: "kugel2", dy: -22 } },
+    { type: "portal", x: 620, y: 340 },
+    { type: "portal", x: 760, y: 280 },
+    { type: "slide", x: 800, y: 440 },
+    { type: "portal", x: 900, y: 480 },
+    { type: "portal", x: 840, y: 340 },
+    { type: "button", x: 1100, y: 260, opens: "lampe3" },
+    { type: "sunlamp", id: "lampe3", x: 1080, y: 400, angle: -120, off: true },
+    { type: "ball", id: "kugel3", x: 420, y: 302 },
+    { type: "rope", a: { x: 420, y: 180 }, b: { id: "kugel3", dy: -22 } },
+    { type: "horn", id: "troete", x: 420, y: 100 },
+    { type: "shelf", x: 580, y: 160, w: 100 },
+    { type: "candle", id: "kerze", x: 580, y: 160, lit: true },
+    { type: "star", id: "stern", x: 1000, y: 380 }
+  ],
+  inventory: [{ type: "lens", count: 2 }, { type: "mirror", count: 2 }, { type: "bucketbelt", count: 1 }, { type: "tipper", count: 2 }, { type: "portal", count: 2 }, { type: "spring", count: 2 }, { type: "bumper", count: 1 }],
+  goal: { type: "blowout", target: "kerze" },
+  bonus: { type: "star", target: "stern" },
+  parPieces: 10,
+  solution: [{ type: "lens", x: 560, y: 240 }, { type: "mirror", x: 980, y: 240, angle: 30 }, { type: "spring", x: 420, y: 380 }, { type: "tipper", x: 220, y: 340 }, { type: "bucketbelt", x: 200, y: 200, flip: true }, { type: "portal", x: 1180, y: 280 }, { type: "spring", x: 1160, y: 460 }, { type: "portal", x: 1000, y: 560 }, { type: "mirror", x: 360, y: 180, angle: -45 }, { type: "lens", x: 480, y: 180 }],
+  bonusSolution: [{ type: "lens", x: 560, y: 240 }, { type: "mirror", x: 980, y: 240, angle: 30 }, { type: "spring", x: 420, y: 380 }, { type: "tipper", x: 220, y: 340 }, { type: "bucketbelt", x: 200, y: 200, flip: true }, { type: "portal", x: 1180, y: 280 }, { type: "spring", x: 1160, y: 500, angle: -15 }, { type: "portal", x: 1000, y: 560 }, { type: "mirror", x: 360, y: 180, angle: -45 }, { type: "lens", x: 480, y: 180 }]
+};

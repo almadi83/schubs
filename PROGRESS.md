@@ -4,8 +4,10 @@ Alle acht Etappen aus `PLAN.md` sind umgesetzt. Mit Version 1.1.0 kamen auf Wuns
 
 Mit Version 1.4.0 kamen auf Wunsch 150 Level (51 bis 200), fünf Räume und acht Teile dazu: 200 Level, 3 Bonuslevel, elf Räume.
 
+Mit Version 1.5.0 kamen auf Wunsch 50 Level (201 bis 250), zwei Räume, drei Teile (Sonnenlampe, Spiegel, Lupe) und eine Überraschung nach je zehn Leveln dazu: 250 Level, 3 Bonuslevel, 13 Räume.
+
 ## Checkliste (Abschnitt 13)
-- [x] 200 Level und 3 Bonuslevel vorhanden, alle Lösbarkeitstests grün
+- [x] 250 Level und 3 Bonuslevel vorhanden, alle Lösbarkeitstests grün
 - [x] Browsertest grün (1280 × 800 und 1280 × 680, Touch), keine Konsolenfehler
 - [x] Alle Screenshots angesehen und nachgebessert
 - [x] Kein Laden von fremden Servern (wird im Browsertest geprüft)
@@ -14,23 +16,25 @@ Mit Version 1.4.0 kamen auf Wunsch 150 Level (51 bis 200), fünf Räume und acht
 
 ## Von Hand auf dem Fire-Tablet zu prüfen
 Diese Punkte lassen sich hier nicht nachstellen:
-- **Flüssigkeit**, vor allem Level 20, 26, 30, 47, 50, 170, 200 und das dritte Bonuslevel. Ruckelt es, schaltet das Spiel nach etwa 90 Bildern selbst auf einfachere Grafik, danach auf geringere Auflösung.
+- **Flüssigkeit**, vor allem Level 20, 26, 30, 47, 50, 170, 200, 245, 250 und das dritte Bonuslevel. Ruckelt es, schaltet das Spiel nach etwa 90 Bildern selbst auf einfachere Grafik, danach auf geringere Auflösung.
 - **Töne:** Klang, Lautstärke, ob der Ballonknall erschreckt. Die Geräusche sind nur technisch geprüft, angehört hat sie noch niemand.
 - **Fingergefühl** beim Ziehen und Drehen, auch am Rand des Bildschirms.
 - **Silk-Browser und Amazon Kids:** Vollbildknopf, Freigabe der Adresse, ob der Spielstand nach dem Schließen erhalten bleibt.
 - **Symbol in Amazon Kids:** Welche Bilddatei Amazon für die Kachel nimmt, ist nicht dokumentiert. Darum liegen alle üblichen Formate bei (`tools/icons.cjs` erzeugt sie).
-- **Schwierigkeit:** Die Level 51 bis 200 sind rechnerisch gelöst und geprüft, aber noch von keinem Kind gespielt. Ob Kinder ab 9 die Level gut finden, zu leicht oder zu schwer, zeigt erst das Ausprobieren.
+- **Schwierigkeit:** Die Level 51 bis 250 sind rechnerisch gelöst und geprüft, aber noch von keinem Kind gespielt. Ob Kinder ab 9 die Level gut finden, zu leicht oder zu schwer, zeigt erst das Ausprobieren.
 
 ## Bekannte Abweichungen vom Plan
 - **Level 17:** Der Schlitten steht schon oben und wird nur losgeschnitten. Das Hochziehen ist entfallen, weil Hochziehen und Loslassen in einem Level schwer zu durchschauen wäre.
 - **Mehr Teile pro Level:** Der Plan begann mit einem Teil. Auf Wunsch braucht jedes Level jetzt mindestens zwei.
-- **Bonuslevel** öffnen weiter ab 30, 55 und 80 Sternen, obwohl es jetzt 600 Sterne gibt.
+- **Bonuslevel** öffnen weiter ab 30, 55 und 80 Sternen, obwohl es jetzt 750 Sterne gibt.
 - **Level 1 bis 30 umgebaut:** Die `id` blieb gleich, darum bleiben auch schon erspielte Sterne erhalten.
 - **Sterne:** Der Bonus ist oft ein sichtbarer Glitzerstern statt ganz versteckt. So wissen Kinder, wonach sie suchen.
 - **Bilder jedes Levels** macht der Browsertest bei 1280 × 680. Bei 1280 × 800 ist die Spielfläche nur größer skaliert, sonst gleich.
 
 ## Entscheidungen
-- **Level 51 bis 200** entwirft `tools/bauer.mjs`: Es lässt die Kugel laufen, setzt ein Teil in ihre Bahn, lässt sie weiterlaufen und prüft am Ende streng (lösbar, kein überflüssiges Teil, Toleranz, Bonusstern neben der normalen Bahn). Die Rezepte (neues Teil, Ziel, Zahl der Teile) stehen am Ende der Datei. Level 51 bis 56 brauchen zwei Teile, danach steigt es auf bis zu sechs.
+- **Level 51 bis 250** entwirft `tools/bauer.mjs`: Es lässt die Kugel laufen, setzt ein Teil in ihre Bahn, lässt sie weiterlaufen und prüft am Ende streng (lösbar, kein überflüssiges Teil, Toleranz, Bonusstern neben der normalen Bahn). Die Rezepte (neues Teil, Ziel, Zahl der Teile) stehen am Ende der Datei. Teile je Level: 51 bis 60 drei, bis 100 vier, bis 149 fünf, 150 bis 200 sechs, 201 bis 215 sieben, bis 230 acht, bis 240 neun, bis 250 zehn. Die ersten 50 Level waren auf dem Tablet sehr schnell gelöst, darum wurden mit 1.5.0 auch 140 Level zwischen 51 und 200 schwerer neu gebaut, `id` unverändert.
+- **Licht:** Die Sonnenlampe schickt einen Strahl, Spiegel lenken ihn um, die Lupe bündelt ihn in 140 px Abstand. Dort zündet er nach 0,7 s. Beim Bauen ist der Strahl blass zu sehen, auch wenn die Lampe noch aus ist. Bewusst „Sonnenlampe“ statt Taschenlampe, weil eine echte Taschenlampe nichts anzündet; im Tipp von Level 201 steht ein Hinweis auf Erwachsene.
+- **Überraschung nach je zehn Leveln** (`js/ui/film.js`): kommt von selbst, sobald alle zehn Level des Blocks geschafft sind, auch wenn ein übersprungenes nachgeholt wird. Überspringen geht nach gut einer Sekunde. In der Levelauswahl lässt sie sich noch einmal ansehen, auch für Blöcke aus älteren Spielständen.
 - **Eimerband:** Ohne Auslöser wartet die Kugel im Eimer. Ausgeleert wird er durch einen Knopf, auf den etwas fällt, oder durch einen Kipper unter der Fahrbahn.
 - **Cookie-Format** reicht jetzt für 300 Level. Alte Cookies bleiben lesbar, das prüft der Browsertest mit einem Stand aus 1.3.
 - **Optik:** Auf Wunsch des Auftraggebers fülliger und räumlicher: Tiefe nach hinten rechts oben, Lichtkante, Schatten. Zentral in `solid()` in `js/render/draw.js`.

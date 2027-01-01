@@ -3,20 +3,20 @@ export default {
   name: "Achterbahnsteig",
   room: "bahnhof",
   task: "Puste die Kerze aus.",
-  hint: "Fang die Kugel mit dem Eimerband. Der Knopf leert den Eimer. Etwas muss darauffallen.",
+  hint: "Der Knopf leert den Eimer. Etwas muss darauffallen. Dreh die Feder passend.",
   fixed: [
-    { type: "rubber", id: "kugel", x: 280, y: 120 },
-    { type: "metalball", id: "kugel2", x: 1000, y: 180 },
-    { type: "board", x: 480, y: 140 },
-    { type: "horn", id: "troete", x: 460, y: 500 },
-    { type: "shelf", x: 600, y: 560, w: 100 },
-    { type: "candle", id: "kerze", x: 600, y: 560, lit: true },
-    { type: "star", id: "stern", x: 760, y: 440 }
+    { type: "ball", id: "kugel", x: 1060, y: 120 },
+    { type: "bucketbelt", x: 480, y: 260 },
+    { type: "ball", id: "kugel2", x: 80, y: 220 },
+    { type: "horn", id: "troete", x: 500, y: 440 },
+    { type: "shelf", x: 660, y: 500, w: 100 },
+    { type: "candle", id: "kerze", x: 660, y: 500, lit: true },
+    { type: "star", id: "stern", x: 720, y: 120 }
   ],
-  inventory: [{ type: "bucketbelt", count: 1 }, { type: "button", count: 1 }, { type: "spring", count: 1 }],
+  inventory: [{ type: "button", count: 1 }, { type: "spring", count: 1 }, { type: "conveyor", count: 2 }],
   goal: { type: "blowout", target: "kerze" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 3,
-  solution: [{ type: "button", x: 1000, y: 600 }, { type: "spring", x: 580, y: 280, angle: -15 }, { type: "bucketbelt", x: 360, y: 160, flip: true }],
-  bonusSolution: [{ type: "button", x: 1000, y: 600 }, { type: "spring", x: 580, y: 280, angle: -15 }, { type: "bucketbelt", x: 300, y: 240, flip: true }]
+  parPieces: 4,
+  solution: [{ type: "button", x: 100, y: 600 }, { type: "conveyor", x: 320, y: 380 }, { type: "conveyor", x: 1100, y: 160, flip: true }, { type: "spring", x: 860, y: 420, angle: -15 }],
+  bonusSolution: [{ type: "button", x: 100, y: 600 }, { type: "conveyor", x: 320, y: 380 }, { type: "conveyor", x: 1100, y: 160, flip: true }, { type: "spring", x: 920, y: 380 }]
 };

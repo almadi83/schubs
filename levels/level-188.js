@@ -2,19 +2,20 @@ export default {
   id: "level-188",
   name: "Raumfrachter",
   room: "weltraum",
-  task: "Bring die Metallkugel in den Korb.",
-  hint: "Was vom Band fällt, landet im Eimer. Der Kipper leert den Eimer unter dem Band.",
+  task: "Puste die Kerze aus.",
+  hint: "Der Prellpilz stößt immer von seiner Mitte weg. Die Kanone schießt in Rohrrichtung.",
   fixed: [
-    { type: "metalball", id: "kugel", x: 240, y: 120 },
-    { type: "turbo", x: 720, y: 420 },
-    { type: "shelf", x: 1060, y: 500, w: 160 },
-    { type: "basket", id: "korb", x: 1060, y: 500 },
-    { type: "star", id: "stern", x: 480, y: 340 }
+    { type: "ball", id: "kugel", x: 100, y: 140 },
+    { type: "ramp", x: 420, y: 200, angle: -30 },
+    { type: "horn", id: "troete", x: 620, y: 400, flip: true },
+    { type: "shelf", x: 480, y: 460, w: 100 },
+    { type: "candle", id: "kerze", x: 480, y: 460, lit: true },
+    { type: "star", id: "stern", x: 820, y: 540 }
   ],
-  inventory: [{ type: "bucketbelt", count: 1 }, { type: "tipper", count: 1 }, { type: "turbo", count: 2 }, { type: "ramp", count: 1 }],
-  goal: { type: "inside", object: "kugel", target: "korb" },
+  inventory: [{ type: "bumper", count: 1 }, { type: "cannon", count: 1 }, { type: "spring", count: 2 }, { type: "turbo", count: 1 }, { type: "ramp", count: 1 }, { type: "conveyor", count: 1 }],
+  goal: { type: "blowout", target: "kerze" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 5,
-  solution: [{ type: "bucketbelt", x: 260, y: 200, flip: true }, { type: "turbo", x: 520, y: 500, angle: -30 }, { type: "turbo", x: 400, y: 420, angle: 30 }, { type: "ramp", x: 860, y: 460, angle: -45 }, { type: "tipper", x: 340, y: 340 }],
-  bonusSolution: [{ type: "bucketbelt", x: 260, y: 200, flip: true }, { type: "turbo", x: 520, y: 500, angle: -30 }, { type: "turbo", x: 400, y: 420, angle: 30 }, { type: "ramp", x: 860, y: 460, angle: -45 }, { type: "tipper", x: 400, y: 360 }]
+  parPieces: 6,
+  solution: [{ type: "cannon", x: 220, y: 300, angle: -60 }, { type: "ramp", x: 120, y: 360, angle: 30 }, { type: "bumper", x: 340, y: 480 }, { type: "spring", x: 240, y: 440 }, { type: "spring", x: 680, y: 220 }, { type: "turbo", x: 820, y: 220, angle: 30, flip: true }],
+  bonusSolution: [{ type: "cannon", x: 220, y: 300, angle: -60 }, { type: "ramp", x: 120, y: 360, angle: 30 }, { type: "bumper", x: 340, y: 480 }, { type: "spring", x: 240, y: 440 }, { type: "spring", x: 680, y: 220 }, { type: "turbo", x: 840, y: 220, angle: 15, flip: true }]
 };

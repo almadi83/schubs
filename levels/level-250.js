@@ -1,0 +1,31 @@
+export default {
+  id: "level-250",
+  name: "Das königliche Finale",
+  room: "schloss",
+  task: "Zünde die Kerze an.",
+  hint: "Die Lupe bündelt das Licht. Am kleinen Kreis wird es heiß. Der Spiegel lenkt den Lichtstrahl um.",
+  fixed: [
+    { type: "ball", id: "kugel", x: 900, y: 140 },
+    { type: "button", x: 1100, y: 500, opens: "lampe2" },
+    { type: "sunlamp", id: "lampe2", x: 160, y: 300, angle: -120, off: true },
+    { type: "rubber", id: "kugel2", x: 520, y: 260 },
+    { type: "rope", a: { x: 520, y: 140 }, b: { id: "kugel2", dy: -20 } },
+    { type: "portal", x: 100, y: 340 },
+    { type: "button", x: 260, y: 560, opens: "lampe3" },
+    { type: "sunlamp", id: "lampe3", x: 960, y: 480, angle: -90, off: true },
+    { type: "ball", id: "kugel3", x: 620, y: 222 },
+    { type: "rope", a: { x: 620, y: 100 }, b: { id: "kugel3", dy: -22 } },
+    { type: "button", x: 600, y: 600, opens: "lampe4" },
+    { type: "sunlamp", id: "lampe4", x: 340, y: 460, angle: -60, off: true },
+    { type: "lens", x: 740, y: 300, angle: 30 },
+    { type: "shelf", x: 860, y: 420, w: 100 },
+    { type: "candle", id: "kerze", x: 860, y: 420, lit: false },
+    { type: "star", id: "stern", x: 60, y: 440 }
+  ],
+  inventory: [{ type: "lens", count: 2 }, { type: "mirror", count: 3 }, { type: "bucketbelt", count: 1 }, { type: "tipper", count: 1 }, { type: "portal", count: 3 }, { type: "ramp", count: 1 }, { type: "pipe", count: 1 }],
+  goal: { type: "light", target: "kerze" },
+  bonus: { type: "star", target: "stern" },
+  parPieces: 10,
+  solution: [{ type: "lens", x: 740, y: 240, angle: 30 }, { type: "portal", x: 260, y: 320 }, { type: "bucketbelt", x: 960, y: 180, flip: true }, { type: "mirror", x: 960, y: 360, angle: 60 }, { type: "portal", x: 520, y: 560 }, { type: "mirror", x: 520, y: 160, angle: -15 }, { type: "mirror", x: 100, y: 200, angle: -60 }, { type: "tipper", x: 1020, y: 320 }, { type: "portal", x: 100, y: 560 }, { type: "lens", x: 380, y: 200 }],
+  bonusSolution: [{ type: "lens", x: 740, y: 240, angle: 30 }, { type: "portal", x: 280, y: 260 }, { type: "bucketbelt", x: 960, y: 180, flip: true }, { type: "mirror", x: 960, y: 360, angle: 60 }, { type: "portal", x: 520, y: 560 }, { type: "mirror", x: 520, y: 160, angle: -15 }, { type: "mirror", x: 100, y: 200, angle: -60 }, { type: "tipper", x: 1020, y: 320 }, { type: "portal", x: 100, y: 560 }, { type: "lens", x: 380, y: 200 }]
+};

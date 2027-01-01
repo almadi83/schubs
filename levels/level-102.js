@@ -1,23 +1,21 @@
 export default {
   id: "level-102",
-  name: "Mauerfall",
+  name: "Vesperglocke",
   room: "baustelle",
-  task: "Bring den Gummiball aus der Kiste in den Korb.",
-  hint: "Die Rutsche macht aus Fallen Rollen. In der Reihe fehlt ein Stein.",
+  task: "Läute die Glocke.",
+  hint: "Die Feder schießt in ihre Richtung. Ein Brett hilft über die Lücke.",
   fixed: [
-    { type: "rubber", id: "kugel", x: 900, y: 140 },
-    { type: "domino", x: 760, y: 600, flip: true },
-    { type: "domino", x: 720, y: 600, count: 4, flip: true },
-    { type: "button", x: 520, y: 600, opens: "kiste2" },
-    { type: "dispenser", id: "kiste2", x: 280, y: 300 },
-    { type: "rubber", id: "kugel2", x: 280, y: 280 },
-    { type: "basket", id: "korb", x: 120, y: 600 },
-    { type: "star", id: "stern", x: 520, y: 540 }
+    { type: "ball", id: "kugel", x: 720, y: 100 },
+    { type: "button", x: 600, y: 420, opens: "kiste2" },
+    { type: "dispenser", id: "kiste2", x: 180, y: 180 },
+    { type: "ball", id: "kugel2", x: 180, y: 160 },
+    { type: "bell", id: "glocke", x: 1060, y: 380 },
+    { type: "star", id: "stern", x: 1100, y: 540 }
   ],
-  inventory: [{ type: "slide", count: 1 }, { type: "domino", count: 1 }, { type: "board", count: 1 }, { type: "ramp", count: 1 }],
-  goal: { type: "inside", object: "kugel2", target: "korb" },
+  inventory: [{ type: "spring", count: 2 }, { type: "board", count: 1 }, { type: "ramp", count: 2 }],
+  goal: { type: "ring", target: "glocke" },
   bonus: { type: "star", target: "stern" },
-  parPieces: 4,
-  solution: [{ type: "slide", x: 940, y: 440 }, { type: "board", x: 1120, y: 580 }, { type: "ramp", x: 320, y: 360, angle: -30 }, { type: "domino", x: 800, y: 600 }],
-  bonusSolution: [{ type: "slide", x: 980, y: 440 }, { type: "board", x: 1120, y: 580 }, { type: "ramp", x: 320, y: 360, angle: -30 }, { type: "domino", x: 800, y: 600 }]
+  parPieces: 5,
+  solution: [{ type: "ramp", x: 740, y: 300, angle: -30 }, { type: "ramp", x: 960, y: 500, angle: -45 }, { type: "spring", x: 840, y: 560, angle: 45 }, { type: "spring", x: 160, y: 320, angle: 45 }, { type: "board", x: 480, y: 260 }],
+  bonusSolution: [{ type: "ramp", x: 740, y: 300, angle: -30 }, { type: "ramp", x: 980, y: 520, angle: -45 }, { type: "spring", x: 840, y: 560, angle: 45 }, { type: "spring", x: 160, y: 320, angle: 45 }, { type: "board", x: 480, y: 260 }]
 };
