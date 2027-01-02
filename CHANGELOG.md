@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.6.0
+- Tipps lohnen sich erst nach eigenem Knobeln: Der erste kommt nach 3 Minuten im Level, der nächste nach 5 weiteren, dann 7, 9 und so fort. Die Zeit steht auf dem Tippknopf.
+- Vor jedem Tipp fragt das Spiel nach. Jeder kostet einen Stern dieses Levels. Der Stern fürs Ziel bleibt immer, schon geholte Sterne auch. Ein bezahlter Stern kommt durch erneutes Spielen nicht zurück.
+- Schon gezeigte Tipps lassen sich frei noch einmal ansehen.
+- Liegen Teile herum, die niemand braucht, sagt das der Tipp jetzt.
+
 ## 1.5.0
 - Nach je zehn geschafften Leveln gibt es eine Überraschung. Welche, wird hier nicht verraten. Wer einen Block schon geschafft hat, findet sie in der Levelauswahl.
 - 50 neue Level: 201 bis 250, mit sieben bis zehn Teilen und den neuen Räumen Labor und Schloss.
