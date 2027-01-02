@@ -76,3 +76,6 @@ button { font: inherit; font-weight: 700; color: inherit; border: 0; cursor: poi
 #ui.cinema > :not(.film) { display: none !important; }
 .film { position: absolute; top: 0; right: 0; bottom: 0; left: 0; } .film .skip { position: absolute; right: 22px; top: 20px; opacity: .85; }
 .films { display: flex; gap: 8px; margin-left: 14px; }
+/* Tippknopf mit Uhr */
+.lamp { position: relative; } .lamp.wait svg { opacity: .35; transform: translateY(-7px); } .lamp .left { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 16px; font-weight: 700; }
+.bubble small { display: block; font-size: 18px; opacity: .75; }
